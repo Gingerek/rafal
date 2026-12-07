@@ -6,6 +6,7 @@
   const project = data.projects.find(item => item.id === body.dataset.project);
   if (!project) return;
 
+  const streetExhibition = project.id === 'street' && body.hasAttribute('data-street-exhibition');
   const imageManifest = window.FOTODISOGNO_IMAGES || {};
   const localCopy = {
     nl: { view: 'Bekijk foto’s' },
@@ -130,7 +131,7 @@
         <button class="gallery-card" type="button" data-photo-index="${index}" data-cursor="View" aria-label="${escapeHtml(t('viewImage'))} ${index + 1}">
           <span class="gallery-media">${responsivePicture(photo.src, photo.alt, {
             className: 'gallery-image is-loading',
-            sizes: span === 12 ? '(max-width:820px) 92vw, 90vw' : `(max-width:820px) 92vw, ${Math.ceil(span / 12 * 90)}vw`,
+            sizes: streetExhibition ? '(max-width:820px) 94vw, (max-aspect-ratio:3/2) 94vw, 75vw' : span === 12 ? '(max-width:820px) 92vw, 90vw' : `(max-width:820px) 92vw, ${Math.ceil(span / 12 * 90)}vw`,
             loading: 'lazy', fetchpriority: 'low', preload: false
           })}</span>
         </button>
@@ -496,7 +497,7 @@
 
     updateScrollState();
     releaseLoadingScreen();
-    openLightbox(0);
+    if (!streetExhibition) openLightbox(0);
   }
 
   document.addEventListener('DOMContentLoaded', init);

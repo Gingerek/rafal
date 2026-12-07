@@ -1,0 +1,32 @@
+/* Street & Stories: a photographic sequence on the native scroll. */
+body[data-street-exhibition] #story { grid-template-columns:minmax(0,1fr)!important; gap:clamp(50px,11svh,130px)!important; }
+body[data-street-exhibition] #story .gallery-item { grid-column:1!important; opacity:1!important; clip-path:none!important; }
+body[data-street-exhibition] #story .gallery-card { width:100%!important; max-width:none!important; }
+body[data-street-exhibition] #story .gallery-image {
+  width:auto!important; height:auto!important; max-width:100%!important;
+  max-height:72svh!important; margin-inline:auto!important;
+}
+body[data-street-exhibition] #story .gallery-caption,
+body[data-street-exhibition] #story .photo-story { width:min(100%,55ch); margin-inline:auto; }
+body[data-street-exhibition] #story .gallery-caption { align-items:baseline; margin-top:12px; padding-top:10px; }
+body[data-street-exhibition] #story .gallery-note:empty { display:none; }
+body[data-street-exhibition] #story .gallery-card:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+@media (max-width:820px) {
+  body[data-street-exhibition] #story { gap:clamp(36px,8svh,68px)!important; }
+  body[data-street-exhibition] #story .gallery-image { max-height:78svh!important; }
+}
+@keyframes street-photo-arrival { from { opacity:.45; } to { opacity:1; } }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    body[data-street-exhibition] #story .gallery-item .gallery-card {
+      animation:street-photo-arrival linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 75%;
+    }
+    body[data-street-exhibition] #story .gallery-card:focus-visible { animation:none; opacity:1; }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-street-exhibition] #story .gallery-card,
+  body[data-street-exhibition] #story .gallery-image { animation:none!important; transition:none!important; }
+}
