@@ -7,7 +7,7 @@
   <meta name="description" content="FotodiSogno is the photography portfolio of Rafał Wilk: portraits, street stories, animals, travel, macro and visual experiments.">
   <meta name="author" content="Rafał Wilk">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b0c0e">
+  <meta name="theme-color" content="#10100f">
   <link rel="canonical" href="https://fotodisogno.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FotodiSogno">
@@ -22,19 +22,91 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/avif" href="images/responsive/A7408793-jpg-1200.avif" imagesrcset="images/responsive/A7408793-jpg-480.avif 480w, images/responsive/A7408793-jpg-800.avif 800w, images/responsive/A7408793-jpg-1200.avif 1200w, images/responsive/A7408793-jpg-1620.avif 1620w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="images/responsive/A7409293-jpg-800.webp" fetchpriority="high">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rafał Wilk","url":"https://fotodisogno.com/","image":"https://fotodisogno.com/images/rafal-wilk-portrait-studio-20261101.webp","sameAs":["https://instagram.com/fotodisogno"],"jobTitle":"Photographer","email":"mailto:fotodisogno@gmail.com","telephone":"+31644747733"}</script>
   <link rel="stylesheet" href="studio.css?v=20261004-1">
   <link rel="stylesheet" href="portfolio.css?v=20261004-1">
 
-<link rel="stylesheet" href="exhibition.css?v=20261004-1"><link rel="stylesheet" href="home-frames.css?v=20260918-1"><link rel="stylesheet" href="mobile.css?v=20261004-1"><link rel="stylesheet" href="future.css?v=20261025-azzurro-1"><link rel="stylesheet" href="visit-counter.css?v=20261031-1"></head>
+<link rel="stylesheet" href="exhibition.css?v=20261004-1"><link rel="stylesheet" href="home-frames.css?v=20260918-1"><link rel="stylesheet" href="mobile.css?v=20261004-1"><link rel="stylesheet" href="future.css?v=20261025-azzurro-1"><link rel="stylesheet" href="visit-counter.css?v=20261031-1"><style>
+body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;--azzurro-soft:#e0b988;--azzurro-line:#ad895d;--azzurro-wash:#c8a57612;--line:#e4d8c328;background:#10100f;color:var(--paper)}
+#siteHeader{background:#10100fe8;border-color:#fff1d316;backdrop-filter:blur(16px)}
+#siteHeader .brand b{font:normal 30px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.03em}
+#siteHeader .brand b em{color:var(--accent);font-style:italic}
+#siteHeader .brand small{display:none}
+#siteHeader .brand{display:flex;align-items:center;gap:11px}
+#siteHeader .brand svg{color:var(--accent);width:29px;height:29px;transition:rotate .9s}
+#siteHeader .brand:hover svg{rotate:60deg}
+#siteHeader .language-switcher button[aria-pressed=true]{color:#ffe0b4;background:#e8c89c17;border-color:#d3b88a77}
+#siteHeader .main-nav a:hover,.home-page #work .card-open{color:var(--accent)}
+#top.cinema-hero{position:relative;display:grid;grid-template-rows:1fr min(50svh,42vw) 1fr;align-items:center;justify-items:stretch;width:100%;height:100svh;min-height:660px;max-height:1200px;padding:var(--header-h,80px) 0 0;margin:0;overflow:hidden;isolation:isolate;aspect-ratio:auto;background:radial-gradient(ellipse at 50% 45%,#353028 0%,#1b1916 42%,#100f0e 79%);color:var(--paper)}
+#top:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 52% 12% at 50% 78%,#c9ac8017,transparent),linear-gradient(transparent 62%,#11100f55 72%,#151412 80%,#10100f);z-index:-1}
+#top:after{display:none}
+#top .fd-signature{text-align:center;align-self:center;z-index:2;pointer-events:none}
+#top .fd-signature p,.fd-work,#heroFrameNumber{font:500 11px/1.5 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:#e3c194}
+#top .fd-signature p{display:flex;justify-content:center;align-items:center;gap:17px;margin:0 0 6px}
+.fd-signature p:before,.fd-signature p:after{content:"";width:36px;height:1px;background:#d1b28870}
+#top #heroTitle{display:block;position:static;color:#fff8ea;font:400 clamp(66px,min(7.7vw,10svh),128px)/1 'Instrument Serif','Times New Roman',serif;letter-spacing:-.045em;text-transform:none;text-shadow:none;margin:0;padding:0;opacity:1;transform:none;white-space:nowrap}
+#top #heroTitle em{font-weight:400;color:#edcfab}
+.fd-stage{position:relative;height:100%;width:100%;touch-action:pan-y pinch-zoom;user-select:none;z-index:1}
+.fd-track{position:absolute;inset:0;transform-style:preserve-3d;perspective:1800px;transition:transform .65s cubic-bezier(.2,.7,.25,1)}
+.fd-print{display:block;position:absolute;top:50%;left:50%;height:100%;transform:translate(-50%,-50%);background:#292520;box-shadow:0 16px 30px #0007,0 2px 6px #000b;transform-style:preserve-3d;outline-offset:6px;transition:transform .95s cubic-bezier(.22,.75,.19,1),opacity .7s}
+.fd-print img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.fd-print:before,.fd-print:after{content:'';inset:0;position:absolute;pointer-events:none}
+.fd-print:before{background:#282622;transform:translateZ(-5px);box-shadow:0 8px 26px #0009}
+.fd-print:after{box-shadow:inset 0 0 0 1px #ffefce38;background:linear-gradient(115deg,#fff1ce12,transparent 30%,transparent 84%,#fff5ce08)}
+.fd-print .edge{position:absolute;top:0;bottom:0;width:5px;left:0;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(#ddceb5,#615849)}
+.fd-print .edge.r{left:100%}
+.fd-print .reflection{position:absolute;left:0;top:calc(100% + 9px);height:100%;transform:scaleY(-1);mask-image:linear-gradient(to top,#0005,transparent 25%);filter:blur(3px);opacity:.65}
+.fd-print:not(.front) img:first-child{filter:brightness(.76);transition:filter .4s}
+.fd-print:hover img:first-child{filter:none}
+.fd-desk{align-self:center;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:0 5vw;z-index:3;gap:24px}
+.fd-label,.fd-controls,.fd-work{display:flex;align-items:center;gap:18px}
+#top #heroFrameNumber{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.1em}
+#fd-title{font:400 clamp(19px,2vw,30px)/1.2 'Instrument Serif',Georgia,serif;color:#f5eddf}
+#top #heroCaption{font:inherit;letter-spacing:normal;color:inherit;text-transform:none}
+.fd-controls{gap:12px}
+.fd-controls button{display:grid;place-items:center;cursor:pointer;background:transparent;color:#faecda;border:1px solid #fff2dc57;width:52px;height:52px;border-radius:50%;font:24px/1 Arial;transition:background .3s,color .3s}
+.fd-controls button:nth-child(2){font:14px/1 Arial;width:44px;height:44px;border-color:transparent}
+.fd-controls button:hover{background:#f6e5ce;color:#201709}
+.fd-work{justify-self:end;letter-spacing:.13em;border-bottom:1px solid #dfbf8c80;padding:10px 0}
+#work,#about,#contact,.home-page .manifest-section,.home-page .site-footer{background-color:#10100f}
+#work .card-image{transition:transform .55s;transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 12px 25px #0004}
+#work h2,#about h2,#contact h2,#work h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.025em}
+#work h3{font-size:clamp(28px,2.4vw,48px)}
+@media(max-width:820px){
+#top.cinema-hero{height:94svh;min-height:580px;max-height:950px;grid-template-rows:1fr min(44svh,80vw) 1fr;padding-top:var(--header-h,68px)}
+#top #heroTitle{font-size:clamp(55px,15vw,80px)}
+#top .fd-signature p,.fd-work,#top #heroFrameNumber{font-size:10px}
+.fd-desk{grid-template-columns:auto;gap:10px;justify-items:center;margin:0 12px}
+.fd-work{justify-self:center;padding:5px 0}.fd-label{gap:12px}
+.fd-controls button{width:44px;height:44px}
+#siteHeader .brand b{font-size:26px}
+}
+@media(max-height:540px) and (orientation:landscape){#top.cinema-hero{min-height:510px;grid-template-rows:100px 220px 1fr}.fd-desk{display:flex;justify-content:space-around}.fd-work{display:none}}
+@media(prefers-reduced-motion:reduce){#top *,#siteHeader .brand svg,#work .card-image{transition:none!important}}
+#top .fd-print img{border:0!important}
+#top .fd-print img:first-child{position:relative;z-index:1}
+#top .fd-print:after{z-index:2}
+#top .fd-print .edge{backface-visibility:visible}
+@media(max-width:700px){#top.cinema-hero{height:88svh;min-height:570px;max-height:850px;grid-template-rows:1fr min(39svh,79vw) 1.15fr}.fd-desk{gap:14px}}
+@media(max-width:450px){#top .fd-signature{align-self:end;margin-bottom:12px}.fd-desk{align-self:start;margin-top:12px}}
+
+#top .fd-print img:first-child{transform:translateZ(1px)}
+#top .fd-print:after{transform:translateZ(1.2px)}
+#top .fd-print{background:transparent}
+#top .fd-print:before{display:none}
+#top .fd-print.front .edge{display:none}
+#top .fd-print{box-shadow:0 12px 26px #0007,0 2px 6px #000b}
+
+</style>
+</head>
 <body class="home-page">
   <a class="skip-link" href="#main" data-studio="skip">Naar de inhoud</a>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#top" aria-label="FotodiSogno — home">
-      <span><b>Fotodi<em>Sogno</em></b><small>Rafał Wilk Photography</small></span>
+      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="20" cy="20" r="18"/><path transform="rotate(0 20 20)" d="M4.41 11H25.2"/><path transform="rotate(60 20 20)" d="M4.41 11H25.2"/><path transform="rotate(120 20 20)" d="M4.41 11H25.2"/><path transform="rotate(180 20 20)" d="M4.41 11H25.2"/><path transform="rotate(240 20 20)" d="M4.41 11H25.2"/><path transform="rotate(300 20 20)" d="M4.41 11H25.2"/></svg><span><b>Fotodi<em>Sogno</em></b><small>Rafał Wilk Photography</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><span></span><span></span></button>
     <div class="header-panel" id="siteNav">
@@ -53,21 +125,14 @@
 
   <main id="main">
     <section class="cinema-hero" id="top" aria-labelledby="heroTitle">
-      <figure class="cinema-frame" aria-label="Photography by Rafał Wilk">
-        <div id="heroMedia">
-          <div class="hero-slide is-current"><picture><source type="image/avif" srcset="images/responsive/A7408793-jpg-480.avif 480w, images/responsive/A7408793-jpg-800.avif 800w, images/responsive/A7408793-jpg-1200.avif 1200w, images/responsive/A7408793-jpg-1620.avif 1620w" sizes="100vw"><img src="images/responsive/A7408793-jpg-1200.webp" width="1620" height="1080" alt="Sunset over a coastal bay" fetchpriority="high" decoding="async"></picture></div>
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-      </figure>
-      <div class="hero-topline"><p class="hero-kicker" data-studio="heroKicker">Fotograaf / Nederland</p><span>FotodiSogno</span></div>
-      <div class="cinema-copy">
-        <p class="hero-pretitle" data-studio="heroIntro">Portretten · Straat · Reizen</p>
-        <h1 id="heroTitle">Rafał <span class="hero-surname">Wilk</span></h1>
-        <div class="hero-actions"><a href="#work" class="text-link hero-explore"><span data-studio="explore">Ontdek mijn fotografie</span></a><a href="#contact" class="text-link hero-contact"><span data-i18n="aboutCta">Begin een gesprek</span></a></div>
+      <div class="fd-signature"><p data-studio="heroKicker">Fotograaf / Nederland</p><h1 id="heroTitle">Rafał <em>Wilk</em></h1></div>
+      <div class="fd-stage" aria-label="FotodiSogno">
+        <div class="fd-track"><a class="fd-print" href="projects/people/?frame=A7409293.jpg" style="aspect-ratio:1.5"><img src="images/responsive/A7409293-jpg-800.webp" fetchpriority="high" alt="Portrait of a cyclist"></a></div>
       </div>
-      <div class="hero-bottom">
-        <div class="hero-credit"><span id="heroFrameNumber">01</span><b id="heroCaption">Het laatste licht</b></div>
-
+      <div class="fd-desk">
+        <div class="fd-label"><span id="heroFrameNumber">01</span><a id="fd-title" href="projects/people/"><span id="heroCaption">Portretten</span> ↗</a></div>
+        <div class="fd-controls"><button type="button" aria-label="Previous">←</button><button type="button" aria-label="Pause">Ⅱ</button><button type="button" aria-label="Next">→</button></div>
+        <a class="fd-work" href="#work"><span data-i18n="navWork">Geselecteerd werk</span> ↓</a>
       </div>
     </section>
 
@@ -118,5 +183,167 @@
   <script src="exhibition-data.js?v=20261024-food-drink-1" defer></script><script src="project-data.js?v=20261025-autumn-1" defer></script>
   <script src="eclipse-2026.js?v=20260905-3" defer></script>
   <script src="studio.js?v=20261007-collections-1" defer></script>
-<script src="exhibition-nav.js?v=20260918-1" defer></script><script src="hero-slideshow.js?v=20261025-autumn-1" defer></script><script src="visit-counter.js?v=20261031-1" defer></script></body>
+<script src="exhibition-nav.js?v=20260918-1" defer></script><script>document.addEventListener("DOMContentLoaded",()=>{
+(() => {
+  'use strict';
+  const host = document.querySelector('.fd-track');
+  if (!host || !window.FOTODISOGNO) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const manifest = window.FOTODISOGNO_IMAGES || {};
+  const projects = window.FOTODISOGNO.projects;
+  const slides = [], seen = new Set();
+  // Alternate collections and formats instead of filtering mobile to portraits.
+  const queues = projects.map(project => {
+    const photos = project.photos.filter(photo => photo.src);
+    const isTall = photo => (manifest[photo.src]?.width || 1) < (manifest[photo.src]?.height || 1);
+    const wide = photos.filter(photo => !isTall(photo));
+    const tall = photos.filter(isTall);
+    const mixed = [];
+    while (wide.length || tall.length) {
+      if (wide.length) mixed.push(wide.shift());
+      if (tall.length) mixed.push(tall.shift());
+    }
+    return { project, photos: mixed };
+  });
+  while (queues.some(queue => queue.photos.length)) {
+    for (const { project, photos } of queues) {
+      const photo = photos.shift();
+      if (!photo || seen.has(photo.src)) continue;
+      seen.add(photo.src);
+      slides.push({ ...photo, project, title: project.title });
+    }
+  }
+  // Show recent additions first, preserving the collection/format mix within each date.
+  slides.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+  if (!slides.length) return;
+  const interval = 7600;
+  let index=0,timer;
+  let paused = reduced.matches;
+  const local = value => value?.[document.documentElement.lang] || value?.en || '';
+  const words = {
+    prev: { pl: 'Poprzednie zdjęcie', en: 'Previous photograph', nl: 'Vorige foto' },
+    next: { pl: 'Następne zdjęcie', en: 'Next photograph', nl: 'Volgende foto' },
+    pause: { pl: 'Wstrzymaj pokaz', en: 'Pause slideshow', nl: 'Diavoorstelling pauzeren' },
+    play: { pl: 'Włącz pokaz', en: 'Play slideshow', nl: 'Diavoorstelling afspelen' },
+    open: { pl: 'Otwórz galerię', en: 'Open gallery', nl: 'Open de galerij' }
+  };
+
+  const picks=["A7409293.jpg","DSCF3455.jpg","A7406616.avif","2026/food-drink/A7406473.avif","A7403102.avif","DSC04191-2.avif","DJI_20260605013443_0005_D.jpg","DSC_5304.jpg","A7400567.png","A7407839.jpg","A7407052.jpg","A7406311-2.avif","2026/food-drink/DSCF5400.jpg","A7408793.jpg","A7408846.avif"];
+  const selected=picks.map(src=>slides.find(s=>s.src===src)).filter(Boolean);
+  slides.splice(0,slides.length,...selected.slice(0,6),...slides.filter(s=>!selected.includes(s)),...selected.slice(6));
+  const [prev,play,next]=document.querySelectorAll('.fd-controls button');
+  const stage=host.parentElement, title=document.querySelector('#fd-title');
+  const nodes=new Map();
+  let active=true,holding=false;
+  const wrap=i=>(i+slides.length)%slides.length;
+  const pad=i=>String(i).padStart(2,'0');
+  function label(){
+    const item=slides[index];
+    document.querySelector('#heroFrameNumber').textContent=pad(index+1)+' / '+pad(slides.length);
+    document.querySelector('#heroCaption').textContent=local(item.title);
+    prev.ariaLabel=local(words.prev);next.ariaLabel=local(words.next);
+    play.ariaLabel=local(paused?words.play:words.pause);play.textContent=paused?'▶':'Ⅱ';
+    for(const [i,node] of nodes){
+      const slide=slides[i];
+      node.href='projects/'+slide.project.id+'/?lang='+document.documentElement.lang+'&frame='+encodeURIComponent(slide.src);
+      node.ariaLabel=local(words.open)+': '+local(slide.title);
+      if(i===index)title.href=node.href;
+    }
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(active&&!holding&&!paused&&!document.hidden)timer=setTimeout(()=>move(1),interval);
+  }
+  function photo(i){
+    const a=document.createElement('a'),img=new Image(),edge=document.createElement('i');
+    a.className='fd-print';img.alt=slides[i].alt||local(slides[i].title);img.draggable=false;
+    const mirror=new Image();mirror.alt='';mirror.className='reflection';
+    img.onload=()=>{mirror.src=img.currentSrc};
+    img.onerror=()=>{img.onerror=null;img.removeAttribute('srcset');img.src='images/'+slides[i].src};
+    a.append(img,edge,mirror);host.append(a);nodes.set(i,a);return a;
+  }
+  function layout(dir=0){
+    const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+    const radius=w<700?1:2, gap=Math.min(w*.03,46), depth=Math.max(1000,w*1.35);
+    host.style.perspective=depth+'px';
+    const keep=new Set(),ends=[0,0,0];
+    for(const d of [0,-1,1,-2,2]){
+      if(Math.abs(d)>radius)continue;
+      const i=wrap(index+d),side=Math.sign(d),n=Math.abs(d),meta=manifest[slides[i].src];
+      keep.add(i);
+      const ratio=meta?.width/meta?.height||1.5;
+      const height=Math.min(h*(n===0?1:n===1?.86:.76),w*(w<700?.81:.54)/ratio,n&&w<700?h*.66:h);
+      const width=height*ratio;
+      const angle=side*(n===1?32:47)*Math.PI/180;
+      const half=width*Math.cos(angle)/2;
+      const offset=depth*(n===1?.09:n===2?.18:0);
+      const near=depth+offset-width*Math.abs(Math.sin(angle))/2;
+      const x=side*((ends[side+1]+gap)*near/depth+half);
+      if(!n)ends[0]=ends[2]=half;
+      else ends[side+1]=(Math.abs(x)+half)*depth/(depth+offset+width*Math.abs(Math.sin(angle))/2);
+      const fresh=!nodes.has(i),a=nodes.get(i)||photo(i),img=a.firstChild;
+      const variants=meta?.variants;
+      img.fetchPriority=n?'low':'high';
+      img.sizes=Math.round(width*(n?.75:1))+'px';
+      if(fresh){
+        if(variants?.length){
+          img.srcset=variants.map(v=>v.webp+' '+v.width+'w').join(',');
+          img.src=variants[0].webp;
+        }else img.src='images/'+slides[i].src;
+      }
+      a.children[1].className='edge'+(side<0?' r':'');
+      a.classList.toggle('front',n===0);
+      if(fresh)a.style.transition='none';
+      a.style.width=h*ratio+'px';a.style.height=h+'px';a.tabIndex=n?-1:0;
+      a.style.zIndex=5-n;
+      const transform='translate(-50%,-50%) translate3d('+x+'px,0,'+(-offset)+'px) rotateY('+angle+'rad) scale('+(height/h)+')';
+      if(fresh&&dir&&!reduced.matches)a.animate([{transform:transform+' translateX('+dir*110+'px)',opacity:0},{transform,opacity:1}],{duration:760,easing:'ease-out'});
+      a.style.transform=transform;
+      if(fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>a.style.removeProperty('transition')));
+    }
+    for(const [i,a] of nodes)if(!keep.has(i)){
+      nodes.delete(i);a.inert=true;
+      if(reduced.matches||!dir)a.remove();
+      else a.animate([{opacity:1},{opacity:0,translate:-dir*130+'px'}],{duration:400,fill:'forwards'}).finished.then(()=>a.remove());
+    }
+    label();
+  }
+  function move(dir){index=wrap(index+dir);layout(dir);schedule()}
+  host.replaceChildren();layout();new ResizeObserver(()=>layout()).observe(stage);
+  prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+  play.onclick=()=>{paused=!paused;label();schedule()};
+  document.querySelector('#top').addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+  });
+  let origin,swiped=false;
+  stage.onpointerdown=e=>{origin=[e.clientX,e.clientY];swiped=false;clearTimeout(timer)};
+  stage.onpointermove=e=>{
+    if(origin&&e.buttons){
+      let dx=e.clientX-origin[0];
+      if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(e.clientY-origin[1]))swiped=true;
+      if(swiped&&!reduced.matches)host.style.transform='translateX('+dx*.35+'px)';
+    }else if(!reduced.matches&&e.pointerType==='mouse')host.style.transform='rotateY('+((e.clientX/innerWidth-.5)*-5)+'deg) rotateX('+((e.clientY/innerHeight-.5)*4)+'deg)';
+  };
+  function reset(){origin=null;host.style.transform='';schedule()}
+  stage.onpointerup=e=>{if(origin&&swiped)move(e.clientX<origin[0]?1:-1);reset()};
+  stage.onpointercancel=reset;
+  stage.onpointerenter=e=>{holding=e.pointerType==='mouse';schedule()};
+  stage.onpointerleave=()=>{holding=false;reset()};
+  stage.onclick=e=>{if(swiped&&e.detail){e.preventDefault();swiped=false}};
+  stage.onfocusin=()=>clearTimeout(timer);stage.onfocusout=schedule;
+  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;schedule()}).observe(stage);
+  document.addEventListener('visibilitychange',schedule);
+  reduced.onchange=()=>{paused=reduced.matches;label();reset()};
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const rail=document.querySelector('#projectRail');
+  rail.onpointermove=e=>{
+    const card=e.target.closest('.card-image');if(!card||reduced.matches||e.pointerType!=='mouse')return;
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*9+'deg');
+    card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*11+'deg');
+  };
+  rail.onpointerout=e=>{const card=e.target.closest('.card-image');if(card&&!card.contains(e.relatedTarget)){card.style.removeProperty('--rx');card.style.removeProperty('--ry')}};
+  schedule();
+})();
+});</script><script src="visit-counter.js?v=20261031-1" defer></script></body>
 </html>
