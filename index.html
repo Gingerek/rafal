@@ -256,7 +256,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   }
   function photo(i){
     const a=document.createElement('a'),img=new Image(),edge=document.createElement('i');
-    a.className='fd-print';img.alt=slides[i].alt||local(slides[i].title);img.draggable=false;
+    a.className='fd-print';a.draggable=false;img.alt=slides[i].alt||local(slides[i].title);img.draggable=false;
     const mirror=new Image();mirror.alt='';mirror.className='reflection';
     img.onload=()=>{mirror.src=img.currentSrc};
     img.onerror=()=>{img.onerror=null;img.removeAttribute('srcset');img.src='images/'+slides[i].src};
@@ -316,7 +316,8 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
     if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
   });
   let origin,swiped=false;
-  stage.onpointerdown=e=>{origin=[e.clientX,e.clientY];swiped=false;clearTimeout(timer)};
+  stage.ondragstart=e=>e.preventDefault();
+  stage.onpointerdown=e=>{if(e.button!==0)return;e.target.closest('a')?.setPointerCapture(e.pointerId);origin=[e.clientX,e.clientY];swiped=false;clearTimeout(timer)};
   stage.onpointermove=e=>{
     if(origin&&e.buttons){
       let dx=e.clientX-origin[0];
