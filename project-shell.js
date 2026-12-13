@@ -5,6 +5,11 @@
   if (!project) return;
 
   const title = project.title.en;
+  const theme = document.createElement('link');
+  theme.rel = 'stylesheet';
+  theme.href = '../../editorial.css?v=20261213-1';
+  document.head.append(theme);
+  const number = String(data.projects.indexOf(project) + 1).padStart(2, '0');
 
   body.insertAdjacentHTML('afterbegin', `
     <a class="skip-link" href="#projectMain">Skip to content</a>
@@ -20,7 +25,7 @@
 
     <main id="projectMain">
       <section class="gallery-section" aria-label="${title} photography">
-        <header class="gallery-heading"><h1 id="projectTitle">${title}</h1></header>
+        <header class="gallery-heading"><span class="fd-gallery-index" aria-hidden="true">FOTODISOGNO / ${number}</span><h1 id="projectTitle">${title}</h1></header>
         <div class="gallery-grid" id="story"></div>
       </section>
 
