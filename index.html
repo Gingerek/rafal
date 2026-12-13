@@ -99,7 +99,6 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
 #top .fd-print{box-shadow:0 12px 26px #0007,0 2px 6px #000b}
 
 </style>
-  <link rel="stylesheet" href="editorial.css?v=20261213-1">
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main" data-studio="skip">Naar de inhoud</a>
@@ -126,14 +125,12 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
 
   <main id="main">
     <section class="cinema-hero" id="top" aria-labelledby="heroTitle">
-      <div class="fd-signature"><p data-studio="heroKicker">Fotograaf / Nederland</p><h1 id="heroTitle">Rafał <em>Wilk</em></h1><span class="fd-hero-intro" data-studio="heroIntro">Portretten · Straat · Reizen</span></div>
-      <div class="fd-viewfinder"><div class="fd-viewfinder-bar" aria-hidden="true"><span>FotoDiSogno / 01</span><span>◉ &nbsp; RW</span></div>
+      <div class="fd-signature"><p data-studio="heroKicker">Fotograaf / Nederland</p><h1 id="heroTitle">Rafał <em>Wilk</em></h1></div>
       <div class="fd-stage" aria-label="FotodiSogno">
         <div class="fd-track"><a class="fd-print" href="projects/people/?frame=A7409293.jpg" style="aspect-ratio:1.5"><img src="images/responsive/A7409293-jpg-800.webp" fetchpriority="high" alt="Portrait of a cyclist"></a></div>
       </div>
-      </div>
       <div class="fd-desk">
-        <div class="fd-label"><span id="heroFrameNumber">01</span><a id="fd-title" href="projects/people/"><span id="heroCaption">Portretten</span><span class="fd-link-mark" aria-hidden="true">↗︎</span></a></div>
+        <div class="fd-label"><span id="heroFrameNumber">01</span><a id="fd-title" href="projects/people/"><span id="heroCaption">Portretten</span> ↗</a></div>
         <div class="fd-controls"><button type="button" aria-label="Previous">←</button><button type="button" aria-label="Pause">Ⅱ</button><button type="button" aria-label="Next">→</button></div>
         <a class="fd-work" href="#work"><span data-i18n="navWork">Geselecteerd werk</span> ↓</a>
       </div>
@@ -143,7 +140,6 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
       <header class="projects-heading reveal">
         <p class="section-kicker"><span class="section-number">01 /</span><span data-i18n="workEyebrow">Geselecteerd werk</span></p>
         <h2 data-studio="workTitle">Images that define my way of seeing</h2>
-        <p class="fd-edition-note" data-studio="workIntro">Van een blik op straat tot het laatste licht aan de kust.</p>
       </header>
       <div class="project-grid" id="projectRail" aria-label="Photography projects"></div><noscript><p><a href="projects/people/">Mensen &amp; Portretten</a> · <a href="projects/street/">Straat &amp; Verhalen</a> · <a href="projects/animals/">Dieren</a> · <a href="projects/nature/">Macro &amp; Detail</a> · <a href="projects/travel/">Reisnotities</a> · <a href="projects/creative/">Creatief Licht</a> · <a href="projects/solar-eclipse-2026/">Zonsverduistering 2026</a></p></noscript>
     </section>
@@ -236,7 +232,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   const selected=picks.map(src=>slides.find(s=>s.src===src)).filter(Boolean);
   slides.splice(0,slides.length,...selected.slice(0,6),...slides.filter(s=>!selected.includes(s)),...selected.slice(6));
   const [prev,play,next]=document.querySelectorAll('.fd-controls button');
-  const stage=host.parentElement, title=document.querySelector('#fd-title'), hero=document.querySelector('#top');
+  const stage=host.parentElement, title=document.querySelector('#fd-title');
   const nodes=new Map();
   let active=true,holding=false;
   const wrap=i=>(i+slides.length)%slides.length;
@@ -246,7 +242,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
     document.querySelector('#heroFrameNumber').textContent=pad(index+1)+' / '+pad(slides.length);
     document.querySelector('#heroCaption').textContent=local(item.title);
     prev.ariaLabel=local(words.prev);next.ariaLabel=local(words.next);
-    play.ariaLabel=local(paused?words.play:words.pause);play.textContent=paused?'▸':'❚❚';
+    play.ariaLabel=local(paused?words.play:words.pause);play.textContent=paused?'▶':'Ⅱ';
     for(const [i,node] of nodes){
       const slide=slides[i];
       node.href='projects/'+slide.project.id+'/?lang='+document.documentElement.lang+'&frame='+encodeURIComponent(slide.src);
@@ -256,17 +252,19 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   }
   function schedule(){
     clearTimeout(timer);
-    if(active&&!holding&&!paused&&!document.hidden&&!hero.contains(document.activeElement))timer=setTimeout(()=>move(1),interval);
+    if(active&&!holding&&!paused&&!document.hidden)timer=setTimeout(()=>move(1),interval);
   }
   function photo(i){
     const a=document.createElement('a'),img=new Image(),edge=document.createElement('i');
     a.className='fd-print';a.draggable=false;img.alt=slides[i].alt||local(slides[i].title);img.draggable=false;
+    const mirror=new Image();mirror.alt='';mirror.className='reflection';
+    img.onload=()=>{mirror.src=img.currentSrc};
     img.onerror=()=>{img.onerror=null;img.removeAttribute('srcset');img.src='images/'+slides[i].src};
-    a.append(img,edge);host.append(a);nodes.set(i,a);return a;
+    a.append(img,edge,mirror);host.append(a);nodes.set(i,a);return a;
   }
   function layout(dir=0){
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-    const radius=w<640?1:2, gap=Math.min(w*.03,46), depth=Math.max(1000,w*1.35);
+    const radius=w<700?1:2, gap=Math.min(w*.03,46), depth=Math.max(1000,w*1.35);
     host.style.perspective=depth+'px';
     const keep=new Set(),ends=[0,0,0];
     for(const d of [0,-1,1,-2,2]){
@@ -274,7 +272,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
       const i=wrap(index+d),side=Math.sign(d),n=Math.abs(d),meta=manifest[slides[i].src];
       keep.add(i);
       const ratio=meta?.width/meta?.height||1.5;
-      const height=Math.min(h*(n===0?.89:n===1?.68:.55),w*(n===0?.72:.46)/ratio,h);
+      const height=Math.min(h*(n===0?1:n===1?.86:.76),w*(w<700?.81:.54)/ratio,n&&w<700?h*.66:h);
       const width=height*ratio;
       const angle=side*(n===1?32:47)*Math.PI/180;
       const half=width*Math.cos(angle)/2;
@@ -333,7 +331,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   stage.onpointerenter=e=>{holding=e.pointerType==='mouse';schedule()};
   stage.onpointerleave=()=>{holding=false;reset()};
   stage.onclick=e=>{if(swiped&&e.detail){e.preventDefault();swiped=false}};
-  hero.addEventListener('focusin',()=>clearTimeout(timer));hero.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+  stage.onfocusin=()=>clearTimeout(timer);stage.onfocusout=schedule;
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting;schedule()}).observe(stage);
   document.addEventListener('visibilitychange',schedule);
   reduced.onchange=()=>{paused=reduced.matches;label();reset()};
@@ -342,10 +340,10 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   rail.onpointermove=e=>{
     const card=e.target.closest('.card-image');if(!card||reduced.matches||e.pointerType!=='mouse')return;
     const r=card.getBoundingClientRect();
-    card.style.setProperty('--fd-tilt-x',(0.5-(e.clientY-r.top)/r.height)*5+'deg');
-    card.style.setProperty('--fd-tilt-y',((e.clientX-r.left)/r.width-.5)*7+'deg');
+    card.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*9+'deg');
+    card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*11+'deg');
   };
-  rail.onpointerout=e=>{const card=e.target.closest('.card-image');if(card&&!card.contains(e.relatedTarget)){card.style.removeProperty('--fd-tilt-x');card.style.removeProperty('--fd-tilt-y')}};
+  rail.onpointerout=e=>{const card=e.target.closest('.card-image');if(card&&!card.contains(e.relatedTarget)){card.style.removeProperty('--rx');card.style.removeProperty('--ry')}};
   schedule();
 })();
 });</script><script src="visit-counter.js?v=20261031-1" defer></script></body>
