@@ -88,7 +88,19 @@ const work=()=>`<section id="work" class="block">
 <div id="display"></div></section>`;
 const about=()=>`<section id="about" class="block">
 <div class="portrait"><img src="${host}images/rafal-wilk-portrait-studio-20261101.webp" alt="Rafał Wilk" loading="lazy" decoding="async" width="1254" height="1254"></div>
-<div class="bio"><p class="eyebrow">${t.navAbout}</p><h2>${t.aboutTitle}.</h2><p>${tr('Een vrouw met haar fiets aan het meer. Een silhouet in een smalle straat. Ik zoek naar het moment waarop het licht iets vertelt over de mensen in beeld.','A woman with her bicycle by the lake. A silhouette in a narrow street. I look for the moment when the light tells you something about the people in the frame.','Kobieta z rowerem nad jeziorem. Sylwetka w wąskiej uliczce. Szukam momentu, w którym światło opowiada coś o ludziach w kadrze.')}</p><p>${tr('Ik woon in Nederland en werk ook op locatie in het buitenland.','I’m based in the Netherlands and available for travel projects.','Mieszkam w Holandii i realizuję też sesje za granicą.')}</p><span class="signature" role="img" aria-label="Rafał Wilk Fotografie"><img loading="lazy" src="${host}images/responsive/A7408846-avif-1800.webp" width="1800" height="1200" alt=""></span></div></section>
+<div class="bio"><p class="eyebrow">${t.navAbout}</p><h2>${tr(
+  "Het begon met muziek.",
+  "It started with music.",
+  "Najpierw była muzyka."
+)}</h2><p>${tr(
+  "Ik ben opgeleid als musicus. De behoefte om iets te maken is er altijd geweest. Tegenwoordig pak ik na het werk mijn camera en fotografeer ik voor mijn plezier.",
+  "I’m a musician by training. I’ve always felt the need to create. These days, I pick up my camera after work and take photographs for the pleasure of it.",
+  "Z wykształcenia jestem muzykiem. Potrzeba tworzenia towarzyszy mi od zawsze. Dziś po pracy sięgam po aparat i fotografuję dla przyjemności."
+)}</p><p>${tr(
+  "Ik probeer graag verschillende camera’s en objectieven uit en experimenteer met vorm en licht. Als het licht net iets anders valt, kan de hele sfeer van een foto veranderen. In de muziek kan één accent hetzelfde doen met een frase.",
+  "I like trying out different cameras and lenses and experimenting with light and form. A subtle shift in the light can change the mood of a photograph, much as a single accent can change the feel of a musical phrase.",
+  "Testuję różne aparaty i obiektywy, eksperymentuję z formą i światłem. Czasem wystarczy, że światło padnie pod innym kątem, by zmienił się nastrój zdjęcia. W muzyce jeden akcent potrafi tak samo zmienić charakter całej frazy."
+)}</p><span class="signature" role="img" aria-label="Rafał Wilk Fotografie"><img loading="lazy" src="${host}images/responsive/A7408846-avif-1800.webp" width="1800" height="1200" alt=""></span></div></section>
 <section id="contact" class="block"><div class="horizon" aria-hidden="true">${still(reel[3],'100vw',true,'')}</div><div><p class="eyebrow">${t.navContact}</p><h2>${tr('Zullen we samen iets maken?','Let’s create something together.','Zróbmy razem coś wyjątkowego.')}</h2><p>${tr('Vertel me over je idee, de locatie en wanneer je wilt afspreken.','Tell me about your idea, the location and a date that works for you.','Napisz, jaki masz pomysł, gdzie i kiedy chcesz się spotkać.')}</p></div>
 <div class="socials">${[['mail','mailto:fotodisogno@gmail.com','E-mail','fotodisogno@gmail.com'],['whatsapp','https://wa.me/31644747733','WhatsApp','+31 6 44 74 77 33'],['instagram',ig,'Instagram','@fotodisogno']].map(([key,url,name,value])=>`<a href="${url}">${icon(key)}<span>${name}</span><strong>${value}</strong></a>`).join('')}</div></section>`;
 const gallery=()=>{
