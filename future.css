@@ -306,3 +306,21 @@ body.project-page{--bg:#22211f;--paper:#f6f1e8;--accent:#d9c4a4;--muted:#c7c1b6;
 .project-page .next-project-canvas{background:radial-gradient(ellipse at center,#484037,#23211e 75%);border-color:#ffffff1a}
 .project-page .next-project-media img{box-shadow:0 14px 20px -5px #0009,0 32px 48px -14px #000c}
 .project-page .project-contact{background:#1d1b19}
+
+/* Editorial collection pages, matched to the FotodiSogno monograph. */
+body.project-page{--bg:#f4f0e8;--paper:#211e1a;--accent:#8b6143;--muted:#665f56;--faint:#746b60;--line:#211e1a26;--series-accent:#8b6143;--azzurro:#8b6143;--azzurro-soft:#8b6143;background:var(--bg)!important;color:var(--paper)}
+.project-page .project-header{background:#f4f0e8f5;border-color:#211e1a20;box-shadow:none}
+.project-page .project-header .brand b{color:#211e1a;font:400 30px/1 'Instrument Serif',Georgia,serif}
+.project-page .project-header .brand small,.project-page .project-back,.project-page .project-header-contact{color:#665f56}
+.project-page .language-switcher button{color:#665f56}
+.project-page .language-switcher button[aria-pressed=true]{color:#211e1a;border-color:#8b6143;background:#8b61430b}
+.project-page .gallery-heading h1{font:400 clamp(44px,6vw,96px)/1.02 'Instrument Serif',Georgia,serif;letter-spacing:-.04em;color:#211e1a}
+.project-page .gallery-card .gallery-image{border:0!important;box-shadow:0 10px 18px -3px #211e1a40,0 26px 36px -17px #211e1a70}
+.project-page .gallery-card:hover .gallery-image{box-shadow:0 14px 22px -3px #211e1a55,0 28px 40px -17px #211e1a80}
+.project-page .gallery-caption{border-color:#211e1a22}
+.project-page .gallery-note{color:#665f56}
+.project-page .next-project-canvas{background:#e8e1d4;border-color:#211e1a1f;color:#211e1a}
+.project-page .project-contact{background:transparent;color:#211e1a}
+.project-page .site-footer{background:#211e1a;color:#c8bfb0;border-color:#ffffff30}
+.project-page .project-lightbox{--paper:#f4f0e8;--muted:#c8bfb0;--accent:#d9c4a4;background:#10100f;color:#f4f0e8}
+.project-page .project-lightbox button,.project-page .project-lightbox .lightbox-counter{color:#f4f0e8}
