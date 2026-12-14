@@ -294,3 +294,15 @@ body { background:var(--bg); }
 .project-page a:focus-visible,.project-page button:focus-visible {
   outline-color:var(--azzurro);
 }
+
+/* Photographic print depth throughout the collection pages. */
+body.project-page{--bg:#22211f;--paper:#f6f1e8;--accent:#d9c4a4;--muted:#c7c1b6;--line:#ffffff22;--azzurro:#d9c4a4;--azzurro-soft:#d9c4a4;background:var(--bg)!important}
+.project-page .project-header{background:#1b1a19f5;border-color:#ffffff17}
+.project-page .gallery-section{background:transparent}
+.project-page .gallery-card .gallery-media{background:transparent!important;overflow:visible}
+.project-page .gallery-card .gallery-image{box-shadow:0 8px 12px -4px #0009,0 22px 30px -10px #000c,0 38px 48px -20px #000c}
+.project-page .gallery-card:hover .gallery-image{opacity:1;box-shadow:0 12px 17px -5px #000b,0 30px 40px -12px #000d}
+.project-page .gallery-caption{padding-top:7px}
+.project-page .next-project-canvas{background:radial-gradient(ellipse at center,#484037,#23211e 75%);border-color:#ffffff1a}
+.project-page .next-project-media img{box-shadow:0 14px 20px -5px #0009,0 32px 48px -14px #000c}
+.project-page .project-contact{background:#1d1b19}
