@@ -98,6 +98,29 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
 #top .fd-print.front .edge{display:none}
 #top .fd-print{box-shadow:0 12px 26px #0007,0 2px 6px #000b}
 
+/* Spatial exhibition: architecture remains behind the photographs. */
+#top.cinema-hero{background:radial-gradient(ellipse at 50% 36%,#3a3227 0%,#201d18 35%,#10100f 79%)}
+#top.cinema-hero:before{background:radial-gradient(ellipse 42% 45% at 50% 35%,#edcb9720,transparent 90%),linear-gradient(180deg,transparent 60%,#0a09082b 79%,#10100f 98%)}
+#top .fd-stage::before{content:"";position:absolute;inset:-9% 0 -18%;pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent 0%,#d1ac7810 13%,transparent 34%,transparent 66%,#d1ac7810 87%,transparent 100%);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+#top .fd-stage::after{content:"";position:absolute;pointer-events:none;z-index:-1;left:8%;right:8%;bottom:-17%;height:28%;border-top:1px solid #d5b68b24;background:radial-gradient(ellipse at 50% 0%,#ceae7824,transparent 68%),linear-gradient(#141310,transparent);transform:perspective(700px) rotateX(56deg);transform-origin:top}
+#top .fd-print.front{box-shadow:0 24px 54px #0009,0 5px 12px #000a,0 0 0 1px #e3c19436}
+#top .fd-print:focus-visible,#top .fd-controls button:focus-visible,#top .fd-work:focus-visible{outline:2px solid #f4d5a5;outline-offset:6px}
+#top .fd-controls button{box-shadow:inset 0 1px 0 #f4d5a51c,0 3px 12px #0002}
+#top .fd-controls button:nth-child(2){box-shadow:none}
+.home-page #work .projects-heading{position:relative;padding-top:28px;border-top:1px solid #d5b68b38}
+.home-page #work .projects-heading:before{content:"";position:absolute;top:-1px;left:0;width:58px;height:1px;background:#e0b988}
+.home-page #work .card-image{outline:1px solid #d5b68b32;outline-offset:5px;box-shadow:0 15px 32px #0006,0 4px 8px #0004}
+.home-page #work .card-link:focus-visible{outline:2px solid #e0b988;outline-offset:10px}
+.home-page #work .card-heading{border-bottom:1px solid #d5b68b26;padding-bottom:14px}
+.home-page #work .card-heading>span{font-variant-numeric:tabular-nums;color:#e0b988}
+@media(max-width:700px){
+ #top .fd-stage::before,#top .fd-stage::after{display:none}
+ #top .fd-print .reflection{display:none}
+ #top .fd-print.front{box-shadow:0 12px 26px #0008,0 0 0 1px #e3c19430}
+ .home-page #work .card-image{outline-offset:3px}
+ .home-page #work .projects-heading{padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){#top .fd-track,#top .fd-print,#work .card-image{transition:none!important}}
 </style>
 </head>
 <body class="home-page">
@@ -141,7 +164,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
         <p class="section-kicker"><span class="section-number">01 /</span><span data-i18n="workEyebrow">Geselecteerd werk</span></p>
         <h2 data-studio="workTitle">Images that define my way of seeing</h2>
       </header>
-      <div class="project-grid" id="projectRail" aria-label="Photography projects"></div><noscript><p><a href="projects/people/">Mensen &amp; Portretten</a> · <a href="projects/street/">Straat &amp; Verhalen</a> · <a href="projects/animals/">Dieren</a> · <a href="projects/nature/">Macro &amp; Detail</a> · <a href="projects/travel/">Reisnotities</a> · <a href="projects/creative/">Creatief Licht</a> · <a href="projects/solar-eclipse-2026/">Zonsverduistering 2026</a></p></noscript>
+      <div class="project-grid" id="projectRail" aria-label="Photography projects"></div><noscript><p><a href="projects/people/">Mensen &amp; Portretten</a> · <a href="projects/street/">Straat &amp; Verhalen</a> · <a href="projects/animals/">Dieren</a> · <a href="projects/nature/">Macro &amp; Detail</a> · <a href="projects/travel/">Reisnotities</a> · <a href="projects/food-drink/">Eten &amp; drinken</a> · <a href="projects/creative/">Creatief Licht</a> · <a href="projects/solar-eclipse-2026/">Zonsverduistering 2026</a></p></noscript>
     </section>
 
     <section class="manifest-section" aria-label="Photography statement">
@@ -252,13 +275,13 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   }
   function schedule(){
     clearTimeout(timer);
-    if(active&&!holding&&!paused&&!document.hidden)timer=setTimeout(()=>move(1),interval);
+    if(active&&!holding&&!paused&&!document.hidden&&!stage.contains(document.activeElement))timer=setTimeout(()=>move(1),interval);
   }
   function photo(i){
     const a=document.createElement('a'),img=new Image(),edge=document.createElement('i');
     a.className='fd-print';a.draggable=false;img.alt=slides[i].alt||local(slides[i].title);img.draggable=false;
     const mirror=new Image();mirror.alt='';mirror.className='reflection';
-    img.onload=()=>{mirror.src=img.currentSrc};
+    img.onload=()=>{if(stage.clientWidth>700&&!reduced.matches)mirror.src=img.currentSrc};
     img.onerror=()=>{img.onerror=null;img.removeAttribute('srcset');img.src='images/'+slides[i].src};
     a.append(img,edge,mirror);host.append(a);nodes.set(i,a);return a;
   }
@@ -271,7 +294,7 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
       if(Math.abs(d)>radius)continue;
       const i=wrap(index+d),side=Math.sign(d),n=Math.abs(d),meta=manifest[slides[i].src];
       keep.add(i);
-      const ratio=meta?.width/meta?.height||1.5;
+      const ratio=meta?.width>0&&meta?.height>0?meta.width/meta.height:1.5;
       const height=Math.min(h*(n===0?1:n===1?.86:.76),w*(w<700?.81:.54)/ratio,n&&w<700?h*.66:h);
       const width=height*ratio;
       const angle=side*(n===1?32:47)*Math.PI/180;
@@ -315,23 +338,23 @@ body.home-page{--bg:#10100f;--paper:#f5f0e7;--accent:#e0b988;--azzurro:#e0b988;-
   document.querySelector('#top').addEventListener('keydown',e=>{
     if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
   });
-  let origin,swiped=false;
+  let origin,swiped=false,activePointer=null;
   stage.ondragstart=e=>e.preventDefault();
-  stage.onpointerdown=e=>{if(e.button!==0)return;e.target.closest('a')?.setPointerCapture(e.pointerId);origin=[e.clientX,e.clientY];swiped=false;clearTimeout(timer)};
+  stage.onpointerdown=e=>{if(e.button!==0||activePointer!==null)return;activePointer=e.pointerId;origin=[e.clientX,e.clientY];swiped=false;clearTimeout(timer)};
   stage.onpointermove=e=>{
-    if(origin&&e.buttons){
+    if(origin&&activePointer===e.pointerId){
       let dx=e.clientX-origin[0];
-      if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(e.clientY-origin[1]))swiped=true;
+      if(!swiped&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(e.clientY-origin[1])){swiped=true;try{stage.setPointerCapture(e.pointerId)}catch{}}
       if(swiped&&!reduced.matches)host.style.transform='translateX('+dx*.35+'px)';
     }else if(!reduced.matches&&e.pointerType==='mouse')host.style.transform='rotateY('+((e.clientX/innerWidth-.5)*-5)+'deg) rotateX('+((e.clientY/innerHeight-.5)*4)+'deg)';
   };
-  function reset(){origin=null;host.style.transform='';schedule()}
-  stage.onpointerup=e=>{if(origin&&swiped)move(e.clientX<origin[0]?1:-1);reset()};
-  stage.onpointercancel=reset;
+  function reset(){origin=null;activePointer=null;host.style.transform='';schedule()}
+  stage.onpointerup=e=>{if(activePointer!==e.pointerId)return;if(origin&&swiped&&Math.abs(e.clientX-origin[0])>24)move(e.clientX<origin[0]?1:-1);reset()};
+  stage.onpointercancel=()=>{swiped=false;reset()};
   stage.onpointerenter=e=>{holding=e.pointerType==='mouse';schedule()};
-  stage.onpointerleave=()=>{holding=false;reset()};
+  stage.onpointerleave=()=>{holding=false;if(activePointer===null||!swiped)reset()};
   stage.onclick=e=>{if(swiped&&e.detail){e.preventDefault();swiped=false}};
-  stage.onfocusin=()=>clearTimeout(timer);stage.onfocusout=schedule;
+  stage.onfocusin=()=>clearTimeout(timer);stage.onfocusout=()=>requestAnimationFrame(schedule);
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting;schedule()}).observe(stage);
   document.addEventListener('visibilitychange',schedule);
   reduced.onchange=()=>{paused=reduced.matches;label();reset()};
