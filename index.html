@@ -435,6 +435,60 @@ body.home-page{--bg:#22211f;--paper:#f6f1e8;--accent:#d9c4a4;--muted:#c7c1b6;--l
 .home-page #work{padding-top:50px}
 }
 @media(prefers-reduced-motion:reduce){.fd-film-frame,.fd-film-frame img{transition:none}}
+
+/* Premium editorial wall: full-width photographic montage, no background ornaments. */
+body.home-page{--bg:#22211f;--paper:#f8f3eb;--accent:#d9c4a4;--muted:#c9c4bb;--line:#ffffff20}
+#top.cinema-hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:calc(var(--header-h,80px) + 14px) clamp(18px,2.7vw,48px) 18px;height:100svh;min-height:790px;max-height:1200px;background:radial-gradient(ellipse at 50% 46%,#554f47 0%,#39352f 46%,#22201d 100%)}
+#top .fd-signature{display:flex;align-items:end;justify-content:space-between;gap:20px;align-self:start;padding:0 6px}
+.fd-title-group{display:flex;align-items:baseline;gap:clamp(16px,2vw,34px);min-width:0}
+#top #heroTitle{font-size:clamp(52px,5vw,89px);line-height:1;letter-spacing:-.04em}
+.fd-intro{font:500 11px/1.5 Manrope,sans-serif;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.fd-edition{display:grid;justify-items:end;gap:5px;padding-bottom:5px;flex-shrink:0}
+#top .fd-edition p{order:0;text-align:right;font-size:10px;letter-spacing:.14em;color:#e3d2bb}
+#fdPortfolioStats{font:500 12px/1.4 Manrope,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+#top .fd-stage{width:100%;height:100%;clip-path:none;isolation:isolate}
+#top .fd-stage:before{display:none!important}
+#top .fd-track{transition:transform .65s cubic-bezier(.2,.7,.25,1)}
+#top .fd-print{background:transparent;box-shadow:0 8px 11px -3px #000b,0 24px 32px -10px #000c,0 42px 58px -22px #000b;transition:transform .72s cubic-bezier(.22,.75,.19,1),width .72s cubic-bezier(.22,.75,.19,1),height .72s cubic-bezier(.22,.75,.19,1)}
+#top .fd-print.front{box-shadow:0 9px 16px -3px #000c,0 25px 38px -8px #000e,0 45px 65px -20px #000c}
+#top .fd-print:not(.front) img:first-child{filter:none}
+#top .fd-print .edge{display:none}
+#top .fd-print:after{box-shadow:inset 0 0 0 1px #fff3}
+#top .fd-desk{padding:9px 5px 0;gap:8px 16px}
+#top .fd-controls button{width:42px;height:42px}
+.fd-contact-sheet{width:100%;max-width:none;grid-template-columns:125px minmax(0,1fr);gap:14px}
+.fd-film-frames{gap:9px;padding:12px 10px 11px;background:#1a1815}
+.fd-film-frame{height:clamp(64px,5.8vw,95px);padding:3px}
+.fd-film-frame img{opacity:.9}
+.fd-film-frame[aria-current=true]{background:#4b4033;border-color:#e5cda9}
+.home-page #work{max-width:1800px;padding:65px clamp(18px,2.7vw,48px) 88px}
+.home-page #work .projects-heading{margin-bottom:20px}
+.home-page #work .project-grid{gap:38px 26px}
+.home-page #work .portfolio-card:nth-child(n) .card-image{padding:0;background:none;height:clamp(260px,29vw,485px)}
+.home-page #work .portfolio-card .card-main{inset:0}
+.home-page #work .portfolio-card .card-heading{padding-top:16px}
+.home-page .manifest-section{margin-inline:clamp(18px,2.7vw,48px)}
+@media(max-width:1100px){.fd-title-group{display:grid;gap:6px}.fd-intro{font-size:10px}}
+@media(max-width:820px){
+#top.cinema-hero{height:auto;min-height:0;max-height:none;gap:15px;padding:calc(var(--header-h,68px) + 16px) 15px 18px}
+#top .fd-signature{align-items:end;gap:10px;padding:0}
+#top #heroTitle{font-size:clamp(45px,10vw,76px)}
+.fd-title-group{gap:5px}.fd-intro{font-size:9px;letter-spacing:.04em}
+.fd-edition{gap:4px;padding-bottom:3px}
+#top .fd-edition p{font-size:9px}
+#fdPortfolioStats{font-size:10px}
+#top .fd-stage{height:clamp(270px,67vw,480px)}
+#top .fd-desk{padding-inline:0;gap:8px}
+.fd-contact-sheet{grid-template-columns:1fr;gap:7px}
+.fd-film-frames{gap:4px;padding:10px 6px}
+.fd-film-frame{height:60px}
+.home-page #work{padding:45px 15px 65px}
+.home-page #work .project-grid{gap:28px 14px}
+.home-page #work .portfolio-card:nth-child(n) .card-image{height:clamp(140px,43vw,340px)}
+}
+@media(max-width:450px){#top .fd-signature{display:grid;grid-template-columns:1fr}.fd-edition{justify-items:start;grid-template-columns:auto 1fr;align-items:center;gap:8px}.fd-title-group{display:flex;flex-wrap:wrap;gap:7px}.fd-intro{font-size:8px}.home-page #work .portfolio-card:nth-child(n) .card-image{height:clamp(240px,72vw,360px)}}
+@media(prefers-reduced-motion:reduce){#top .fd-print{transition:none!important}}
+
 </style>
 </head>
 <body class="home-page">
@@ -462,14 +516,14 @@ body.home-page{--bg:#22211f;--paper:#f6f1e8;--accent:#d9c4a4;--muted:#c7c1b6;--l
 
   <main id="main">
     <section class="cinema-hero" id="top" aria-labelledby="heroTitle">
-      <div class="fd-signature"><p data-studio="heroKicker">Fotograaf / Nederland</p><h1 id="heroTitle">Rafał <em>Wilk</em></h1></div>
+      <div class="fd-signature"><div class="fd-title-group"><h1 id="heroTitle">Rafał <em>Wilk</em></h1><span class="fd-intro" data-studio="heroIntro">Portretten · Straat · Reizen</span></div><div class="fd-edition"><p data-studio="heroKicker">Fotograaf / Nederland</p><span id="fdPortfolioStats"></span></div></div>
       <div class="fd-stage" aria-label="FotodiSogno">
         <div class="fd-track"><a class="fd-print" href="projects/people/?frame=A7409293.jpg" style="aspect-ratio:1.5"><img src="images/responsive/A7409293-jpg-800.webp" fetchpriority="high" alt="Portrait of a cyclist"></a></div>
       </div>
       <div class="fd-desk">
         <div class="fd-label"><span id="heroFrameNumber">01</span><a id="fd-title" href="projects/people/"><span id="heroCaption">Portretten</span> ↗</a></div>
         <div class="fd-controls"><button type="button" aria-label="Previous">←</button><button type="button" aria-label="Pause">Ⅱ</button><button type="button" aria-label="Next">→</button></div>
-        <a class="fd-work" href="#work"><span data-i18n="navWork">Geselecteerd werk</span> ↓</a><div class="fd-contact-sheet" id="fdContactSheet" hidden><div class="fd-film-label"><svg viewBox="0 0 32 25" width="30" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h6l2-4h10l2 4h8v16H2z"/><circle cx="16" cy="15" r="6"/><path d="M25 10h2M4 5h4"/></svg><span id="fdFilmLabel">Contact sheet</span><small>35 mm</small></div><div class="fd-film-frames" id="fdFilmFrames" role="group" aria-label="Photographs"></div></div>
+        <a class="fd-work" href="#work"><span data-i18n="navWork">Geselecteerd werk</span> ↓</a><div class="fd-contact-sheet" id="fdContactSheet" hidden><div class="fd-film-label"><svg viewBox="0 0 32 25" width="30" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h6l2-4h10l2 4h8v16H2z"/><circle cx="16" cy="15" r="6"/><path d="M25 10h2M4 5h4"/></svg><span id="fdFilmLabel">Contact sheet</span><small>FotodiSogno</small></div><div class="fd-film-frames" id="fdFilmFrames" role="group" aria-label="Photographs"></div></div>
       </div>
     </section>
 
@@ -604,6 +658,10 @@ body.home-page{--bg:#22211f;--paper:#f6f1e8;--accent:#d9c4a4;--muted:#c7c1b6;--l
   }
   function label(){
     updateFilm();
+    const stats=document.getElementById('fdPortfolioStats');
+    const countWords={pl:['fotografii','kolekcji'],nl:['foto’s','collecties'],en:['photographs','collections']};
+    const labels=countWords[document.documentElement.lang]||countWords.en;
+    if(stats)stats.textContent=slides.length+' '+labels[0]+' · '+projects.length+' '+labels[1];
     const item=slides[index];
     document.querySelector('#heroFrameNumber').textContent=pad(index+1)+' / '+pad(slides.length);
     document.querySelector('#heroCaption').textContent=local(item.title);
@@ -630,48 +688,53 @@ body.home-page{--bg:#22211f;--paper:#f6f1e8;--accent:#d9c4a4;--muted:#c7c1b6;--l
   }
   function layout(dir=0){
     const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-    const radius=1, gap=Math.min(w*.036,48), depth=Math.max(1200,w*1.6);
+    const wide=w>=860, gap=wide?Math.max(14,Math.min(w*.014,24)):Math.max(9,w*.025);
+    const depth=Math.max(1400,w*1.8);
     host.style.perspective=depth+'px';
-    const keep=new Set(),ends=[0,0,0];
-    for(const d of [0,-1,1,-2,2]){
-      if(Math.abs(d)>radius)continue;
+    const keep=new Set();
+    const aspect=i=>{const m=manifest[slides[i].src];return m?.width>0&&m?.height>0?m.width/m.height:1.5};
+    const fit=(ratio,maxW,maxH)=>{const hh=Math.min(maxH,maxW/ratio);return {width:hh*ratio,height:hh}};
+    const central=fit(aspect(index),w*(wide?.63:.90),h*(wide?.95:.90));
+    const sideW=Math.max(0,(w-central.width)/2-gap*1.6);
+    const sideH=(h-gap*1.8)/2;
+    const offsets=wide?[0,-1,1,-2,2]:w>=450?[0,-1,1]:[0];
+    for(const d of offsets){
       const i=wrap(index+d),side=Math.sign(d),n=Math.abs(d),meta=manifest[slides[i].src];
+      if(keep.has(i))continue;
       keep.add(i);
-      const ratio=meta?.width>0&&meta?.height>0?meta.width/meta.height:1.5;
-      const height=Math.min(h*(n===0?1:n===1?.86:.76),w*(w<700?(n ? .46 : .84):(n ? .30 : .48))/ratio,n&&w<700?h*.66:h);
-      const width=height*ratio;
-      const angle=side*21*Math.PI/180;
-      const half=width*Math.cos(angle)/2;
-      const offset=depth*(n===1?.09:n===2?.18:0);
-      const near=depth+offset-width*Math.abs(Math.sin(angle))/2;
-      const x=side*((ends[side+1]+gap)*near/depth+half);
-      if(!n)ends[0]=ends[2]=half;
-      else ends[side+1]=(Math.abs(x)+half)*depth/(depth+offset+width*Math.abs(Math.sin(angle))/2);
-      const fresh=!nodes.has(i),a=nodes.get(i)||photo(i),img=a.firstChild;
+      const ratio=aspect(i);
+      let size,x=0,y=0,z=0,angle=0;
+      if(!n){size=central}
+      else if(wide){
+        size=fit(ratio,sideW*.98,sideH*.98);
+        x=side*(central.width/2+gap+sideW/2);
+        y=(n===1?-1:1)*(sideH+gap)/2;
+        z=-18;angle=-side*5;
+      }else{
+        size=fit(ratio,w*.30,h*.63);
+        x=side*(central.width/2+gap+size.width*.18);
+        z=-65;angle=-side*12;
+      }
+      const {width,height}=size;
+      const fresh=!nodes.has(i),el=nodes.get(i)||photo(i),img=el.firstChild;
       const variants=meta?.variants;
       img.fetchPriority=n?'low':'high';
-      img.sizes=Math.round(width*(n?.75:1))+'px';
+      img.sizes=Math.round(width)+'px';
       if(fresh){
-        if(variants?.length){
-          img.srcset=variants.map(v=>v.webp+' '+v.width+'w').join(',');
-          img.src=variants[0].webp;
-        }else img.src='images/'+slides[i].src;
+        if(variants?.length){img.srcset=variants.map(v=>v.webp+' '+v.width+'w').join(',');img.src=variants[0].webp}
+        else img.src='images/'+slides[i].src;
       }
-      a.children[1].className='edge'+(side<0?' r':'');
-      a.classList.toggle('front',n===0);
-      if(fresh)a.style.transition='none';
-      a.style.width=h*ratio+'px';a.style.height=h+'px';a.tabIndex=n?-1:0;
-      a.style.zIndex=5-n;
-      const transform='translate(-50%,-50%) translate3d('+x+'px,0,'+(-offset)+'px) rotateY('+angle+'rad) scale('+(height/h)+')';
-      if(fresh&&dir&&!reduced.matches)a.animate([{transform:transform+' translateX('+dir*110+'px)',opacity:0},{transform,opacity:1}],{duration:760,easing:'ease-out'});
-      a.style.transform=transform;
-      if(fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>a.style.removeProperty('transition')));
+      el.children[1].className='edge'+(side<0?' r':'');
+      el.classList.toggle('front',n===0);
+      if(fresh)el.style.transition='none';
+      el.style.width=width+'px';el.style.height=height+'px';el.tabIndex=n?-1:0;
+      el.style.zIndex=n?2:5;
+      const transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+angle+'deg)';
+      el.style.transform=transform;
+      if(fresh&&dir&&!reduced.matches)el.animate([{opacity:0},{opacity:1}],{duration:480,easing:'ease-out'});
+      if(fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.removeProperty('transition')));
     }
-    for(const [i,a] of nodes)if(!keep.has(i)){
-      nodes.delete(i);a.inert=true;
-      if(reduced.matches||!dir)a.remove();
-      else a.animate([{opacity:1},{opacity:0,translate:-dir*130+'px'}],{duration:400,fill:'forwards'}).finished.then(()=>a.remove());
-    }
+    for(const [i,el] of nodes)if(!keep.has(i)){nodes.delete(i);el.inert=true;el.remove()}
     label();
   }
   function move(dir){index=wrap(index+dir);layout(dir);schedule()}
