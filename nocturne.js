@@ -295,10 +295,59 @@ function parallax(scene){
  scene.addEventListener('pointerleave',()=>move(0,0));
 }
 
+// Integrate a finite linear emitter over the wall. All distances are in frame widths.
+// The single static light map is shared by the eight lamps. Only opacity changes on rotation.
+let wallMap;
+function lightGallery(room){
+ if(!room.isConnected)return;
+ if(!wallMap){
+  const surface=document.createElement('canvas'),w=512,h=320;
+  surface.width=w;surface.height=h;
+  const ctx=surface.getContext('2d');
+  if(!ctx)return;
+  const map=ctx.createImageData(w,h),pixels=map.data;
+  const smooth=t=>(t=Math.max(0,Math.min(t,1)),t*t*(3-2*t));
+  // Integral of a cosine-weighted point emitter along a strip, normalized to unity.
+  const F=t=>Math.atan(t)+t/(1+t*t);
+  let seed=1191;
+  for(let j=0;j<h;j++){
+   const y=j/h-.10,spread=.075+Math.max(0,y)*1.24;
+   const falloff=smooth((y+.012)/.072)/(1+Math.pow((y-.066)/.258,2));
+   const spill=Math.exp(-Math.pow((y-.16)/.32,2))*smooth(j/(.10*h));
+   const fade=smooth((1-j/h)*3.1);
+   for(let i=0;i<w;i++){
+    const x=Math.abs((i/w-.5)*1.6);
+    const strip=(F((x+.236)/spread)-F((x-.236)/spread))/Math.PI;
+    const edge=smooth((.8-x)*4.5);
+    const bounce=spill*Math.exp(-x*x/.20);
+    const power=strip*falloff;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const grain=(seed/4294967296-.5);
+    const a=fade*edge*((.52*power+.16*bounce)*(1+.13*grain)+.012*grain);
+    const k=4*(j*w+i);
+    pixels[k]=224+power*29;pixels[k+1]=236+power*11;pixels[k+2]=245-power*16;
+    pixels[k+3]=255*a;
+   }
+  }
+  ctx.putImageData(map,0,0);
+  wallMap=new Promise(resolve=>surface.toBlob(blob=>{
+   if(blob)resolve('url("'+URL.createObjectURL(blob)+'")');
+   else resolve(null);
+  }));
+ }
+ wallMap.then(url=>{if(url&&room.isConnected)room.style.setProperty('--wall-map',url)});
+}
+
+const galleryLamp=`<div class="wall" aria-hidden="true"></div>
+ <div class="sconce" aria-hidden="true">
+  <i class="bracket"></i><i class="bracket"></i>
+  <div class="housing"><i class="cap"></i><i class="cap"></i><i class="diffuser"></i></div>
+ </div>`;
+
 function projectTile(item,i,room=false){
  const f=covers[i];
  return `<a class="tile" aria-label="${t.openStory} · ${local(item.title)}" href="${series(item)}" ${room?`data-item="${i}"`:`id="chapter-${item.id}"`}>
- ${room?`<div class="wall" aria-hidden="true"><i></i></div><div class="reflection" aria-hidden="true">${still(f,'27vw',true,'')}</div><div class="frameSide"></div><div class="frameSide second"></div>`:''}
+ ${room?`${galleryLamp}<div class="reflection" aria-hidden="true">${still(f,'27vw',true,'')}</div><div class="frameSide"></div><div class="frameSide second"></div>`:''}
  <div class="mount">${still(f,'(max-width:680px) 55vw, (max-width:980px) 45vw, 29vw',!room,'')}</div>
  <div class="legend"><h3>${local(item.title)}</h3><span>${count(item.photos.length)}</span></div></a>`;
 }
@@ -338,7 +387,9 @@ function switchMode(k){
  if(k==='cube'){
   d.innerHTML=`<div class="hall"><div class="room"><div class="camera"><div class="track">${projects.map((item,i)=>projectTile(item,i,true)).join('')}</div></div></div>
   <div class="roomTools">${btn('roomPrev','prev',t.previousProject)}<div><a id="roomTitle" aria-live="polite"></a><span id="roomCount"></span></div>${btn('roomNext','next',t.nextProject)}</div></div>`;
-  rotate(0);swipe($('.room'),rotate);parallax($('.room'));
+  const room=$('.room');
+  rotate(0);swipe(room,rotate);parallax(room);
+  lightGallery(room);
   $('#roomPrev').onclick=()=>rotate(-1);$('#roomNext').onclick=()=>rotate(1);
  }
 }
