@@ -31,9 +31,9 @@ const icons={
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k][0]==='<'?icons[k]:`<path d="${icons[k]}"/>`}</svg>`;
 const btn=(id,k,title)=>`<button class="round" id="${id}" aria-label="${title}" title="${title}">${icon(k)}</button>`;
-const brand=`<a class="brand" href="${home}#top"><img alt="" src="/iris.svg?v=gallery2"><span>Fotodi<i>Sogno</i></span></a>`;
+const brand=`<a class="brand" href="${home}#top"><img alt="" src="/iris.svg?v=argent1"><span>Fotodi<i>Sogno</i></span></a>`;
 const ig='https://instagram.com/fotodisogno';
-const open=tr('Openen','Open','Otwórz');
+
 const pause=tr('Pauzeren','Pause','Wstrzymaj'),play=tr('Diavoorstelling','Slideshow','Pokaz slajdów');
 const names=[tr('Start','Home','Start'),'Portfolio',t.navAbout,t.navContact];
 const nav=['top','work','about','contact'];
@@ -49,6 +49,28 @@ const still=(f,size,lazy=true,alt=f.alt)=> {
  return `<img alt="${enc(alt)}" width="${width}" height="${height}" src="${host+variants[0].webp}" srcset="${variants.map(v=>host+v.webp+' '+v.width+'w').join(',')}" sizes="${size}" decoding="async" ${lazy?'loading="lazy"':''}>`;
 };
 const controls=prefix=>btn(prefix+'Prev','prev',t.previous)+btn(prefix+'Next','next',t.next);
+
+const filmstrip=()=>`<div class="deck">
+ <div class="deckInfo">
+  ${btn('auto','play',play)}
+  <div class="legendNow">
+   <div class="position"><span id="slideNo">01</span><span class="meter"><span></span></span><span>${fmt(reel.length)}</span></div>
+   <a id="caption" href="${series(reel[0].group)}" aria-live="polite"></a>
+  </div>
+ </div>
+ <div class="railControl">
+  ${btn('slidePrev','prev',t.previous)}
+  <div class="film" role="group" aria-label="${t.selectedFrames}">
+   <div class="strip">${reel.map((art,i)=>{
+    const {width,height}=files[art.src];
+    return `<button type="button" class="frame" data-step="${i}" style="--aspect:${(width/height).toFixed(5)}" aria-label="${fmt(i+1)} · ${local(art.group.title)}" aria-pressed="${!i}">
+      <span class="print">${still(art,'135px',false,'').replace('<img','<img draggable="false" fetchpriority="low"')}</span>
+    </button>`;
+   }).join('')}</div>
+  </div>
+  ${btn('slideNext','next',t.next)}
+ </div></div>`;
+
 const hero=()=>`<section class="hero" aria-label="FotodiSogno">
 <div class="landscape"><a id="feature" href="${series(reel[0].group)}"><span class="exposure">${still(reel[0],'100vw',false).replace('<img','<img fetchpriority="high"')}</span></a></div>
 <div class="intro">
@@ -57,9 +79,7 @@ const hero=()=>`<section class="hero" aria-label="FotodiSogno">
 <p class="topics">${tr('Portret','Portrait','Portret')}<b></b>${tr('Straat','Street','Ulica')}<b></b>${tr('Reizen','Travel','Podróże')}</p>
 <a class="primary" href="#work">${icon('grid')}${tr('Bekijk portfolio','Explore portfolio','Zobacz portfolio')}</a>
 </div>
-<div class="transport">${controls('slide')}<div class="position"><span id="slideNo">01</span><div class="meter"><div></div></div>${reel.length}</div>${btn('auto','play',play)}</div>
-<div class="film"><canvas width="1600" height="416" aria-hidden="true"></canvas><div class="strip"></div></div>
-<a id="caption" href="${series(reel[0].group)}"></a>
+${filmstrip()}
 </section>`;
 const work=()=>`<section id="work" class="block">
 <div class="workhead"><h2>Portfolio</h2>
@@ -67,8 +87,7 @@ const work=()=>`<section id="work" class="block">
 <label class="modeChoice">${icon('cube')}<select id="mobileMode" aria-label="${tr('Weergave','Display mode','Widok portfolio')}">${modes.map(([k,label])=>`<option value="${k}">${label}</option>`).join('')}</select>${icon('down')}</label></div>
 <div id="display"></div></section>`;
 const about=()=>`<section id="about" class="block">
-<div class="prints"><div class="portrait"><img src="${host}images/rafal-wilk-portrait-studio-20261101.webp" alt="Rafał Wilk" loading="lazy" width="1254" height="1254"></div>
-<button id="authorWork" aria-label="${t.viewImage}"><img loading="lazy" src="${host}images/responsive/DSCF4051-jpg-800.webp" alt="${tr('Vrouw met kat','Woman with a cat','Kobieta z kotem')}" width="1766" height="2048"></button></div>
+<div class="portrait"><img src="${host}images/rafal-wilk-portrait-studio-20261101.webp" alt="Rafał Wilk" loading="lazy" decoding="async" width="1254" height="1254"></div>
 <div class="bio"><p class="eyebrow">${t.navAbout}</p><h2>${t.aboutTitle}.</h2><p>${tr('Een vrouw met haar fiets aan het meer. Een silhouet in een smalle straat. Ik zoek naar het moment waarop het licht iets vertelt over de mensen in beeld.','A woman with her bicycle by the lake. A silhouette in a narrow street. I look for the moment when the light tells you something about the people in the frame.','Kobieta z rowerem nad jeziorem. Sylwetka w wąskiej uliczce. Szukam momentu, w którym światło opowiada coś o ludziach w kadrze.')}</p><p>${tr('Ik woon in Nederland en werk ook op locatie in het buitenland.','I’m based in the Netherlands and available for travel projects.','Mieszkam w Holandii i realizuję też sesje za granicą.')}</p><span class="signature" role="img" aria-label="Rafał Wilk Fotografie"><img loading="lazy" src="${host}images/responsive/A7408846-avif-1800.webp" width="1800" height="1200" alt=""></span></div></section>
 <section id="contact" class="block"><div class="horizon" aria-hidden="true">${still(reel[3],'100vw',true,'')}</div><div><p class="eyebrow">${t.navContact}</p><h2>${tr('Zullen we samen iets maken?','Let’s create something together.','Zróbmy razem coś wyjątkowego.')}</h2><p>${tr('Vertel me over je idee, de locatie en wanneer je wilt afspreken.','Tell me about your idea, the location and a date that works for you.','Napisz, jaki masz pomysł, gdzie i kiedy chcesz się spotkać.')}</p></div>
 <div class="socials">${[['mail','mailto:fotodisogno@gmail.com','E-mail','fotodisogno@gmail.com'],['whatsapp','https://wa.me/31644747733','WhatsApp','+31 6 44 74 77 33'],['instagram',ig,'Instagram','@fotodisogno']].map(([key,url,name,value])=>`<a href="${url}">${icon(key)}<span>${name}</span><strong>${value}</strong></a>`).join('')}</div></section>`;
@@ -118,9 +137,10 @@ langMenu.ontoggle=()=>{if(langMenu.open)$$('#lang a').forEach(a=>{
  const url=new URL(location.href);url.searchParams.set('lang',a.lang);a.href=url.href;
 })};
 function swipe(el,move){
- let x,y;
- el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ let x,y,skip;
+ el.addEventListener('touchstart',e=>{skip=e.touches.length!==1||!!e.target.closest('.film');x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
  el.addEventListener('touchend',e=>{
+ if(skip||e.touches.length)return;
  const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
  if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.6 && !el.classList.contains('zoomed'))move(dx<0?1:-1);
  },{passive:true});
@@ -150,8 +170,8 @@ function updatePhoto(delta){
  img.alt=f.alt;
  img.onload=()=>{if(pool[index]===f){canvas.replaceChildren(img);if(!reduce.matches)img.animate([{opacity:.55},{opacity:1}],{duration:360})}};
  img.onerror=()=>{img.onerror=null;img.src=host+'images/'+f.src};
- img.src=f.special||host+source(f).at(-1).webp;
- if(!f.special){
+ img.src=host+source(f).at(-1).webp;
+ {
   const u=new URL(location.href);u.searchParams.set('frame',f.src);history.replaceState(null,'',u);
  }
 }
@@ -177,103 +197,75 @@ canvas.onclick=e=>{if(e.target===canvas)closeView();else toggleZoom()};
 swipe(canvas,updatePhoto);
 
 
-// Each frame follows the same curved top and bottom rails as the film stock.
-const thumbnails=new Map();
-function markFilm(){
- const film=$('.film'),strip=$('.strip'),canvas=film.querySelector('canvas');
- const ctx=canvas.getContext('2d');
- const edges=[4,235,451,648,830,1002],scale=1.6;
- const top=x=>39+30*Math.sin(x*.0069-.18)-x*.018;
- const height=x=>174-x*.048;
- const point=(x,y)=>[x,top(x)+y*height(x)];
- const items=edges.slice(0,-1).map((a,i)=>reel[wrap(heroIndex+i,reel.length)]);
- function paint(){
-  if(!film.isConnected)return;
-  ctx.setTransform(scale,0,0,scale,0,0);
-  ctx.clearRect(0,0,1000,260);
-  const grad=ctx.createLinearGradient(0,0,1000,0);
-  for(const [x,c] of [[0,'#2e241dee'],[.16,'#15100eeb'],[.42,'#514331e6'],[.68,'#13100dec'],[.86,'#39332ada'],[1,'#0e0e0ec0']])grad.addColorStop(x,c);
-  function path(a,b,y,h){
-   ctx.beginPath();ctx.moveTo(...point(a,y));
-   for(let x=a;x<b;x+=4)ctx.lineTo(...point(x,y));
-   ctx.lineTo(...point(b,y));ctx.lineTo(...point(b,y+h));
-   for(let x=b;x>a;x-=4)ctx.lineTo(...point(x,y+h));
-   ctx.lineTo(...point(a,y+h));ctx.closePath();
-  }
-  path(4,1001,0,1);ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='#e1c39b99';ctx.lineWidth=1.6;ctx.stroke();
-  items.forEach((f,i)=>{
-   const a=edges[i],b=edges[i+1],w=b-a,im=thumbnails.get(f.src);
-   const x0=a+6,x1=b-6;
-   path(x0,x1,.128,.744);ctx.fillStyle='#1d1b19';ctx.fill();
-   if(im?.naturalWidth){
-    ctx.save();ctx.clip();
-    const r=(x1-x0)/(.744*height(a+w/2)),sw=Math.min(im.width,r*im.height),sh=sw/r;
-    const sy=(im.height-sh)*.43;
-    for(let x=x0;x<x1;x++){
-     const sx=(im.width-sw)/2+(x-x0)*sw/(x1-x0);
-     ctx.drawImage(im,sx,sy,sw/(x1-x0)+.7,sh,x,top(x)+.128*height(x),1.75,.744*height(x)+1);
-    }
-    ctx.restore();
-   }
-   ctx.lineWidth=i?1:2.5;ctx.strokeStyle=i?'#000b':'#f4d398';ctx.stroke();
-   for(let k=0;k<8;k++)for(let y of [.062,.938]){
-    const x=a+(k+.5)*w/8;
-    ctx.save();ctx.translate(...point(x,y));ctx.rotate(Math.atan(top(x+1)-top(x)-.048*y));
-    ctx.beginPath();ctx.roundRect(-w*.032,-height(x)*.027,w*.064,height(x)*.054,1.8);
-    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='#000';ctx.fill();
-    ctx.globalCompositeOperation='source-over';ctx.fillStyle=i?'#f5dab447':'#f5dab4ab';ctx.fill();
-    ctx.strokeStyle='#ffdfb588';ctx.lineWidth=1;ctx.stroke();ctx.restore();
-   }
-  });
-  const shine=ctx.createLinearGradient(20,0,960,180);
-  [[0,'#ffffff00'],[.25,'#ffffff00'],[.41,'#ffeac02e'],[.52,'#ffffff00'],[.76,'#0b070932'],[.98,'#ffecce26']].forEach(([n,c])=>shine.addColorStop(n,c));
-  ctx.globalCompositeOperation='source-atop';ctx.fillStyle=shine;ctx.fillRect(0,0,1000,260);ctx.globalCompositeOperation='source-over';
+
+function markFilm(align=true){
+ const film=$('.film');
+ const buttons=$$('.frame');
+ buttons.forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===heroIndex));
+  b.dataset.proximity=String(Math.min(Math.abs(heroIndex-i),2));
+ });
+ const active=buttons[heroIndex];
+ if(align && film.scrollWidth>film.clientWidth+1){
+  const center=active.offsetLeft+active.offsetWidth/2;
+  film.scrollTo({left:center-film.clientWidth/2,behavior:reduce.matches?'instant':'smooth'});
  }
- const focus=strip.contains(document.activeElement);
- strip.innerHTML=items.map((art,i)=>`<button data-step="${i}" style="left:${edges[i]/10}%;width:${(edges[i+1]-edges[i])/10}%;top:${(top(edges[i]+90)+10)/2.6}%;height:${height(edges[i]+90)/2.9}%" aria-label="${i===0?t.viewImage:open} · ${enc(art.alt)}"></button>`).join('');
- if(focus)strip.firstElementChild.focus({preventScroll:true});
- for(const art of items){
-  if(!thumbnails.has(art.src)){
-   const image=new Image();image.src=host+source(art)[0].webp;thumbnails.set(art.src,image);
-  }
-  const image=thumbnails.get(art.src);
-  if(!image.complete)image.onload=()=>requestAnimationFrame(()=>{if(items[0]===reel[heroIndex])paint()});
- }
- paint();
 }
-let requested=0;
+function setupFilm(){
+ const film=$('.film');
+ const refit=new ResizeObserver(()=>markFilm(true));
+ refit.observe(film);
+ film.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const i=Number(e.target.closest('.frame')?.dataset.step);
+  if(!Number.isInteger(i))return;
+  const to={ArrowLeft:wrap(i-1,reel.length),ArrowRight:wrap(i+1,reel.length),Home:0,End:reel.length-1}[e.key];
+  if(to===undefined)return;
+  e.preventDefault();e.stopPropagation();
+  $$('.frame')[to].focus({preventScroll:true});
+  if(to!==requested)changeHero(to-requested);
+ });
+ film.addEventListener('focusin',e=>{
+  const b=e.target.closest('.frame');
+  if(b&&b.matches(':focus-visible')&&film.scrollWidth>film.clientWidth){
+   film.scrollTo({left:b.offsetLeft+(b.offsetWidth-film.clientWidth)/2,behavior:'instant'});
+  }
+ });
+}
+
+let requested=0, loadTicket=0;
 function changeHero(delta){
  requested=wrap(requested+delta,reel.length);
- const target=requested,f=reel[target],link=$('#feature'),caption=$('#caption'),scene=$('.hero');
+ const ticket=++loadTicket,target=requested,f=reel[target],link=$('#feature'),caption=$('#caption'),scene=$('.hero');
  function display(img){
-  if(target!==requested)return;
+  if(ticket!==loadTicket)return;
   heroIndex=target;
   if(img){
-   const old=link.firstElementChild,frame=document.createElement('span');
+   const old=link.lastElementChild,frame=document.createElement('span');
    frame.className='exposure';
    if(files[f.src].height>files[f.src].width){
     frame.classList.add('vertical');
     const backdrop=img.cloneNode();backdrop.alt='';backdrop.className='backdrop';frame.append(backdrop);
    }
+   for(const child of [...link.children])if(child!==old)child.remove();
    frame.append(img);link.append(frame);
    old.setAttribute('aria-hidden','true');
    if(reduce.matches)old.remove();
    else{
-    frame.animate([{opacity:0,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],{duration:940,easing:'cubic-bezier(.22,.6,.35,1)'}).onfinish=()=>old.remove();
-    $('.film canvas').animate([{opacity:.55,transform:`translateX(${Math.sign(delta)*19}px)`},{opacity:1,transform:'translateX(0)'}],{duration:580,easing:'ease-out'});
+    frame.animate([{opacity:0,transform:`translateX(${Math.sign(delta)*1.1}%) scale(1.035)`},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:700,easing:'cubic-bezier(.19,.62,.34,1)'}).onfinish=()=>old.remove();
    }
   }
   scene.style.setProperty('--tone',lighting[heroIndex]);
   scene.dataset.shot=heroIndex;
   link.href=caption.href=series(f.group)+'&frame='+encodeURIComponent(f.src);
-  caption.innerHTML=icon('open')+local(f.group.title);
+  caption.innerHTML=local(f.group.title)+icon('open');
   link.setAttribute('aria-label',t.viewImage+' · '+f.alt);
   $('#slideNo').textContent=fmt(heroIndex+1);
-  $('.meter div').style.width=(100*(heroIndex+1)/reel.length)+'%';
+  $('.meter span').style.width=(100*(heroIndex+1)/reel.length)+'%';
   markFilm();
  }
  if(!delta){display();return}
- const img=new Image();img.alt=f.alt;img.sizes='100vw';
+ const img=new Image();img.alt=f.alt;img.sizes='100vw';img.fetchPriority='high';
  img.onerror=()=>{img.onerror=null;img.removeAttribute('srcset');img.src=host+'images/'+f.src};
  img.onload=()=>display(img);
  img.srcset=source(f).map(v=>host+v.webp+' '+v.width+'w').join(',');img.src=host+source(f).at(-1).webp;
@@ -352,7 +344,11 @@ $('#main').addEventListener('click',e=>{
  if(k){switchMode(k);history.replaceState(null,'','#work');$('#work').scrollIntoView({block:'start'})}
  if(photo!=null)view(p?p.photos:all,Number(photo));
  if(item!=null&&Number(item)!==rotation){e.preventDefault();rotate(Number(item)-rotation)}
- if(step!=null){if(Number(step)===0)view(reel,heroIndex);else changeHero(Number(step))}
+ if(step!=null){
+  const next=Number(step);
+  if(next===heroIndex&&next===requested)view(reel,heroIndex);
+  else if(next!==requested)changeHero(next-requested);
+ }
  if(target.id==='feature'||target.id==='caption'){
   if(e.ctrlKey||e.metaKey)return;
   e.preventDefault();view(reel,heroIndex);
@@ -375,8 +371,8 @@ if(p){
   heroPlaying=!heroPlaying;buttonState($('#auto'),heroPlaying);clearInterval(heroTimer);
   if(heroPlaying)heroTimer=setInterval(()=>{if(!document.hidden&&!viewer.open&&scrollY<innerHeight*.6)changeHero(1)},7500);
  };
+ setupFilm();
  swipe($('.hero'),changeHero);
- $('#authorWork').onclick=()=>view([{special:host+'images/responsive/DSCF4051-jpg-1766.webp',alt:$('#authorWork img').alt},...all],0);
 }
 function tilt(e){
  const card=e.target.closest('.tile');if(!card||e.pointerType!=='mouse'||reduce.matches)return;
