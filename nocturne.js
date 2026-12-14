@@ -295,54 +295,144 @@ function parallax(scene){
  scene.addEventListener('pointerleave',()=>move(0,0));
 }
 
-// Integrate a finite linear emitter over the wall. All distances are in frame widths.
-// The single static light map is shared by the eight lamps. Only opacity changes on rotation.
-let wallMap;
-function lightGallery(room){
+// Bake a tapered, amber haze once. Its motion and intensity are tied to the
+// projection of each photograph, independent of GPU / WebGL availability.
+const galleryLamp=`<div class="illumination" aria-hidden="true">
+ <div class="pool"></div><div class="rays"></div>
+ <div class="oculus"><i></i></div><div class="air"></div>
+ </div><div class="footlight" aria-hidden="true"></div>`;
+let hazeTexture;
+function bakeHaze(room){
  if(!room.isConnected)return;
- if(!wallMap){
-  const surface=document.createElement('canvas'),w=512,h=320;
-  surface.width=w;surface.height=h;
-  const ctx=surface.getContext('2d');
-  if(!ctx)return;
-  const map=ctx.createImageData(w,h),pixels=map.data;
-  const smooth=t=>(t=Math.max(0,Math.min(t,1)),t*t*(3-2*t));
-  // Integral of a cosine-weighted point emitter along a strip, normalized to unity.
-  const F=t=>Math.atan(t)+t/(1+t*t);
-  let seed=1191;
+ if(!hazeTexture){
+  const c=document.createElement('canvas'),w=640,h=384;
+  c.width=w;c.height=h;
+  const ctx=c.getContext('2d');if(!ctx)return;
+  const texture=ctx.createImageData(w,h),pixels=texture.data;
+  let seed=812;
+  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  // Angular scattering sampled in several bands, without a repeating stripe pattern.
+  const bands=[13,32,89].map(n=>Float32Array.from({length:n},random));
+  function sample(b,t){
+   const f=t*(b.length-1),i=Math.floor(f),p=f-i;
+   return b[i]+(b[i+1]-b[i])*p*p*(3-2*p);
+  }
   for(let j=0;j<h;j++){
-   const y=j/h-.10,spread=.075+Math.max(0,y)*1.24;
-   const falloff=smooth((y+.012)/.072)/(1+Math.pow((y-.066)/.258,2));
-   const spill=Math.exp(-Math.pow((y-.16)/.32,2))*smooth(j/(.10*h));
-   const fade=smooth((1-j/h)*3.1);
+   const y=j/h,depth=.051+y*.64,fall=Math.exp(-2.95*y)*(1-y*y);
    for(let i=0;i<w;i++){
-    const x=Math.abs((i/w-.5)*1.6);
-    const strip=(F((x+.236)/spread)-F((x-.236)/spread))/Math.PI;
-    const edge=smooth((.8-x)*4.5);
-    const bounce=spill*Math.exp(-x*x/.20);
-    const power=strip*falloff;
-    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-    const grain=(seed/4294967296-.5);
-    const a=fade*edge*((.52*power+.16*bounce)*(1+.13*grain)+.012*grain);
+    const x=(i+.5)/w-.5,u=x/depth,theta=.5+Math.atan(u)/Math.PI;
+    const spread=u*u;
+    const core=Math.exp(-spread*3.1),penumbra=Math.exp(-spread*1.14);
+    const scatter=.69+.39*sample(bands[0],theta)+.18*sample(bands[1],theta)+.08*sample(bands[2],theta);
+    const glow=Math.exp(-x*x*54-y*6);
+    const shaft=(.53*core+.285*penumbra)*scatter*fall;
+    const gain=(shaft+.27*glow)*(1+.092*(random()-.5))*Math.min(1,(.5-Math.abs(x))*14);
     const k=4*(j*w+i);
-    pixels[k]=224+power*29;pixels[k+1]=236+power*11;pixels[k+2]=245-power*16;
-    pixels[k+3]=255*a;
+    pixels[k]=255;pixels[k+1]=167+66*gain;pixels[k+2]=78+91*gain;
+    pixels[k+3]=255*gain;
    }
   }
-  ctx.putImageData(map,0,0);
-  wallMap=new Promise(resolve=>surface.toBlob(blob=>{
-   if(blob)resolve('url("'+URL.createObjectURL(blob)+'")');
-   else resolve(null);
-  }));
+  ctx.putImageData(texture,0,0);
+  // Sparse motes near the luminous axis.
+  for(let i=0;i<90;i++){
+   const v=.025+random()*.55,x=w*(.5+(random()-.5)*(.08+.77*v));
+   ctx.fillStyle='rgba(255,221,161,'+(.06+random()*.45)+')';
+   ctx.beginPath();ctx.arc(x,h*v,.23+.91*random(),0,Math.PI*2);ctx.fill();
+  }
+  hazeTexture=new Promise(done=>c.toBlob(blob=>done(blob?'url("'+URL.createObjectURL(blob)+'")':null)));
  }
- wallMap.then(url=>{if(url&&room.isConnected)room.style.setProperty('--wall-map',url)});
+ hazeTexture.then(url=>{if(url&&room.isConnected)room.style.setProperty('--haze',url)});
 }
 
-const galleryLamp=`<div class="wall" aria-hidden="true"></div>
- <div class="sconce" aria-hidden="true">
-  <i class="bracket"></i><i class="bracket"></i>
-  <div class="housing"><i class="cap"></i><i class="cap"></i><i class="diffuser"></i></div>
- </div>`;
+// Use one continuous phase for position, exposure, spill and reflections. There
+// is no per-frame layout read or permanent render loop while the gallery rests.
+let galleryScene;
+function setupGallery(room){
+ const hall=room.closest('.hall'),tiles=[...room.querySelectorAll('.tile')],size=tiles.length;
+ let phase=rotation,target=rotation,raf=0,gesture=null,blockClick=false;
+ const blend=(values,d)=>{
+  const i=Math.min(Math.floor(d),values.length-2);
+  return values[i]+(values[i+1]-values[i])*(d-i);
+ };
+ const shifts=[0,119,224,340,440],depths=[0,11,26,45,68],turns=[0,21,34,41,48];
+ function paint(){
+  tiles.forEach((el,i)=>{
+   const offset=wrap(i-phase+size/2,size)-size/2;
+   const d=Math.abs(offset),sign=Math.sign(offset);
+   const level=.96*Math.exp(-1.96*d*d)+.04*Math.exp(-.36*d*d)+.027*d*Math.exp(1-d);
+   const light=.25+.79*Math.exp(-1.02*d*d);
+   const set=(key,v,unit='')=>el.style.setProperty(key,v.toFixed(4)+unit);
+   set('--shift',sign*blend(shifts,d),'%');
+   set('--depth',-blend(depths,d),'vw');
+   set('--turn',-sign*blend(turns,d),'deg');
+   set('--power',level);
+   set('--light',light);
+   set('--aim',-sign*Math.min(1,d));
+   el.style.zIndex=String(100-Math.round(d*20));
+   el.style.visibility=d>2.86?'hidden':'visible';
+  });
+ }
+ function go(to){
+  cancelAnimationFrame(raf);
+  target=to;
+  rotation=wrap(target,size);
+  tiles.forEach((el,i)=>{
+   const d=wrap(i-rotation+size/2,size)-size/2;
+   el.dataset.pos=d;
+   el.tabIndex=d?-1:0;el.inert=Math.abs(d)>2;
+  });
+  $('#roomTitle').textContent=local(projects[rotation].title);
+  $('#roomTitle').href=series(projects[rotation]);
+  $('#roomCount').textContent=fmt(rotation+1)+' / '+fmt(size);
+  const start=phase,dist=target-phase;
+  if(reduce.matches||Math.abs(dist)<.001){phase=target;paint();return}
+  const duration=Math.min(1000,380+410*Math.abs(dist)),at=performance.now();
+  function tick(now){
+   if(!room.isConnected)return;
+   const t=Math.max(0,Math.min(1,(now-at)/duration));
+   phase=start+dist*(t*t*(3-2*t));
+   paint();
+   if(t<1)raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ function step(delta){gesture=null;go(target+wrap(delta+size/2,size)-size/2)}
+ // Swiping changes the emphasis under the finger, including a cancelled swipe.
+ hall.addEventListener('pointerdown',e=>{
+  blockClick=false;
+  if(e.target.closest('.roomTools')||!e.isPrimary||e.button!==0||e.pointerType==='mouse')return;
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,unit:tiles[0].offsetWidth*1.12,drag:false};
+ });
+ hall.addEventListener('pointermove',e=>{
+  const g=gesture;if(!g||e.pointerId!==g.id)return;
+  const dx=g.x-e.clientX,dy=g.y-e.clientY;
+  if(!g.drag){
+   if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){gesture=null;return}
+   if(Math.abs(dx)<9)return;
+   cancelAnimationFrame(raf);
+   g.drag=true;g.start=phase;blockClick=true;
+   hall.setPointerCapture(e.pointerId);
+  }
+  g.delta=Math.max(-1,Math.min(1,dx/g.unit));
+  if(!reduce.matches){phase=g.start+g.delta;paint()}
+ });
+ function finish(e){
+  const g=gesture;if(!g||g.id!==e.pointerId)return;
+  gesture=null;
+  if(g.drag)go(target+(e.type==='pointerup'&&Math.abs(g.delta*g.unit)>35?Math.sign(g.delta):0));
+ }
+ hall.addEventListener('pointerup',finish);
+ hall.addEventListener('pointercancel',finish);
+ hall.addEventListener('click',e=>{
+  if(blockClick&&e.detail){blockClick=false;e.preventDefault();e.stopPropagation()}
+ },true);
+ galleryScene={step};
+ go(rotation);
+ parallax(hall);
+ if('requestIdleCallback' in window)requestIdleCallback(()=>bakeHaze(room),{timeout:320});
+ else requestAnimationFrame(()=>bakeHaze(room));
+}
+function rotate(delta){galleryScene?.step(delta)}
 
 function projectTile(item,i,room=false){
  const f=covers[i];
@@ -351,33 +441,8 @@ function projectTile(item,i,room=false){
  <div class="mount">${still(f,'(max-width:680px) 55vw, (max-width:980px) 45vw, 29vw',!room,'')}</div>
  <div class="legend"><h3>${local(item.title)}</h3><span>${count(item.photos.length)}</span></div></a>`;
 }
-function rotate(delta){
- rotation=wrap(rotation+delta,projects.length);
- $$('.room .tile').forEach((el,i)=>{
-  const d=wrap(i-rotation+4,8)-4,n=Math.abs(d);
-  const move=Math.sign(d)*[0,119,224,340,440][n];
-  if(Math.abs(Number(el.dataset.pos||d)-d)>3){
-   el.getAnimations().forEach(a=>a.cancel());
-   el.style.transition='none';
-   requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.removeProperty('transition')));
-  }
-  el.dataset.pos=d;
-  el.style.setProperty('--shift',move+'%');
-  el.style.setProperty('--depth',(-[0,11,26,45,68][n])+'vw');
-  el.style.setProperty('--turn',(-Math.sign(d)*[0,21,34,41,48][n])+'deg');
-  el.style.setProperty('--light',[1,.74,.38,.1,0][n]);
-  el.style.zIndex=8-n;el.tabIndex=d? -1:0;el.inert=n>2;
- });
- if(delta&&!reduce.matches){
-  const dir=Math.sign(delta);
-  $('.camera').animate([{transform:'translateZ(0)'},{transform:`translate3d(${-dir*1.5}%,0,-65px) rotateY(${dir*2}deg)`,offset:.36},{transform:'translateZ(0)'}],{duration:860,easing:'ease-in-out'});
- }
- $('#roomTitle').textContent=local(projects[rotation].title);
- $('#roomTitle').href=series(projects[rotation]);
- $('#roomCount').textContent=fmt(rotation+1)+' / '+fmt(projects.length);
-}
 function switchMode(k){
- mode=k;
+ galleryScene=null;mode=k;
  $('#mobileMode').value=k;
  $('.modeChoice svg').outerHTML=icon(k);
  $$('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===k));
@@ -388,8 +453,7 @@ function switchMode(k){
   d.innerHTML=`<div class="hall"><div class="room"><div class="camera"><div class="track">${projects.map((item,i)=>projectTile(item,i,true)).join('')}</div></div></div>
   <div class="roomTools">${btn('roomPrev','prev',t.previousProject)}<div><a id="roomTitle" aria-live="polite"></a><span id="roomCount"></span></div>${btn('roomNext','next',t.nextProject)}</div></div>`;
   const room=$('.room');
-  rotate(0);swipe(room,rotate);parallax(room);
-  lightGallery(room);
+  setupGallery(room);
   $('#roomPrev').onclick=()=>rotate(-1);$('#roomNext').onclick=()=>rotate(1);
  }
 }
@@ -438,7 +502,7 @@ if(p){
  swipe($('.hero'),changeHero);
 }
 function tilt(e){
- const card=e.target.closest('.tile');if(!card||e.pointerType!=='mouse'||reduce.matches)return;
+ const card=e.target.closest('.tiles .tile');if(!card||e.pointerType!=='mouse'||reduce.matches)return;
  const rect=card.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
  card.style.setProperty('--rx',(0.5-y)*7+'deg');card.style.setProperty('--ry',(x-.5)*8+'deg');
  card.style.setProperty('--x',x*100+'%');card.style.setProperty('--y',y*100+'%');
