@@ -223,6 +223,76 @@ body.home-page{--bg:#0b0f16;--paper:#f5f4ed;--accent:#e5b982;--muted:#c0c6ce;--f
 @media(max-width:380px){#top #heroTitle{font-size:49px}.fd-optic{width:55px}#top .fd-label{flex-wrap:wrap}#top .fd-desk{padding:10px}.fd-work-index{display:none}}
 @media(prefers-reduced-motion:reduce){#top .fd-print,#top .fd-track,.home-page #work .card-image,.home-page #contact .contact-grid>a{transition:none!important;animation:none!important}.home-page #work .card-image{transform:none!important}}
 
+
+/* Spatial Exhibition 2.0: an actual interactive CSS 3D room and collection navigator. */
+#top.cinema-hero{background:radial-gradient(ellipse at 70% 37%,#415d82 0%,#1d314d 25%,#101722 55%,#090d13 84%)}
+#top .fd-stage{perspective:1300px;clip-path:inset(-15% -3% -31% -2%);min-width:0}
+#top .fd-architecture{inset:-19% 0 -18%;perspective:820px;overflow:visible}
+#top .fd-architecture i{inset:var(--a,3%);border-radius:8px;border-color:#c0d7fa66;transform:translateZ(var(--d,0px)) rotateY(-7deg);box-shadow:0 0 15px #8ab8fc24,inset 0 0 24px #98bcfa15}
+#top .fd-architecture i:nth-child(2){--a:10%;--d:-85px;border-color:#a9c8ef50}
+#top .fd-architecture i:nth-child(3){--a:18%;--d:-170px;border-color:#a9c8ef40}
+#top .fd-architecture i:nth-child(4){--a:27%;--d:-255px;border-color:#a9c8ef30}
+#top .fd-stage::after{height:51%;bottom:-32%;background:repeating-linear-gradient(90deg,transparent 0 62px,#a7c8f246 63px 64px),repeating-linear-gradient(0deg,transparent 0 36px,#a7c8f236 37px 38px),radial-gradient(ellipse at 50% 0%,#80a7db55,transparent 74%);mask-image:linear-gradient(black,transparent 95%)}
+.fd-optic{width:clamp(110px,13vw,200px);margin-top:24px}
+.fd-optic-stack{transform:rotateX(22deg) rotateY(-37deg) rotateZ(-12deg);transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.fd-optic:hover .fd-optic-stack{transform:rotateX(4deg) rotateY(-8deg) rotateZ(9deg)}
+.fd-optic-ring:nth-child(1){--z:-30px}
+.fd-optic-ring:nth-child(2){--z:-5px}
+.fd-optic-ring:nth-child(3){--z:25px}
+.fd-optic-glass{transform:translateZ(43px)}
+.fd-optic-blades{transform:translateZ(50px)}
+.fd-room-toolbar{max-width:1500px;margin:0 auto 23px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fd-room-toolbar[hidden],.fd-room-chapters[hidden],.fd-room-navigation[hidden]{display:none!important}
+.fd-room-heading{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.fd-room-heading strong{font:600 11px/1.5 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#b8cce4}
+.fd-room-heading i{display:block;width:8px;height:8px;background:#e5b982;box-shadow:0 0 15px #e5b98280;border-radius:50%}
+.fd-view-switch{display:flex;gap:4px;padding:4px;border:1px solid #a9c5ed40;border-radius:13px;background:#0a1018}
+.fd-view-switch button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid transparent;border-radius:9px;color:#c6d3e2;font:600 12px/1.25 Manrope,sans-serif}
+.fd-view-switch button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fd-view-switch button[aria-pressed=true]{background:linear-gradient(135deg,#d9ba8d,#b78c5c);color:#141b23;border-color:#f5dcad;box-shadow:0 5px 15px #0005}
+.fd-view-switch button:not([aria-pressed=true]):hover{background:#25364c}
+.home-page #work[data-view=spatial] #projectRail{position:relative;display:block;isolation:isolate;height:clamp(470px,43vw,650px);perspective:1500px;overflow:hidden;border:1px solid #adc8e84d;border-radius:24px;background:radial-gradient(ellipse at 50% 18%,#7394bf49,transparent 49%),linear-gradient(110deg,#101d30,#25394f 48%,#101c2c);box-shadow:0 24px 60px #0007,inset 0 0 70px #020508a0}
+.home-page #work[data-view=spatial] #projectRail:before{content:"";position:absolute;inset:12% 13% 17%;z-index:-1;pointer-events:none;border:1px solid #a5c3e86b;box-shadow:0 0 70px #98beff1d,inset 0 0 60px #98beff0e;transform:translateZ(-180px);background:repeating-linear-gradient(90deg,#adcaed10 0 1px,transparent 1px 95px)}
+.home-page #work[data-view=spatial] #projectRail:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-18%;right:-18%;height:47%;bottom:-13%;transform-origin:top;transform:rotateX(61deg);background:repeating-linear-gradient(90deg,transparent 0 87px,#a1bee94a 88px 89px),repeating-linear-gradient(0deg,transparent 0 39px,#a1bee93d 40px 41px),radial-gradient(ellipse at 50% 0%,#91b7e54b,transparent 72%);mask-image:linear-gradient(black,transparent)}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card:nth-child(n){display:flex;position:absolute;top:48%;left:50%;width:43%;max-width:620px;margin:0;transform-origin:center;transform-style:preserve-3d;padding:14px;box-shadow:0 32px 55px #0009,inset 0 1px 0 #edf6ff30;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .35s,border-color .25s!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card[data-room-slot="0"]{z-index:3;transform:translate(-50%,-50%) translateZ(30px)!important;border-color:#d6e5f38c;opacity:1!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card[data-room-slot="-1"]{z-index:2;transform:translate(-50%,-50%) translate3d(-91%,4%,-170px) rotateY(42deg) scale(.81)!important;opacity:1!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card[data-room-slot="1"]{z-index:2;transform:translate(-50%,-50%) translate3d(91%,4%,-170px) rotateY(-42deg) scale(.81)!important;opacity:1!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card[data-room-slot="off"]{display:none!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-image{height:clamp(190px,23vw,340px);transform:none!important;padding:10px}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-main{position:absolute;inset:10px;width:auto;height:auto}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-heading{padding:15px 3px 12px}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-heading h3{font-size:clamp(24px,2.75vw,45px);overflow-wrap:anywhere}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-details{font-size:11px}
+.fd-room-navigation{max-width:1500px;margin:15px auto 0;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:16px}
+.fd-room-navigation button{border:1px solid #b2c9e64d;background:#172438;border-radius:12px;min-height:48px;color:#f5deb9;font-size:23px}
+.fd-room-navigation button:hover{background:#e5b982;color:#101722}
+.fd-room-current{text-align:center;min-width:0;color:#e8edf5;font-size:13px;letter-spacing:.03em;overflow-wrap:anywhere}
+.fd-room-current small{display:block;color:#aabed5;font-size:10px;letter-spacing:.16em;margin-top:3px}
+.fd-room-chapters{max-width:1500px;margin:20px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fd-room-chapters button{display:flex;align-items:center;gap:10px;min-height:49px;min-width:0;text-align:left;border:1px solid #b4cbe52e;border-radius:10px;background:#141e2d;color:#d9e3ed;padding:9px 12px;font:500 12px/1.35 Manrope,sans-serif}
+.fd-room-chapters button span:first-child{color:#e5b982;font-variant-numeric:tabular-nums;font-size:11px}
+.fd-room-chapters button span:last-child{overflow-wrap:anywhere}
+.fd-room-chapters button[aria-current=true]{border-color:#e5b982;background:#293446;box-shadow:inset 3px 0 #e5b982}
+.fd-room-chapters button:hover{border-color:#c6d6e7}
+@media(min-width:821px){#top .fd-signature{padding-right:10px}#top #heroTitle{font-size:clamp(66px,7vw,125px)}}
+@media(max-width:820px){
+#top .fd-stage{clip-path:inset(-8% -4% -13% -4%)}
+.fd-optic{width:clamp(65px,16vw,120px);margin:0 4px 0 12px}
+#top .fd-architecture{inset:-6% 0 -3%}
+#top .fd-stage::after{bottom:-12%;height:23%}
+.fd-room-heading{flex-basis:100%}.fd-view-switch{width:100%}.fd-view-switch button{flex:1}
+.home-page #work[data-view=spatial] #projectRail{height:clamp(390px,85vw,540px);border-radius:16px;perspective:900px}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card:nth-child(n){width:82%;max-width:450px;top:49%;padding:10px}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card[data-room-slot="-1"]{transform:translate(-50%,-50%) translate3d(-78%,0,-190px) rotateY(38deg) scale(.68)!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card[data-room-slot="1"]{transform:translate(-50%,-50%) translate3d(78%,0,-190px) rotateY(-38deg) scale(.68)!important}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-image{height:clamp(190px,54vw,330px)}
+.home-page #work[data-view=spatial] #projectRail .portfolio-card .card-heading h3{font-size:clamp(24px,6vw,36px)}
+.fd-room-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fd-room-chapters button{font-size:11px;padding:8px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.fd-optic-stack,.home-page #work[data-view=spatial] #projectRail .portfolio-card:nth-child(n){transition:none!important}}
+
 </style>
 </head>
 <body class="home-page">
@@ -266,7 +336,7 @@ body.home-page{--bg:#0b0f16;--paper:#f5f4ed;--accent:#e5b982;--muted:#c0c6ce;--f
         <p class="section-kicker"><span class="section-number">01 /</span><span data-i18n="workEyebrow">Geselecteerd werk</span></p>
         <span class="fd-work-index" aria-hidden="true">01 / 08</span><h2 data-studio="workTitle">Images that define my way of seeing</h2>
       </header>
-      <div class="project-grid" id="projectRail" aria-label="Photography projects"></div><noscript><p><a href="projects/people/">Mensen &amp; Portretten</a> · <a href="projects/street/">Straat &amp; Verhalen</a> · <a href="projects/animals/">Dieren</a> · <a href="projects/nature/">Macro &amp; Detail</a> · <a href="projects/travel/">Reisnotities</a> · <a href="projects/food-drink/">Eten &amp; drinken</a> · <a href="projects/creative/">Creatief Licht</a> · <a href="projects/solar-eclipse-2026/">Zonsverduistering 2026</a></p></noscript>
+      <div class="fd-room-toolbar" id="fdRoomToolbar" hidden><div class="fd-room-heading"><i aria-hidden="true"></i><strong id="fdRoomLabel">Spatial exhibition</strong></div><div class="fd-view-switch" role="group" id="fdViewSwitch" aria-label="Gallery view"><button type="button" id="fdSpatialView" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9L12 2Zm0 10 10-4.5M12 12 2 7.5M12 12v10"/></svg><span>3D</span></button><button type="button" id="fdGridView" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Grid</span></button></div></div><div class="project-grid" id="projectRail" aria-label="Photography projects"></div><div class="fd-room-navigation" id="fdRoomNavigation" hidden><button type="button" id="fdRoomPrev" aria-label="Previous collection">←</button><div class="fd-room-current" aria-live="polite"><strong id="fdRoomTitle"></strong><small id="fdRoomCounter"></small></div><button type="button" id="fdRoomNext" aria-label="Next collection">→</button></div><div class="fd-room-chapters" id="fdRoomChapters" hidden role="group" aria-label="Collections"></div><noscript><p><a href="projects/people/">Mensen &amp; Portretten</a> · <a href="projects/street/">Straat &amp; Verhalen</a> · <a href="projects/animals/">Dieren</a> · <a href="projects/nature/">Macro &amp; Detail</a> · <a href="projects/travel/">Reisnotities</a> · <a href="projects/food-drink/">Eten &amp; drinken</a> · <a href="projects/creative/">Creatief Licht</a> · <a href="projects/solar-eclipse-2026/">Zonsverduistering 2026</a></p></noscript>
     </section>
 
     <section class="manifest-section" aria-label="Photography statement">
@@ -471,5 +541,67 @@ body.home-page{--bg:#0b0f16;--paper:#f5f4ed;--accent:#e5b982;--muted:#c0c6ce;--f
   rail.onpointerout=e=>{const card=e.target.closest('.card-image');if(card&&!card.contains(e.relatedTarget)){card.style.removeProperty('--rx');card.style.removeProperty('--ry')}};
   schedule();
 })();
-});</script><script src="visit-counter.js?v=20261031-1" defer></script></body>
+});</script><script src="visit-counter.js?v=20261031-1" defer></script>
+<script>
+(function(){
+  'use strict';
+  function init(){
+    const work=document.getElementById('work'),rail=document.getElementById('projectRail');
+    const toolbar=document.getElementById('fdRoomToolbar'), nav=document.getElementById('fdRoomNavigation'), chapters=document.getElementById('fdRoomChapters');
+    const spatial=document.getElementById('fdSpatialView'),grid=document.getElementById('fdGridView');
+    if(!work||!rail||!toolbar||!nav||!chapters||!spatial||!grid)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width:820px)');
+    const words={
+      nl:{room:'Ruimtelijke expositie',grid:'Raster',spatial:'3D-galerij',view:'Galerijweergave',previous:'Vorige collectie',next:'Volgende collectie',chapters:'Collecties'},
+      en:{room:'Spatial exhibition',grid:'Grid',spatial:'3D gallery',view:'Gallery view',previous:'Previous collection',next:'Next collection',chapters:'Collections'},
+      pl:{room:'Wystawa przestrzenna',grid:'Siatka',spatial:'Galeria 3D',view:'Widok galerii',previous:'Poprzednia kolekcja',next:'Następna kolekcja',chapters:'Kolekcje'}
+    };
+    let mode=narrow.matches||reduced.matches?'grid':'spatial',active=0,chosen=false;
+    const cards=()=>Array.from(rail.querySelectorAll('.portfolio-card'));
+    const prev=document.getElementById('fdRoomPrev'),next=document.getElementById('fdRoomNext'),title=document.getElementById('fdRoomTitle'),counter=document.getElementById('fdRoomCounter');
+    const language=()=>words[document.documentElement.lang]||words.en;
+    const label=card=>card.querySelector('h3')?.textContent||'';
+    const number=n=>String(n).padStart(2,'0');
+    function update(){
+      const items=cards(),n=items.length;
+      if(!n){toolbar.hidden=true;return}
+      toolbar.hidden=false;active=((active%n)+n)%n;
+      const isSpatial=mode==='spatial';
+      work.dataset.view=mode;spatial.setAttribute('aria-pressed',String(isSpatial));grid.setAttribute('aria-pressed',String(!isSpatial));
+      nav.hidden=!isSpatial;chapters.hidden=!isSpatial;
+      for(let i=0;i<n;i++){
+        const card=items[i],slot=i===active?'0':i===(active+n-1)%n?'-1':i===(active+1)%n?'1':'off';
+        if(isSpatial){card.dataset.roomSlot=slot;card.inert=slot==='off';if(slot==='off')card.setAttribute('aria-hidden','true');else card.removeAttribute('aria-hidden')}
+        else {delete card.dataset.roomSlot;card.inert=false;card.removeAttribute('aria-hidden')}
+      }
+      title.textContent=label(items[active]);counter.textContent=number(active+1)+' / '+number(n);
+      const ix=document.querySelector('.fd-work-index');if(ix)ix.textContent=number(n)+' '+language().chapters.toUpperCase();
+      Array.from(chapters.children).forEach((button,i)=>button.setAttribute('aria-current',String(i===active)));
+    }
+    function rebuild(){
+      const w=language(),items=cards();
+      document.getElementById('fdRoomLabel').textContent=w.room;
+      document.getElementById('fdViewSwitch').setAttribute('aria-label',w.view);
+      spatial.querySelector('span').textContent=w.spatial;grid.querySelector('span').textContent=w.grid;
+      prev.setAttribute('aria-label',w.previous);next.setAttribute('aria-label',w.next);chapters.setAttribute('aria-label',w.chapters);
+      chapters.replaceChildren(...items.map((card,i)=>{
+        const b=document.createElement('button'),num=document.createElement('span'),txt=document.createElement('span');
+        b.type='button';num.textContent=number(i+1);txt.textContent=label(card);b.append(num,txt);
+        b.addEventListener('click',()=>{active=i;update()});
+        return b;
+      }));
+      update();
+    }
+    function select(view){chosen=true;mode=view;update()}
+    spatial.addEventListener('click',()=>select('spatial'));grid.addEventListener('click',()=>select('grid'));
+    prev.addEventListener('click',()=>{active--;update()});next.addEventListener('click',()=>{active++;update()});
+    nav.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();active+=e.key==='ArrowLeft'?-1:1;update()}});
+    narrow.addEventListener('change',()=>{if(!chosen){mode=narrow.matches||reduced.matches?'grid':'spatial';update()}});
+    reduced.addEventListener('change',()=>{if(!chosen){mode=narrow.matches||reduced.matches?'grid':'spatial';update()}});
+    new MutationObserver(rebuild).observe(rail,{childList:true});
+    rebuild();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script></body>
 </html>
