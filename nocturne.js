@@ -122,7 +122,7 @@ document.documentElement.lang=lang;
 document.title=(p?local(p.title)+' | ':'')+'FotodiSogno | Rafał Wilk';
 $('#site').innerHTML=`<div id="top"></div><a class="skip" href="#main">${tr('Naar de inhoud','Skip to content','Przejdź do treści')}</a>
 <header>${brand}<nav id="nav">${nav.map((v,i)=>`<a href="${home}#${v}" data-nav="${v}">${names[i]}</a>`).join('')}</nav>
-<div class="tools"><button id="ambience" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 17V6L20 3V15M9 9L20 6"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="mute" d="M2 2L22 22"/></svg></button><a class="ig" href="${ig}" aria-label="Instagram">${icon('instagram')}</a>
+<div class="tools"><button id="ambience" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class="mute" d="M2 2L22 22"/></svg></button><a class="ig" href="${ig}" aria-label="Instagram">${icon('instagram')}</a>
 <details id="lang"><summary aria-label="${tr('Taal','Language','Język')}">${icon('globe')}${lang.toUpperCase()}${icon('down')}</summary>
 <div>${languages.map((l,i)=>`<a hreflang="${l}" lang="${l}" class="${lang===l?'active':''}" href="?lang=${l}">${['Nederlands','English','Polski'][i]}</a>`).join('')}</div></details>
 <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></header>
@@ -138,24 +138,21 @@ style.textContent=`
 .intro h1,.intro h1 em{color:var(--shot,var(--accent));transition:color 1.15s}
 .intro h1{text-shadow:0 2px 9px #000b,0 5px 35px #0009}
 .intro .primary{background:var(--shot,var(--accent));transition:background-color 1.15s,transform .25s,filter .25s}
-.hall .illumination{opacity:1}
-.hall .pictureBar{left:32%;width:36%;top:3%;height:2.55%;transform:translateZ(14px);border-radius:1em;
- background:linear-gradient(180deg,#141414,#7c7669 9%,#413f3b 19%,#242320 41%,#0d0e10 75%,#060606);
- box-shadow:0 -1px 1px #ada08b59,0 3px 6px #000b}
-.pictureBar:before{content:'';position:absolute;left:42%;width:16%;bottom:100%;height:93%;background:linear-gradient(90deg,#090909,#524c42 10%,#171719 20% 80%,#514a3e 90%,#080808);border-radius:2px 2px 0 0}
-.pictureBar b{inset:0 4%;border-inline:2px solid #9a805a88;border-radius:3px}
-.pictureBar i{inset:68% 5% -4%;border-radius:50%;opacity:var(--ignition);background:#fff8df;box-shadow:0 1px 3px #fff3bb,0 3px 9px #ffcf80,0 6px 22px 3px #ffae5677}
+.hall .illumination{opacity:var(--fixture);pointer-events:none}
+.hall .museumSpot{position:absolute;width:15%;height:auto;left:42.5%;top:-1%;overflow:visible;transform:translateY(calc((var(--fixture) - 1)*12%));filter:drop-shadow(0 3px 4px #0009)}
+.hall .museumSpot *{position:static}
+.museumSpot .glass{opacity:var(--ignition)}
 .hall .air{opacity:var(--ignition);background:radial-gradient(ellipse 32% 26% at 50% 20%,#fff5cd85,#ffc28330 48%,transparent)}
-.hall .rays{height:81%;opacity:var(--beam);transform-origin:50% 0;transform:skewX(calc(var(--dx,0)*5deg)) scaleX(var(--fan)) scaleY(var(--reach));transition:none}
-.hall .pool{opacity:var(--beam);transform-origin:50% 4%;transform:scaleX(var(--fan)) scaleY(var(--reach));background:radial-gradient(ellipse 42% 52% at 50% 28%,#ffdb98aa,#f0ac594d 53%,transparent),radial-gradient(ellipse 49% 70% at 50% 35%,#ffa14542,transparent)}
-.hall .footlight{opacity:var(--bounce);filter:blur(4px)}
+.hall .rays{top:8%;height:81%;opacity:calc(.63 * var(--beam));transform-origin:50% 0;transform:skewX(calc(var(--dx,0)*5deg)) scaleX(var(--fan)) scaleY(var(--reach));transition:none}
+.hall .pool{opacity:var(--beam);transform-origin:50% 4%;transform:scaleX(var(--fan)) scaleY(var(--reach));background:radial-gradient(ellipse 42% 52% at 50% 28%,#ffdfab75,#f0b87933 53%,transparent),radial-gradient(ellipse 49% 70% at 50% 35%,#ffa14542,transparent)}
+.hall .footlight{opacity:calc(.68 * var(--bounce));filter:blur(4px)}
 .hall .reflection{opacity:calc(.035 + .26 * var(--bounce))}
 .hall .mount:after{content:'';position:absolute;pointer-events:none;opacity:var(--beam);
  background:radial-gradient(ellipse 75% 55% at calc(50% + 9% * var(--dx,0)) -8%,#fff5cf4d,transparent 90%),linear-gradient(112deg,transparent 37%,#fff5dc12 48%,transparent 59%) 0 0/210% 100%;
  background-position:50% 0,calc(100% - var(--beam)*68%) 0}
 .hall .shaft{position:absolute;pointer-events:none;left:-18%;top:-23%;width:136%;height:112%;transform-origin:50% 0;
  transform:translateZ(19px) scaleX(var(--fan)) scaleY(var(--reach)) skewX(calc(var(--dx,0)*-4deg));
- opacity:var(--beam);background:conic-gradient(from 147deg at 50% -6%,transparent 2deg,#ffdfa117 12deg,#fff1ce3b 32deg,#ffdc9c20 47deg,transparent 64deg);filter:blur(5px);
+ opacity:var(--beam);background:conic-gradient(from 147deg at 50% -6%,transparent 2deg,#ffdfa117 12deg,#fff1ce22 32deg,#ffdc9c20 47deg,transparent 64deg);filter:blur(5px);
  mask-image:linear-gradient(#000c,transparent 85%)}
 
 #ambience{width:32px;height:40px;padding:4px;color:white}
@@ -173,26 +170,19 @@ function indicate(){
  audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk'):tr('Geluid aan','Enable sound','Włącz dźwięk');
  audioButton.setAttribute('aria-label',audioButton.title);
 }
-let soundtrack,trackSource,pageSample;
-// CC0 recordings: https://freesound.org/people/Beussa/sounds/749880/ and https://freesound.org/people/Bigvegie/sounds/695992/
-function loadScore(){
- const decode=async file=>{
-  const response=await fetch('/'+file+'.mp3');
-  if(!response.ok)throw Error(file);
-  return ctx.decodeAudioData(await response.arrayBuffer());
- };
- decode('jazz').then(buffer=>{soundtrack=buffer;syncSound()}).catch(()=>{});
- decode('page').then(buffer=>{pageSample=buffer}).catch(()=>{});
+let pageSample;
+// Beussa, Page turned, CC0 https://freesound.org/people/Beussa/sounds/749880/
+async function loadPaper(){
+ try{
+  const response=await fetch('/page.mp3');
+  if(response.ok)pageSample=await ctx.decodeAudioData(await response.arrayBuffer());
+ }catch{}
 }
 function syncSound(){
  indicate();
  const on=enabled&&!document.hidden&&ctx?.state==='running';
  if(bus)bus.gain.setTargetAtTime(on?.38:0,ctx.currentTime,.09);
- if(on&&soundtrack&&!trackSource){
-  trackSource=ctx.createBufferSource();trackSource.buffer=soundtrack;trackSource.loop=true;
-  const gain=ctx.createGain();gain.gain.value=.46;
-  trackSource.connect(gain).connect(bus);trackSource.start();
- }
+
 }
 function startSound(){
  if(!enabled||document.hidden)return;
@@ -200,7 +190,7 @@ function startSound(){
   if(!ctx){
    ctx=new (window.AudioContext||window.webkitAudioContext)();
    bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
-   ctx.onstatechange=syncSound;loadScore();
+   ctx.onstatechange=syncSound;loadPaper();
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   syncSound();
@@ -400,7 +390,17 @@ function parallax(scene){
 // projection of each photograph, independent of GPU / WebGL availability.
 const galleryLamp=`<div class="illumination" aria-hidden="true">
  <div class="pool"></div><div class="rays"></div>
- <div class="pictureBar"><b></b><i></i></div><div class="air"></div>
+ <svg class="museumSpot" viewBox="0 0 120 86" focusable="false">
+<defs>
+<linearGradient id="fdsSteel"><stop stop-color="#07080a"/><stop offset=".18" stop-color="#28282a"/><stop offset=".34" stop-color="#4c4945"/><stop offset=".62" stop-color="#242427"/><stop offset=".94" stop-color="#090a0d"/><stop offset="1" stop-color="#5a5650"/></linearGradient>
+<radialGradient id="fdsLens"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#fff2cb"/><stop offset=".88" stop-color="#d89f5b"/><stop offset="1" stop-color="#533820"/></radialGradient></defs>
+<rect x="37" y="1" width="46" height="6" rx="3" fill="url(#fdsSteel)"/>
+<path d="M60 6V13M34 39V19Q34 13 40 13H80Q86 13 86 19V39" stroke="#484641" stroke-width="4" fill="none"/>
+<path d="M38 25Q60 17 82 25L86 62Q60 78 34 62Z" fill="url(#fdsSteel)"/>
+<path d="M37 33Q60 26 83 33M35 55Q60 46 85 55" stroke="#101011" fill="none" stroke-width="2"/>
+<ellipse cx="60" cy="63" rx="26" ry="10" fill="#121213" stroke="#756957"/>
+<ellipse cx="60" cy="63" rx="21" ry="7" stroke="#393531" fill="#080809"/>
+<ellipse class="glass" cx="60" cy="63" rx="17" ry="5.7" fill="url(#fdsLens)"/></svg><div class="air"></div>
  </div><div class="shaft" aria-hidden="true"></div><div class="footlight" aria-hidden="true"></div>`;
 let hazeTexture;
 function bakeHaze(room){
@@ -457,27 +457,34 @@ function setupGallery(room){
  };
  const shifts=[0,119,224,340,440],depths=[0,11,26,45,68],turns=[0,21,34,41,48];
  const ramp=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
- let exposure=1,lastPaint=0;
+ const holder=document.createElement('template');
+ holder.innerHTML=galleryLamp;
+ const lampNodes=Array.from(holder.content.children);
+ let exposure=0,lastPaint=0;
  function paint(now=performance.now(),moving=false){
   const dt=Math.max(0,Math.min(50,now-lastPaint));lastPaint=now;
+  const focused=wrap(Math.round(phase),size);
   const center=Math.abs(phase-Math.round(phase));
-  const desired=ramp(1-center/.46);
-  if(!moving||reduce.matches)exposure=desired;
-  else if(exposure>desired)exposure=desired;
-  else exposure+=(desired-exposure)*(1-Math.exp(-dt/178));
-  if(exposure>.996)exposure=1;
+  const settled=Math.abs(phase-target)<.00001&&!gesture?.drag;
+  if(reduce.matches)exposure=settled?1:0;
+  else if(!settled)exposure=Math.min(exposure,ramp(1-center/.18));
+  else exposure=Math.min(1,exposure+dt/1450);
+  if(lampNodes[0].parentNode!==tiles[focused]){
+   tiles[focused].prepend(...lampNodes);
+   if(!reduce.matches)exposure=0;
+  }
   tiles.forEach((el,i)=>{
    const offset=wrap(i-phase+size/2,size)-size/2;
    const d=Math.abs(offset),sign=Math.sign(offset);
-   const proximity=d<.46?exposure:0;
-   const ignition=ramp(proximity*2.15),level=ramp((proximity-.12)/.88);
-   const bounce=ramp((proximity-.53)/.47);
+   const proximity=i===focused?exposure:0;
+   const ignition=ramp((proximity-.10)/.42),level=ramp((proximity-.16)/.74);
+   const bounce=ramp((proximity-.45)/.55);
    const light=.34+.18*Math.exp(-2*d*d)+.55*level;
    const set=(key,v,unit='')=>el.style.setProperty(key,v.toFixed(4)+unit);
    set('--shift',sign*blend(shifts,d),'%');
    set('--depth',-blend(depths,d),'vw');
    set('--turn',-sign*blend(turns,d),'deg');
-   set('--ignition',ignition);set('--beam',level);set('--bounce',bounce);
+   set('--fixture',ramp(proximity/.32));set('--ignition',ignition);set('--beam',level);set('--bounce',bounce);
    set('--fan',.44+.56*level);set('--reach',.15+.85*ramp(proximity*1.16));
    set('--power',level);
    set('--light',light);
@@ -500,12 +507,12 @@ function setupGallery(room){
   $('#roomTitle').href=series(projects[rotation]);
   $('#roomCount').textContent=fmt(rotation+1)+' / '+fmt(size);
   const start=phase,dist=target-phase;
-  if(reduce.matches||Math.abs(dist)<.001){phase=target;paint();return}
-  const duration=Math.min(1000,480+440*Math.abs(dist)),at=performance.now();
+  if(reduce.matches){phase=target;paint();return}
+  const duration=Math.abs(dist)<.001?1:Math.min(1000,480+440*Math.abs(dist)),at=performance.now();
   function tick(now){
    if(!room.isConnected)return;
    const t=Math.max(0,Math.min(1,(now-at)/duration));
-   phase=start+dist*(t*t*(3-2*t));
+   phase=t===1?target:start+dist*(t*t*(3-2*t));
    paint(now,true);
    if(t<1||exposure<1)raf=requestAnimationFrame(tick);
   }
@@ -552,7 +559,7 @@ function rotate(delta){galleryScene?.step(delta)}
 function projectTile(item,i,room=false){
  const f=covers[i];
  return `<a class="tile" aria-label="${t.openStory} · ${local(item.title)}" href="${series(item)}" ${room?`data-item="${i}"`:`id="chapter-${item.id}"`}>
- ${room?`${galleryLamp}<div class="reflection" aria-hidden="true">${still(f,'27vw',true,'')}</div><div class="frameSide"></div><div class="frameSide second"></div>`:''}
+ ${room?`<div class="reflection" aria-hidden="true">${still(f,'27vw',true,'')}</div><div class="frameSide"></div><div class="frameSide second"></div>`:''}
  <div class="mount">${still(f,'(max-width:680px) 55vw, (max-width:980px) 45vw, 29vw',!room,'')}</div>
  <div class="legend"><h3>${local(item.title)}</h3><span>${count(item.photos.length)}</span></div></a>`;
 }
