@@ -31,7 +31,9 @@ const icons={
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k][0]==='<'?icons[k]:`<path d="${icons[k]}"/>`}</svg>`;
 const btn=(id,k,title)=>`<button class="round" id="${id}" aria-label="${title}" title="${title}">${icon(k)}</button>`;
-const brand=`<a class="brand" href="${home}#top"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20x2%3D%221%22%20y1%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f2ffff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a1d6d6%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Cg%20stroke%3D%22url(%23sky)%22%20stroke-width%3D%222.6%22%3E%3Cpath%20d%3D%22M2%2028Q3%2016%2015%2016H22Q26%2016%2029%2011Q31%208%2037%208H43Q48%208%2049%2014Q50%2016%2055%2016Q62%2016%2062%2025V45M10%2015V12H17V15M6%2027Q4%2033%204%2046Q4%2052%2011%2052H26M41%2052Q64%2048%2059%2056%22%2F%3E%3Cpath%20d%3D%22M31%2019C13%2020%209%2051%2031%2053C52%2055%2059%2026%2040%2020%22%2F%3E%3Cpath%20stroke-width%3D%222%22%20d%3D%22M30%2046C34%2042%2039%2048%2033%2049C30%2049%2030%2047%2030%2046M34%2049C41%2047%2030%2024%2035%2015C38%209%2042%2018%2037%2024C33%2029%2024%2033%2027%2040C30%2046%2041%2044%2040%2037C39%2031%2030%2033%2031%2039%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><span>Fotodi<i>Sogno</i></span></a>`;
+const brand=`<a class="brand" href="${home}#top"><svg aria-hidden="true" class="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+<g stroke="currentColor" stroke-width="2.6"><path d="M2 28Q3 16 15 16H22Q26 16 29 11Q31 8 37 8H43Q48 8 49 14Q50 16 55 16Q62 16 62 25V45M10 15V12H17V15M6 27Q4 33 4 46Q4 52 11 52H26M41 52Q64 48 59 56"/><path d="M31 19C13 20 9 51 31 53C52 55 59 26 40 20"/><path stroke-width="2" d="M30 46C34 42 39 48 33 49C30 49 30 47 30 46M34 49C41 47 30 24 35 15C38 9 42 18 37 24C33 29 24 33 27 40C30 46 41 44 40 37C39 31 30 33 31 39"/></g></svg><span>Fotodi<i>Sogno</i></span></a>`;
 const ig='https://instagram.com/fotodisogno';
 
 const pause=tr('Pauzeren','Pause','Wstrzymaj'),play=tr('Diavoorstelling','Slideshow','Pokaz slajdów');
@@ -120,7 +122,7 @@ document.documentElement.lang=lang;
 document.title=(p?local(p.title)+' | ':'')+'FotodiSogno | Rafał Wilk';
 $('#site').innerHTML=`<div id="top"></div><a class="skip" href="#main">${tr('Naar de inhoud','Skip to content','Przejdź do treści')}</a>
 <header>${brand}<nav id="nav">${nav.map((v,i)=>`<a href="${home}#${v}" data-nav="${v}">${names[i]}</a>`).join('')}</nav>
-<div class="tools"><a class="ig" href="${ig}" aria-label="Instagram">${icon('instagram')}</a>
+<div class="tools"><button id="ambience" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 17V6L20 3V15M9 9L20 6"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="mute" d="M2 2L22 22"/></svg></button><a class="ig" href="${ig}" aria-label="Instagram">${icon('instagram')}</a>
 <details id="lang"><summary aria-label="${tr('Taal','Language','Język')}">${icon('globe')}${lang.toUpperCase()}${icon('down')}</summary>
 <div>${languages.map((l,i)=>`<a hreflang="${l}" lang="${l}" class="${lang===l?'active':''}" href="?lang=${l}">${['Nederlands','English','Polski'][i]}</a>`).join('')}</div></details>
 <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></header>
@@ -128,6 +130,85 @@ $('#site').innerHTML=`<div id="top"></div><a class="skip" href="#main">${tr('Naa
 <footer class="site-footer">${brand}<small>© ${new Date().getFullYear()} Rafał Wilk</small><a class="round" href="#top" aria-label="${names[0]}">${icon('up')}</a></footer>
 <dialog id="viewer" aria-label="${t.viewImage}"><div class="screenbar"><span id="viewTitle"></span><span id="index"></span>${btn('run','play',play)}${btn('zoom','zoom',tr('Zoomen','Zoom','Powiększ'))}${btn('exit','close',t.close)}</div>
 <div id="canvas"></div>${controls('view')}<div id="note"></div></dialog>`;
+const style=document.createElement('style');
+style.textContent=`
+.brand span{color:white}
+.camera{width:1.45em;height:1.45em;color:var(--shot,var(--accent));transition:color 1.15s,transform .6s}
+.brand:hover .camera{transform:scale(1.07)}
+.intro h1,.intro h1 em{color:var(--shot,var(--accent));transition:color 1.15s}
+.intro h1{text-shadow:0 2px 9px #000b,0 5px 35px #0009}
+.intro .primary{background:var(--shot,var(--accent));transition:background-color 1.15s,transform .25s,filter .25s}
+.hall .oculus i{opacity:var(--power)}
+.hall .illumination{opacity:var(--power)}
+#ambience{width:32px;height:40px;padding:4px;color:white}
+#ambience svg{width:21px;height:21px}
+#ambience[aria-pressed=true]{color:var(--shot,var(--accent))}
+#ambience[aria-pressed=true] .mute{display:none}
+@media(max-width:480px){header .tools{gap:5px}header .brand{gap:5px;font-size:clamp(18px,5.6vw,24px)}}
+`;
+document.head.append(style);
+const audioButton=$('#ambience');
+let ctx,bus,timer,bar=0,enabled=true;
+try{enabled=localStorage.getItem('fdsSound')!=='off'}catch{}
+function indicate(){
+ const playing=enabled&&ctx?.state==='running';
+ audioButton.setAttribute('aria-pressed',String(playing));
+ audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk'):tr('Geluid aan','Enable sound','Włącz dźwięk');
+ audioButton.setAttribute('aria-label',audioButton.title);
+}
+function phrase(){
+ const chord=[[38,57,60,65,69],[34,53,60,62,69],[41,57,60,64,67],[36,55,62,64,69],[31,53,58,62,69],[34,53,57,62,65],[33,52,55,60,64],[36,55,58,62,67]][bar++%8];
+ chord.forEach((note,i)=>{
+  const at=ctx.currentTime+[0,.14,.53,1.52,bar%2?2.45:3.18][i];
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.frequency.value=440*2**((note-69)/12);
+  gain.gain.setValueAtTime(0,at);
+  gain.gain.linearRampToValueAtTime(i?.058:.084,at+(i?.07:.32));
+  gain.gain.exponentialRampToValueAtTime(.0001,at+(i?4.6:6.5));
+  osc.connect(gain).connect(bus);osc.start(at);osc.stop(at+7);
+ });
+}
+function syncSound(){
+ indicate();
+ const on=enabled&&!document.hidden&&ctx?.state==='running';
+ if(bus)bus.gain.setTargetAtTime(on?.36:0,ctx.currentTime,.12);
+ if(on&&!timer){phrase();timer=setInterval(phrase,4800)}
+ if(!on&&timer){clearInterval(timer);timer=null}
+}
+function startSound(){
+ if(!enabled||document.hidden)return;
+ try{
+  if(!ctx){
+   ctx=new (window.AudioContext||window.webkitAudioContext)();
+   bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
+   ctx.onstatechange=syncSound;
+  }
+  if(ctx.state!=='running')ctx.resume().catch(()=>{});
+  syncSound();
+ }catch{audioButton.hidden=true}
+}
+audioButton.onclick=()=>{
+ enabled=!(enabled&&ctx?.state==='running');
+ try{localStorage.setItem('fdsSound',enabled?'on':'off')}catch{}
+ if(enabled)startSound();else syncSound();
+};
+for(const event of ['pointerdown','click','keydown'])document.addEventListener(event,e=>{
+ if(!audioButton.contains(e.target)&&ctx?.state!=='running')startSound();
+},true);
+document.addEventListener('visibilitychange',()=>document.hidden?syncSound():startSound());
+indicate();startSound();
+let lastTurn=-1;
+function pageTurn(){
+ if(!enabled||ctx?.state!=='running'||ctx.currentTime-lastTurn<.16)return;
+ const t=lastTurn=ctx.currentTime;
+ const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.46),ctx.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(.68+.32*Math.sin(i*.009));
+ const src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),vol=ctx.createGain();
+ src.buffer=buf;bp.type='bandpass';bp.Q.value=.75;
+ bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(3600,t+.13);bp.frequency.exponentialRampToValueAtTime(540,t+.45);
+ for(const [x,y] of [[0,0],[.04,.075],[.09,.025],[.18,.16],[.31,.025],[.34,.08],[.45,0]])vol.gain.linearRampToValueAtTime(y,t+x);
+ src.connect(bp).connect(vol).connect(bus);src.start(t);
+}
 const header=$('header'),menu=$('#menu'),langMenu=$('#lang');
 function showMenu(active){
  header.classList.toggle('expanded',active);
@@ -172,6 +253,7 @@ function playView(value){
  if(value)viewTimer=setInterval(()=>{if(viewer.open&&!document.hidden)updatePhoto(1)},6000);
 }
 function updatePhoto(delta){
+ if(delta)pageTurn();
  index=wrap(index+delta,pool.length);
  const f=pool[index],group=f.group||p;
  canvas.classList.remove('zoomed');$('#zoom').setAttribute('aria-pressed','false');
@@ -251,7 +333,10 @@ function changeHero(delta){
  const ticket=++loadTicket,target=requested,f=reel[target],link=$('#feature'),caption=$('#caption'),scene=$('.hero');
  function display(img){
   if(ticket!==loadTicket)return;
+  if(heroIndex!==target)pageTurn();
   heroIndex=target;
+  const shot=selection.indexOf(f.src);
+  document.body.style.setProperty('--shot',['#b7dafa','#ffc479','#d9dce6','#ffb691','#e9c188','#b7cafa','#bbd99e','#f3bb76','#ff7771','#ff9d42'][shot]||'#fff');
   if(img){
    const old=link.lastElementChild,frame=document.createElement('span');
    frame.className='exposure';
@@ -267,7 +352,7 @@ function changeHero(delta){
     frame.animate([{opacity:0,transform:`translateX(${Math.sign(delta)*1.1}%) scale(1.035)`},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:700,easing:'cubic-bezier(.19,.62,.34,1)'}).onfinish=()=>old.remove();
    }
   }
-  scene.style.setProperty('--tone',lighting[heroIndex]);
+  scene.style.setProperty('--tone',shot===8?'224 61 48':lighting[shot]);
   scene.dataset.shot=heroIndex;
   link.href=caption.href=series(f.group)+'&frame='+encodeURIComponent(f.src);
   caption.innerHTML=local(f.group.title)+icon('open');
@@ -359,8 +444,9 @@ function setupGallery(room){
   tiles.forEach((el,i)=>{
    const offset=wrap(i-phase+size/2,size)-size/2;
    const d=Math.abs(offset),sign=Math.sign(offset);
-   const level=.96*Math.exp(-1.96*d*d)+.04*Math.exp(-.36*d*d)+.027*d*Math.exp(1-d);
-   const light=.25+.79*Math.exp(-1.02*d*d);
+   const proximity=Math.max(0,1-d/.43);
+   const level=proximity*proximity*(3-2*proximity);
+   const light=.34+.18*Math.exp(-2*d*d)+.55*level;
    const set=(key,v,unit='')=>el.style.setProperty(key,v.toFixed(4)+unit);
    set('--shift',sign*blend(shifts,d),'%');
    set('--depth',-blend(depths,d),'vw');
@@ -374,6 +460,7 @@ function setupGallery(room){
  }
  function go(to){
   cancelAnimationFrame(raf);
+  if(to!==target)pageTurn();
   target=to;
   rotation=wrap(target,size);
   tiles.forEach((el,i)=>{
