@@ -301,7 +301,11 @@ em{font-weight:400;color:#cce8eb}
 .site-footer .brand{font-size:1.55rem}
 .site-footer small{margin-left:auto}
 .site-footer .round{order:2}
-.site-footer .visit-counter{display:none}
+.site-footer .visit-counter{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:36px;padding:5px 12px;border:1px solid var(--line);border-radius:18px;background:#ffffff06}
+.site-footer .visit-counter-badge{height:22px;width:auto;border-radius:4px}
+.site-footer .visit-counter [hidden]{display:none}
+.site-footer .visit-counter-status{font-size:.82rem}
+@media(max-width:680px){.site-footer .visit-counter{order:3}.site-footer .round{margin-left:auto}}
 
 
 body[data-project="people"]{--room:92 69 60;--accent:#edd1bd}
