@@ -138,15 +138,16 @@ style.textContent=`
 .intro h1,.intro h1 em{color:var(--shot,var(--accent));transition:color 1.15s}
 .intro h1{text-shadow:0 2px 9px #000b,0 5px 35px #0009}
 .intro .primary{background:var(--shot,var(--accent));transition:background-color 1.15s,transform .25s,filter .25s}
-.hall .oculus i{opacity:var(--power)}
-
-.hall .illumination{opacity:var(--ignition)}
-.hall .oculus{width:19%;left:40.5%;height:4.7%;top:1.55%;opacity:1;
- background:radial-gradient(ellipse closest-side,#fff9dc 12%,#ffc783 42%,#9c7248 48%,#261d16 52%,#090a0d 67%,#8d8272 70%,#1b1b1e 76%,#09090a 95%);
- box-shadow:0 -4px 0 #14151a,0 -6px 1px #49423b,0 -9px 10px #000b,0 1px 2px #f7dab7}
-.hall .oculus i{opacity:var(--ignition);background:radial-gradient(ellipse,#fffef7 26%,#ffe4b2 55%,#eb9746 85%);box-shadow:0 2px 8px #fff5cf,0 5px 25px #ffb659}
-.hall .rays{height:80%;opacity:var(--beam);transform:skewX(calc(var(--dx,0)*7deg)) scaleX(var(--fan)) scaleY(var(--reach));transition:none}
-.hall .pool{opacity:var(--beam);transform-origin:50% 4%;transform:scaleX(var(--fan))}
+.hall .illumination{opacity:1}
+.hall .pictureBar{left:32%;width:36%;top:3%;height:2.55%;transform:translateZ(14px);border-radius:1em;
+ background:linear-gradient(180deg,#141414,#7c7669 9%,#413f3b 19%,#242320 41%,#0d0e10 75%,#060606);
+ box-shadow:0 -1px 1px #ada08b59,0 3px 6px #000b}
+.pictureBar:before{content:'';position:absolute;left:42%;width:16%;bottom:100%;height:93%;background:linear-gradient(90deg,#090909,#524c42 10%,#171719 20% 80%,#514a3e 90%,#080808);border-radius:2px 2px 0 0}
+.pictureBar b{inset:0 4%;border-inline:2px solid #9a805a88;border-radius:3px}
+.pictureBar i{inset:68% 5% -4%;border-radius:50%;opacity:var(--ignition);background:#fff8df;box-shadow:0 1px 3px #fff3bb,0 3px 9px #ffcf80,0 6px 22px 3px #ffae5677}
+.hall .air{opacity:var(--ignition);background:radial-gradient(ellipse 32% 26% at 50% 20%,#fff5cd85,#ffc28330 48%,transparent)}
+.hall .rays{height:81%;opacity:var(--beam);transform-origin:50% 0;transform:skewX(calc(var(--dx,0)*5deg)) scaleX(var(--fan)) scaleY(var(--reach));transition:none}
+.hall .pool{opacity:var(--beam);transform-origin:50% 4%;transform:scaleX(var(--fan)) scaleY(var(--reach));background:radial-gradient(ellipse 42% 52% at 50% 28%,#ffdb98aa,#f0ac594d 53%,transparent),radial-gradient(ellipse 49% 70% at 50% 35%,#ffa14542,transparent)}
 .hall .footlight{opacity:var(--bounce);filter:blur(4px)}
 .hall .reflection{opacity:calc(.035 + .26 * var(--bounce))}
 .hall .mount:after{content:'';position:absolute;pointer-events:none;opacity:var(--beam);
@@ -154,7 +155,7 @@ style.textContent=`
  background-position:50% 0,calc(100% - var(--beam)*68%) 0}
 .hall .shaft{position:absolute;pointer-events:none;left:-18%;top:-23%;width:136%;height:112%;transform-origin:50% 0;
  transform:translateZ(19px) scaleX(var(--fan)) scaleY(var(--reach)) skewX(calc(var(--dx,0)*-4deg));
- opacity:var(--beam);background:conic-gradient(from 147deg at 50% -6%,transparent 2deg,#ffdfa117 12deg,#fff1ce3b 32deg,#ffdc9c20 47deg,transparent 64deg);
+ opacity:var(--beam);background:conic-gradient(from 147deg at 50% -6%,transparent 2deg,#ffdfa117 12deg,#fff1ce3b 32deg,#ffdc9c20 47deg,transparent 64deg);filter:blur(5px);
  mask-image:linear-gradient(#000c,transparent 85%)}
 
 #ambience{width:32px;height:40px;padding:4px;color:white}
@@ -172,15 +173,16 @@ function indicate(){
  audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk'):tr('Geluid aan','Enable sound','Włącz dźwięk');
  audioButton.setAttribute('aria-label',audioButton.title);
 }
-let soundtrack,trackSource,leaves=[],turnIndex=0;
+let soundtrack,trackSource,pageSample;
+// CC0 recordings: https://freesound.org/people/Beussa/sounds/749880/ and https://freesound.org/people/Bigvegie/sounds/695992/
 function loadScore(){
  const decode=async file=>{
   const response=await fetch('/'+file+'.mp3');
   if(!response.ok)throw Error(file);
   return ctx.decodeAudioData(await response.arrayBuffer());
  };
- decode('sera').then(buffer=>{soundtrack=buffer;syncSound()}).catch(()=>{});
- ['folio0','folio1'].forEach(file=>decode(file).then(buffer=>leaves.push(buffer)).catch(()=>{}));
+ decode('jazz').then(buffer=>{soundtrack=buffer;syncSound()}).catch(()=>{});
+ decode('page').then(buffer=>{pageSample=buffer}).catch(()=>{});
 }
 function syncSound(){
  indicate();
@@ -218,10 +220,10 @@ let lastTurn=-1;
 function pageTurn(){
  if(!enabled||ctx?.state!=='running'||ctx.currentTime-lastTurn<.16)return;
  const t=lastTurn=ctx.currentTime;
- if(!leaves.length)return;
+ if(!pageSample)return;
  const src=ctx.createBufferSource(),gain=ctx.createGain();
- src.buffer=leaves[turnIndex++%leaves.length];src.playbackRate.value=.965+Math.random()*.07;
- gain.gain.value=.41;src.connect(gain).connect(bus);src.start(t);
+ src.buffer=pageSample;
+ gain.gain.value=.82;src.connect(gain).connect(bus);src.start(t);
 }
 const header=$('header'),menu=$('#menu'),langMenu=$('#lang');
 function showMenu(active){
@@ -398,7 +400,7 @@ function parallax(scene){
 // projection of each photograph, independent of GPU / WebGL availability.
 const galleryLamp=`<div class="illumination" aria-hidden="true">
  <div class="pool"></div><div class="rays"></div>
- <div class="oculus"><i></i></div><div class="air"></div>
+ <div class="pictureBar"><b></b><i></i></div><div class="air"></div>
  </div><div class="shaft" aria-hidden="true"></div><div class="footlight" aria-hidden="true"></div>`;
 let hazeTexture;
 function bakeHaze(room){
@@ -417,7 +419,7 @@ function bakeHaze(room){
    return b[i]+(b[i+1]-b[i])*p*p*(3-2*p);
   }
   for(let j=0;j<h;j++){
-   const y=j/h,depth=.051+y*.64,fall=Math.exp(-2.95*y)*(1-y*y);
+   const y=j/h,depth=.142+y*.58,fall=Math.exp(-2.95*y)*(1-y*y);
    for(let i=0;i<w;i++){
     const x=(i+.5)/w-.5,u=x/depth,theta=.5+Math.atan(u)/Math.PI;
     const spread=u*u;
@@ -455,12 +457,20 @@ function setupGallery(room){
  };
  const shifts=[0,119,224,340,440],depths=[0,11,26,45,68],turns=[0,21,34,41,48];
  const ramp=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
- function paint(){
+ let exposure=1,lastPaint=0;
+ function paint(now=performance.now(),moving=false){
+  const dt=Math.max(0,Math.min(50,now-lastPaint));lastPaint=now;
+  const center=Math.abs(phase-Math.round(phase));
+  const desired=ramp(1-center/.46);
+  if(!moving||reduce.matches)exposure=desired;
+  else if(exposure>desired)exposure=desired;
+  else exposure+=(desired-exposure)*(1-Math.exp(-dt/178));
+  if(exposure>.996)exposure=1;
   tiles.forEach((el,i)=>{
    const offset=wrap(i-phase+size/2,size)-size/2;
    const d=Math.abs(offset),sign=Math.sign(offset);
-   const proximity=Math.max(0,1-d/.43);
-   const ignition=ramp(proximity*3.1),level=ramp((proximity-.12)/.88);
+   const proximity=d<.46?exposure:0;
+   const ignition=ramp(proximity*2.15),level=ramp((proximity-.12)/.88);
    const bounce=ramp((proximity-.53)/.47);
    const light=.34+.18*Math.exp(-2*d*d)+.55*level;
    const set=(key,v,unit='')=>el.style.setProperty(key,v.toFixed(4)+unit);
@@ -468,7 +478,7 @@ function setupGallery(room){
    set('--depth',-blend(depths,d),'vw');
    set('--turn',-sign*blend(turns,d),'deg');
    set('--ignition',ignition);set('--beam',level);set('--bounce',bounce);
-   set('--fan',.18+.82*level);set('--reach',.09+.91*ramp(proximity*1.35));
+   set('--fan',.44+.56*level);set('--reach',.15+.85*ramp(proximity*1.16));
    set('--power',level);
    set('--light',light);
    set('--aim',-sign*Math.min(1,d));
@@ -496,8 +506,8 @@ function setupGallery(room){
    if(!room.isConnected)return;
    const t=Math.max(0,Math.min(1,(now-at)/duration));
    phase=start+dist*(t*t*(3-2*t));
-   paint();
-   if(t<1)raf=requestAnimationFrame(tick);
+   paint(now,true);
+   if(t<1||exposure<1)raf=requestAnimationFrame(tick);
   }
   raf=requestAnimationFrame(tick);
  }
