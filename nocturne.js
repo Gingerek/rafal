@@ -468,7 +468,7 @@ function setupGallery(room){
   const settled=Math.abs(phase-target)<.00001&&!gesture?.drag;
   if(reduce.matches)exposure=settled?1:0;
   else if(!settled)exposure=Math.min(exposure,ramp(1-center/.18));
-  else exposure=Math.min(1,exposure+dt/1450);
+  else exposure=Math.min(1,exposure+dt/1100);
   if(lampNodes[0].parentNode!==tiles[focused]){
    tiles[focused].prepend(...lampNodes);
    if(!reduce.matches)exposure=0;
