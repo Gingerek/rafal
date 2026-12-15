@@ -139,7 +139,24 @@ style.textContent=`
 .intro h1{text-shadow:0 2px 9px #000b,0 5px 35px #0009}
 .intro .primary{background:var(--shot,var(--accent));transition:background-color 1.15s,transform .25s,filter .25s}
 .hall .oculus i{opacity:var(--power)}
-.hall .illumination{opacity:var(--power)}
+
+.hall .illumination{opacity:var(--ignition)}
+.hall .oculus{width:19%;left:40.5%;height:4.7%;top:1.55%;opacity:1;
+ background:radial-gradient(ellipse closest-side,#fff9dc 12%,#ffc783 42%,#9c7248 48%,#261d16 52%,#090a0d 67%,#8d8272 70%,#1b1b1e 76%,#09090a 95%);
+ box-shadow:0 -4px 0 #14151a,0 -6px 1px #49423b,0 -9px 10px #000b,0 1px 2px #f7dab7}
+.hall .oculus i{opacity:var(--ignition);background:radial-gradient(ellipse,#fffef7 26%,#ffe4b2 55%,#eb9746 85%);box-shadow:0 2px 8px #fff5cf,0 5px 25px #ffb659}
+.hall .rays{height:80%;opacity:var(--beam);transform:skewX(calc(var(--dx,0)*7deg)) scaleX(var(--fan)) scaleY(var(--reach));transition:none}
+.hall .pool{opacity:var(--beam);transform-origin:50% 4%;transform:scaleX(var(--fan))}
+.hall .footlight{opacity:var(--bounce);filter:blur(4px)}
+.hall .reflection{opacity:calc(.035 + .26 * var(--bounce))}
+.hall .mount:after{content:'';position:absolute;pointer-events:none;opacity:var(--beam);
+ background:radial-gradient(ellipse 75% 55% at calc(50% + 9% * var(--dx,0)) -8%,#fff5cf4d,transparent 90%),linear-gradient(112deg,transparent 37%,#fff5dc12 48%,transparent 59%) 0 0/210% 100%;
+ background-position:50% 0,calc(100% - var(--beam)*68%) 0}
+.hall .shaft{position:absolute;pointer-events:none;left:-18%;top:-23%;width:136%;height:112%;transform-origin:50% 0;
+ transform:translateZ(19px) scaleX(var(--fan)) scaleY(var(--reach)) skewX(calc(var(--dx,0)*-4deg));
+ opacity:var(--beam);background:conic-gradient(from 147deg at 50% -6%,transparent 2deg,#ffdfa117 12deg,#fff1ce3b 32deg,#ffdc9c20 47deg,transparent 64deg);
+ mask-image:linear-gradient(#000c,transparent 85%)}
+
 #ambience{width:32px;height:40px;padding:4px;color:white}
 #ambience svg{width:21px;height:21px}
 #ambience[aria-pressed=true]{color:var(--shot,var(--accent))}
@@ -148,47 +165,32 @@ style.textContent=`
 `;
 document.head.append(style);
 const audioButton=$('#ambience');
-let ctx,bus,timer,bar=0,enabled=true;
+let ctx,bus,enabled=true;
 function indicate(){
  const playing=enabled;
  audioButton.setAttribute('aria-pressed',String(playing));
  audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk'):tr('Geluid aan','Enable sound','Włącz dźwięk');
  audioButton.setAttribute('aria-label',audioButton.title);
 }
-function phrase(){
- // Two bars in 6/8, fingerpicked bass and a lightly doubled melody.
- const score=[
- [[45,52,57,60,64],[69,72,76,74,72,71]],
- [[41,48,53,57,60],[69,0,72,77,76,72]],
- [[43,50,55,59,62],[71,74,79,77,74,71]],
- [[40,48,55,60,64],[72,0,0,67,69,72]],
- [[38,45,53,57,62],[74,77,81,79,77,74]],
- [[45,52,57,60,64],[76,0,72,71,69,0]],
- [[40,47,56,59,62],[68,71,74,76,74,71]],
- [[45,52,57,60,64],[69,0,0,0,64,68]]
- ];
- const [chord,line]=score[bar++%score.length],start=ctx.currentTime+.03;
- function pluck(n,time,lead){
-  const at=start+time,amp=lead ? .054:.044;
-  const harmonics=lead?[[1,1],[1.003,.49],[2,.29],[3,.12],[4,.05]]:[[1,1],[2,.38],[3,.14]];
-  for(const [ratio,strength] of harmonics){
-   const o=ctx.createOscillator(),v=ctx.createGain(),end=at+(lead?1.58:2.1)/Math.sqrt(ratio);
-   o.frequency.value=440*2**((n-69)/12)*ratio;
-   v.gain.setValueAtTime(0,at);
-   v.gain.linearRampToValueAtTime(amp*strength,at+.013);
-   v.gain.exponentialRampToValueAtTime(.00001,end);
-   o.connect(v).connect(bus);o.start(at);o.stop(end+.02);
-  }
- }
- [0,2,3,4,3,2,1,2,3,4,3,2].forEach((k,i)=>pluck(chord[k],i*.4,false));
- line.forEach((n,i)=>{if(n)pluck(n,[0,.8,1.2,2.4,3.2,3.6][i],true)});
+let soundtrack,trackSource,leaves=[],turnIndex=0;
+function loadScore(){
+ const decode=async file=>{
+  const response=await fetch('/'+file+'.mp3');
+  if(!response.ok)throw Error(file);
+  return ctx.decodeAudioData(await response.arrayBuffer());
+ };
+ decode('sera').then(buffer=>{soundtrack=buffer;syncSound()}).catch(()=>{});
+ ['folio0','folio1'].forEach(file=>decode(file).then(buffer=>leaves.push(buffer)).catch(()=>{}));
 }
 function syncSound(){
  indicate();
  const on=enabled&&!document.hidden&&ctx?.state==='running';
- if(bus)bus.gain.setTargetAtTime(on?.36:0,ctx.currentTime,.12);
- if(on&&!timer){phrase();timer=setInterval(phrase,4800)}
- if(!on&&timer){clearInterval(timer);timer=null}
+ if(bus)bus.gain.setTargetAtTime(on?.38:0,ctx.currentTime,.09);
+ if(on&&soundtrack&&!trackSource){
+  trackSource=ctx.createBufferSource();trackSource.buffer=soundtrack;trackSource.loop=true;
+  const gain=ctx.createGain();gain.gain.value=.46;
+  trackSource.connect(gain).connect(bus);trackSource.start();
+ }
 }
 function startSound(){
  if(!enabled||document.hidden)return;
@@ -196,7 +198,7 @@ function startSound(){
   if(!ctx){
    ctx=new (window.AudioContext||window.webkitAudioContext)();
    bus=ctx.createGain();bus.gain.value=0;bus.connect(ctx.destination);
-   ctx.onstatechange=syncSound;
+   ctx.onstatechange=syncSound;loadScore();
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   syncSound();
@@ -216,13 +218,10 @@ let lastTurn=-1;
 function pageTurn(){
  if(!enabled||ctx?.state!=='running'||ctx.currentTime-lastTurn<.16)return;
  const t=lastTurn=ctx.currentTime;
- const buf=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.46),ctx.sampleRate),data=buf.getChannelData(0);
- for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*(.68+.32*Math.sin(i*.009));
- const src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),vol=ctx.createGain();
- src.buffer=buf;bp.type='bandpass';bp.Q.value=.75;
- bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(3600,t+.13);bp.frequency.exponentialRampToValueAtTime(540,t+.45);
- for(const [x,y] of [[0,0],[.04,.075],[.09,.025],[.18,.16],[.31,.025],[.34,.08],[.45,0]])vol.gain.linearRampToValueAtTime(y,t+x);
- src.connect(bp).connect(vol).connect(bus);src.start(t);
+ if(!leaves.length)return;
+ const src=ctx.createBufferSource(),gain=ctx.createGain();
+ src.buffer=leaves[turnIndex++%leaves.length];src.playbackRate.value=.965+Math.random()*.07;
+ gain.gain.value=.41;src.connect(gain).connect(bus);src.start(t);
 }
 const header=$('header'),menu=$('#menu'),langMenu=$('#lang');
 function showMenu(active){
@@ -400,7 +399,7 @@ function parallax(scene){
 const galleryLamp=`<div class="illumination" aria-hidden="true">
  <div class="pool"></div><div class="rays"></div>
  <div class="oculus"><i></i></div><div class="air"></div>
- </div><div class="footlight" aria-hidden="true"></div>`;
+ </div><div class="shaft" aria-hidden="true"></div><div class="footlight" aria-hidden="true"></div>`;
 let hazeTexture;
 function bakeHaze(room){
  if(!room.isConnected)return;
@@ -455,17 +454,21 @@ function setupGallery(room){
   return values[i]+(values[i+1]-values[i])*(d-i);
  };
  const shifts=[0,119,224,340,440],depths=[0,11,26,45,68],turns=[0,21,34,41,48];
+ const ramp=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  function paint(){
   tiles.forEach((el,i)=>{
    const offset=wrap(i-phase+size/2,size)-size/2;
    const d=Math.abs(offset),sign=Math.sign(offset);
    const proximity=Math.max(0,1-d/.43);
-   const level=proximity*proximity*(3-2*proximity);
+   const ignition=ramp(proximity*3.1),level=ramp((proximity-.12)/.88);
+   const bounce=ramp((proximity-.53)/.47);
    const light=.34+.18*Math.exp(-2*d*d)+.55*level;
    const set=(key,v,unit='')=>el.style.setProperty(key,v.toFixed(4)+unit);
    set('--shift',sign*blend(shifts,d),'%');
    set('--depth',-blend(depths,d),'vw');
    set('--turn',-sign*blend(turns,d),'deg');
+   set('--ignition',ignition);set('--beam',level);set('--bounce',bounce);
+   set('--fan',.18+.82*level);set('--reach',.09+.91*ramp(proximity*1.35));
    set('--power',level);
    set('--light',light);
    set('--aim',-sign*Math.min(1,d));
@@ -488,7 +491,7 @@ function setupGallery(room){
   $('#roomCount').textContent=fmt(rotation+1)+' / '+fmt(size);
   const start=phase,dist=target-phase;
   if(reduce.matches||Math.abs(dist)<.001){phase=target;paint();return}
-  const duration=Math.min(1000,380+410*Math.abs(dist)),at=performance.now();
+  const duration=Math.min(1000,480+440*Math.abs(dist)),at=performance.now();
   function tick(now){
    if(!room.isConnected)return;
    const t=Math.max(0,Math.min(1,(now-at)/duration));
