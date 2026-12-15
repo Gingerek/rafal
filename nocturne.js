@@ -149,9 +149,8 @@ style.textContent=`
 document.head.append(style);
 const audioButton=$('#ambience');
 let ctx,bus,timer,bar=0,enabled=true;
-try{enabled=localStorage.getItem('fdsSound')!=='off'}catch{}
 function indicate(){
- const playing=enabled&&ctx?.state==='running';
+ const playing=enabled;
  audioButton.setAttribute('aria-pressed',String(playing));
  audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk'):tr('Geluid aan','Enable sound','Włącz dźwięk');
  audioButton.setAttribute('aria-label',audioButton.title);
@@ -204,15 +203,15 @@ function startSound(){
  }catch{audioButton.hidden=true}
 }
 audioButton.onclick=()=>{
- enabled=!(enabled&&ctx?.state==='running');
- try{localStorage.setItem('fdsSound',enabled?'on':'off')}catch{}
+ enabled=!enabled;
  if(enabled)startSound();else syncSound();
 };
-for(const event of ['pointerdown','click','keydown'])document.addEventListener(event,e=>{
- if(!audioButton.contains(e.target)&&ctx?.state!=='running')startSound();
+for(const event of ['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(event,e=>{
+ if(enabled&&!audioButton.contains(e.target)&&ctx?.state!=='running')startSound();
 },true);
 document.addEventListener('visibilitychange',()=>document.hidden?syncSound():startSound());
 indicate();startSound();
+window.addEventListener("pageshow",()=>{if(enabled&&ctx?.state!=="running")startSound()});
 let lastTurn=-1;
 function pageTurn(){
  if(!enabled||ctx?.state!=='running'||ctx.currentTime-lastTurn<.16)return;
