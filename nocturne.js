@@ -5,9 +5,163 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const {projects,translations}=window.FOTODISOGNO, files=window.FOTODISOGNO_IMAGES;
 const host='https://fotodisogno.com/';
 const params=new URLSearchParams(location.search);
-const languages=['nl','en','pl'];
+const languages=['nl','en','pl','it'];
 const lang=languages.includes(params.get('lang'))?params.get('lang'):'nl';
 const tr=(...v)=>v[languages.indexOf(lang)], local=v=>v[lang].replace(/\s*[—–]\s*/g,', ');
+if(lang==='it'){
+ translations.it={navAbout:'Chi sono',navContact:'Contatti',previous:'Foto precedente',next:'Foto successiva',selectedFrames:'Foto selezionate',viewImage:'Apri la foto',nextProject:'Galleria successiva',previousProject:'Galleria precedente',close:'Chiudi',openStory:'Apri la galleria'};
+ const labels={
+ "People & Portraits": "Persone e ritratti",
+ "Portraits and human moments shaped by character, gesture and natural light.": "Ritratti e momenti di vita raccontati attraverso i gesti, il carattere e la luce naturale.",
+ "The Netherlands & beyond": "Paesi Bassi e oltre",
+ "A direct portrait carried by posture and gaze.": "La postura e lo sguardo danno forza a questo ritratto.",
+ "A quiet moment between observation and presence.": "Un momento di quiete tra osservazione e presenza.",
+ "The series closes with an open, unforced gesture.": "Un gesto spontaneo chiude la serie.",
+ "Street & Stories": "Storie di strada",
+ "Quiet scenes, movement and accidental stories found in everyday life.": "Scene silenziose, movimento e storie colte per caso nella vita di tutti i giorni.",
+ "Europe": "Europa",
+ "A small human presence set against a larger landscape.": "Una piccola figura umana nell’immensità del paesaggio.",
+ "A quiet ending in which direction matters more than destination.": "Un finale silenzioso in cui la direzione conta più della meta.",
+ "Animals": "Animali",
+ "Animals photographed with attention to character, movement and natural light.": "Ritratti di animali in luce naturale, con attenzione al carattere e al movimento.",
+ "The Netherlands": "Paesi Bassi",
+ "An eye-level encounter without urgency.": "Un incontro senza fretta, occhi negli occhi.",
+ "The series closes with movement in a quiet winter setting.": "La serie si chiude con un movimento nella quiete invernale.",
+ "Macro & Detail": "Macro e dettagli",
+ "Plants, forms and small details that reveal themselves when you slow down.": "Piante, forme e piccoli dettagli che si rivelano quando rallenti il passo.",
+ "A small landscape built from light and soft forms.": "Un piccolo paesaggio di luce e forme morbide.",
+ "The series closes with colour, texture and a single detail.": "Colore e materia si concentrano in un ultimo dettaglio.",
+ "Travel Notes": "Appunti di viaggio",
+ "Places and memories collected on the road — from coastlines to winter landscapes.": "Luoghi e ricordi raccolti in viaggio, dalle coste ai paesaggi invernali.",
+ "Italy & Europe": "Italia ed Europa",
+ "A landscape read through distance and height.": "Un paesaggio visto da lontano e dall’alto.",
+ "The journey ends not with a destination, but with space.": "Alla fine del viaggio lo sguardo si apre sullo spazio.",
+ "Food & Drink": "Sapori e bevande",
+ "Food, drinks and shared moments at the table, photographed along the way.": "Cibi, bevande e momenti di convivialità fotografati in viaggio.",
+ "Italy": "Italia",
+ "Creative Light": "Giochi di luce",
+ "Experiments with light, form, colour and atmosphere.": "Esperimenti con la luce, le forme, i colori e l’atmosfera.",
+ "Personal work": "Progetto personale",
+ "Here light is used not only to reveal, but to create tension.": "Qui la luce rivela le forme e crea tensione.",
+ "The series closes where form dissolves back into light.": "La serie si chiude dove la forma si dissolve nella luce.",
+ "Solar Eclipse 2026": "Eclissi di Sole 2026",
+ "A new photographic series dedicated to the 2026 solar eclipse.": "Una nuova serie fotografica dedicata all’eclissi solare del 2026.",
+ "New series": "Nuova serie"
+};
+ const alternatives={
+ "A7409293.jpg": "Ritratto di un ciclista",
+ "DSC04191-2.avif": "Ritratto con una mela",
+ "A7407652.jpg": "Ritratto con berretto bianco e viso dipinto d’oro",
+ "A7407707.jpg": "Ritratto in bianco e nero con macchina fotografica",
+ "DSC03914.avif": "Musicista al violoncello",
+ "DSC04580.avif": "Batterista durante un concerto",
+ "DSC05317.avif": "Cantante con chitarra",
+ "A7407666.jpg": "Ritratto in costume d’epoca",
+ "DSCF4051-2.jpg": "Ritratto con un gatto",
+ "2026/people/DSCF4386-2.avif": "Ritratto in bianco e nero sul mare",
+ "DSC_5379.avif": "Ritratto in bianco e nero di un uomo sorridente",
+ "2026/people/DSCF5223.jpg": "Donna che legge il giornale a Napoli",
+ "A7408793.jpg": "Figura al tramonto",
+ "A7407052.jpg": "Ciclista nella nebbia in riva al lago",
+ "A7408846.avif": "Canestro al tramonto",
+ "DSC_3422.jpg": "Scorcio di una strada italiana",
+ "A7409276.jpg": "Autobus in città",
+ "DSC_0372.jpg": "Paesaggio in bianco e nero lungo l’acqua",
+ "A7407373.jpg": "Bicicletta coperta di neve in città",
+ "A7407402.jpg": "Figura su un sentiero invernale",
+ "2026/street/DSCF5340.jpg": "Mercato notturno a Napoli con uno scooter di passaggio",
+ "2026/street/DSCF5380.jpg": "Insegna a forma di cuore con la scritta «Napoli è mille culture»",
+ "2026/street/DSCF5103.jpg": "Ritratto di Diego Maradona su un portone di Napoli",
+ "2026/street/DSCF5250.jpg": "Murale di Maradona su una parete ricoperta di graffiti a Napoli",
+ "2026/street/DSCF5274.jpg": "Calciatore in un vicolo di Napoli di notte",
+ "2026/street/DSCF5358.jpg": "Maglie del Napoli su una bancarella",
+ "2026/street/DSCF5156.jpg": "Vicolo di Napoli tra palazzi storici",
+ "2026/street/DSCF5176.jpg": "Due motociclisti visti dall’alto in una strada di Napoli",
+ "2026/street/DSCF5232.jpg": "Tavolini e insegne nei Quartieri Spagnoli a Napoli",
+ "DSCF3455.jpg": "Ritratto di un pettirosso",
+ "A7406653.avif": "Gabbiano vicino all’acqua",
+ "DSCF4010.jpg": "Uccello su un posatoio di legno",
+ "A7407839.jpg": "Primo piano di un gatto",
+ "DSC_0250.jpg": "Gatto bianco e marrone a riposo",
+ "A7407059.jpg": "Gatto che cammina nella neve",
+ "2026/nature/A7409870.jpg": "Foglie di quercia rosse e verdi tra i colori caldi dell’autunno",
+ "2026/nature/A7409876.jpg": "Amanita muscaria tra le foglie autunnali",
+ "2026/nature/A7409887.jpg": "Primo piano di una foglia autunnale rossa e gialla",
+ "2026/nature/A7409905.jpg": "Foglie dorate di quercia nella luce soffusa",
+ "A7400567.png": "Fiori di campo nella luce soffusa",
+ "A7403102.avif": "Primo piano di una margherita",
+ "2026/nature/DSC04815.jpg": "Fiori di camomilla nella luce dorata del tramonto",
+ "2026/nature/A7409060.jpg": "Soffione nella luce naturale diffusa",
+ "2026/nature/DSC_0046.jpg": "Bacche rosse e foglie verdi nella luce calda",
+ "2026/nature/DSC_0731.avif": "Macro di un fiore giallo nella luce naturale calda",
+ "2026/nature/DSC_0723.avif": "Funghi nel bosco nella luce naturale calda",
+ "2026/nature/DSC06964.avif": "Fiore di cardo in controluce",
+ "2026/nature/DSCF4656.avif": "Girasole contro il cielo azzurro estivo",
+ "2026/nature/A7409516.avif": "Fiori di campo gialli con primo piano sfocato",
+ "2026/nature/A7409527.avif": "Fiori gialli su uno sfondo dai toni caldi",
+ "2026/nature/A7409504.avif": "Bacche arancioni di sorbo nella luce diffusa",
+ "A7407521.png": "Primo piano di bacche rosse",
+ "DSC_0032.jpg": "Dettaglio di bacche rosse",
+ "DSC_0052.jpg": "Piccoli fiori gialli",
+ "DSC_0057.jpg": "Gruppo di fiorellini",
+ "DSC_0352.jpg": "Macro di un fiore bianco",
+ "DSC_0492.jpg": "Dettaglio di un fiore viola",
+ "2026/travel/A7409882.jpg": "Paesaggio autunnale sotto un cielo nuvoloso",
+ "DJI_20260605013443_0005_D.jpg": "Torre costiera vista dall’alto",
+ "2026/travel/DJI_20260604165338_0015_D.avif": "Veduta aerea di una baia e di un borgo sul Mediterraneo",
+ "2026/travel/DSCF4389.avif": "Porto italiano con edifici colorati sul lungomare",
+ "2026/travel/A7408639-2.avif": "Costa rocciosa del Mediterraneo e mare aperto",
+ "2026/travel/DSCF4413.avif": "Costa mediterranea incorniciata da fiori gialli",
+ "2026/travel/A7408676.avif": "Ombrelloni in controluce al tramonto",
+ "2026/travel/A7408782.avif": "Limone nella calda luce della sera in Italia",
+ "A7406616.avif": "Paesaggio costiero con mare e montagne",
+ "A7406608.jpg": "Barca blu vicino alla costa",
+ "2026/travel/A7408599-2.avif": "Barche a vela al tramonto in una baia tranquilla",
+ "2026/travel/A7409306.avif": "Profili delle montagne sul lago al tramonto",
+ "2026/travel/A7409225.avif": "Torre dell’orologio con il tricolore italiano",
+ "A7406725.jpg": "Rovine antiche",
+ "A7408532.jpg": "Interno italiano",
+ "A7407232.jpg": "Bosco innevato al sole d’inverno",
+ "A7407252-2.jpg": "Paesaggio invernale in bianco e nero",
+ "A7407409.jpg": "Torre panoramica in inverno",
+ "DSC_2985.avif": "Terrazza sul mare",
+ "2026/travel/DSCF5315.jpg": "Napoli e il Vesuvio tra i fiori",
+ "2026/travel/DSCF5331.jpg": "Napoli e il Vesuvio al crepuscolo",
+ "2026/travel/DSCF5377-sky-removed.png": "Lungomare di Napoli di notte con il Vesuvio e scie luminose",
+ "2026/travel/DSCF5109.jpg": "Leone di pietra e facciata di una chiesa in una piazza di Napoli",
+ "2026/travel/DSCF5418.jpg": "Facciata di un palazzo napoletano incorniciata da un albero",
+ "2026/travel/DSCF5438.jpg": "Lungomare di Napoli e Castel dell’Ovo visti dalla passeggiata",
+ "2026/travel/DSCF5452.jpg": "Lungomare di Napoli tra le foglie autunnali",
+ "2026/travel/DSCF5643.jpg": "Napoli e il Vesuvio visti dall’aereo",
+ "2026/food-drink/DSCF5400.jpg": "Dolci napoletani su un piatto al bar",
+ "2026/food-drink/DSCF5096.jpg": "Calici di Aperol Spritz ai tavolini di un bar a Napoli",
+ "2026/food-drink/A7406473.avif": "Aperol in riva al lago",
+ "2026/food-drink/A7408381.avif": "Pane piatto e sushi condivisi a tavola",
+ "DSC_5304.jpg": "Libro illuminato da una luce intensa",
+ "DSC_4824.avif": "Fili d’erba in controluce al tramonto",
+ "A7406311-2.avif": "Lanterna decorativa con luci calde",
+ "A7406347.avif": "Luci urbane astratte dai toni caldi",
+ "2026/creative/A7408799.avif": "Occhiali in controluce al tramonto sul cielo arancione",
+ "A7407223.jpg": "Luna tra rami e nuvole",
+ "A7407366.jpg": "Candele in un interno buio",
+ "A7407810.jpg": "Luna piena nel cielo nero",
+ "DSC_0007-2.jpg": "Spirale astratta di luce arancione",
+ "A7409171.avif": "Sole tra rami e nuvole",
+ "DSC00139.avif": "Falce di sole durante l’eclissi su fondo nero",
+ "eclipse-DSC00111-v4.jpg": "Falce di sole durante l’eclissi parziale su fondo nero",
+ "eclipse-DSC00250-v4.jpg": "Eclissi parziale di Sole vista tra i rami",
+ "DSC00240.png": "Eclissi di Sole incorniciata da rami e foglie",
+ "DSC00238.avif": "Eclissi parziale di Sole che risplende dietro i rami",
+ "DSC00230.avif": "Eclissi di Sole accanto alla sagoma di un albero"
+};
+ for(const group of projects){
+  for(const field of [group.title,group.description,group.location])field.it=labels[field.en]||field.en;
+  for(const photo of group.photos){
+   photo.alt=alternatives[photo.src]||photo.alt;
+   if(photo.note)photo.note.it=labels[photo.note.en]||photo.note.en;
+  }
+ }
+}
 const t=translations[lang], p=projects.find(item=>item.id===document.body.dataset.project);
 const all=projects.flatMap(group=>group.photos.map(photo=>({...photo,group})));
 const series=item=>'/projects/'+item.id+'/?lang='+lang;
@@ -15,7 +169,7 @@ const home=p?'/?lang='+lang:'';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const fmt=n=>String(n).padStart(2,'0');
 const enc=v=>v.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-const count=n=>n+' '+tr('foto’s','photos',n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'zdjęcia':'zdjęć');
+const count=n=>n+' '+tr('foto’s','photos',n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'zdjęcia':'zdjęć',"foto");
 const icons={
  prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',up:'M5 15l7-7 7 7',
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -36,10 +190,10 @@ const brand=`<a class="brand" href="${home}#top"><svg aria-hidden="true" class="
 <g stroke="currentColor" stroke-width="2.6"><path d="M2 28Q3 16 15 16H22Q26 16 29 11Q31 8 37 8H43Q48 8 49 14Q50 16 55 16Q62 16 62 25V45M10 15V12H17V15M6 27Q4 33 4 46Q4 52 11 52H26M41 52Q64 48 59 56"/><path d="M31 19C13 20 9 51 31 53C52 55 59 26 40 20"/><path stroke-width="2" d="M30 46C34 42 39 48 33 49C30 49 30 47 30 46M34 49C41 47 30 24 35 15C38 9 42 18 37 24C33 29 24 33 27 40C30 46 41 44 40 37C39 31 30 33 31 39"/></g></svg><span>Fotodi<i>Sogno</i></span></a>`;
 const ig='https://instagram.com/fotodisogno';
 
-const pause=tr('Pauzeren','Pause','Wstrzymaj'),play=tr('Diavoorstelling','Slideshow','Pokaz slajdów');
-const names=[tr('Start','Home','Start'),'Portfolio',t.navAbout,t.navContact];
+const pause=tr('Pauzeren','Pause','Wstrzymaj',"Pausa"),play=tr('Diavoorstelling','Slideshow','Pokaz slajdów',"Presentazione");
+const names=[tr('Start','Home','Start',"Home"),'Portfolio',t.navAbout,t.navContact];
 const nav=['top','work','about','contact'];
-const modes=[['grid',tr('Collecties','Collections','Kolekcje')],['cube',tr('3D-galerij','3D gallery','Galeria 3D')],['archive',tr('Alle foto’s','All photos','Wszystkie zdjęcia')]];
+const modes=[['grid',tr('Collecties','Collections','Kolekcje',"Collezioni")],['cube',tr('3D-galerij','3D gallery','Galeria 3D',"Galleria 3D")],['archive',tr('Alle foto’s','All photos','Wszystkie zdjęcia',"Tutte le foto")]];
 const coverNames={"people": "DSCF4051-2.jpg", "street": "2026/street/DSCF5274.jpg", "animals": "DSCF3455.jpg", "nature": "2026/nature/DSC_0723.avif", "travel": "A7406616.avif", "food-drink": "2026/food-drink/A7406473.avif", "creative": "A7406311-2.avif", "solar-eclipse-2026": "DSC00139.avif"};
 const covers=projects.map(group=>group.photos.find(f=>f.src===coverNames[group.id])||group.photos[0]);
 const selection=['A7409293.jpg','A7408793.jpg','2026/street/DSCF5274.jpg','2026/travel/A7409306.avif','DSCF3455.jpg','DSC_2985.avif','2026/nature/DSC_0723.avif','A7408846.avif','2026/food-drink/A7406473.avif','DSC00230.avif'];
@@ -76,17 +230,17 @@ const filmstrip=()=>`<div class="deck">
 const hero=()=>`<section class="hero" aria-label="FotodiSogno">
 <div class="landscape"><a id="feature" href="${series(reel[0].group)}"><span class="exposure">${still(reel[0],'100vw',false).replace('<img','<img fetchpriority="high"')}</span></a></div>
 <div class="intro">
-<p class="eyebrow">${tr('Fotograaf in Nederland','Photographer in the Netherlands','Fotograf w Holandii')}</p>
+<p class="eyebrow">${tr('Fotograaf in Nederland','Photographer in the Netherlands','Fotograf w Holandii',"Fotografo nei Paesi Bassi")}</p>
 <h1>Rafał <em>Wilk</em></h1>
-<p class="topics">${tr('Portret','Portrait','Portret')}<b></b>${tr('Straat','Street','Ulica')}<b></b>${tr('Reizen','Travel','Podróże')}</p>
-<a class="primary" href="#work">${icon('grid')}${tr('Bekijk portfolio','Explore portfolio','Zobacz portfolio')}</a>
+<p class="topics">${tr('Portret','Portrait','Portret',"Ritratto")}<b></b>${tr('Straat','Street','Ulica',"Street")}<b></b>${tr('Reizen','Travel','Podróże',"Viaggi")}</p>
+<a class="primary" href="#work">${icon('grid')}${tr('Bekijk portfolio','Explore portfolio','Zobacz portfolio',"Esplora il portfolio")}</a>
 </div>
 ${filmstrip()}
 </section>`;
 const work=()=>`<section id="work" class="block">
 <div class="workhead"><h2>Portfolio</h2>
 <div class="switch" role="group" aria-label="Portfolio">${modes.map(([k,label],i)=>`<button aria-pressed="${!i}" data-mode="${k}">${icon(k)}${label}</button>`).join('')}</div>
-<label class="modeChoice">${icon('cube')}<select id="mobileMode" aria-label="${tr('Weergave','Display mode','Widok portfolio')}">${modes.map(([k,label])=>`<option value="${k}">${label}</option>`).join('')}</select>${icon('down')}</label></div>
+<label class="modeChoice">${icon('cube')}<select id="mobileMode" aria-label="${tr('Weergave','Display mode','Widok portfolio',"Modalità di visualizzazione")}">${modes.map(([k,label])=>`<option value="${k}">${label}</option>`).join('')}</select>${icon('down')}</label></div>
 <div id="display"></div></section>`;
 const about=()=>`<section id="about" class="block">
 <div class="portrait"><img src="${host}images/rafal-wilk-portrait-studio-20261101.webp" alt="Rafał Wilk" loading="lazy" decoding="async" width="1254" height="1254"></div>
@@ -94,16 +248,16 @@ const about=()=>`<section id="about" class="block">
   "Het begon met muziek.",
   "It started with music.",
   "Najpierw była muzyka."
-)}</h2><p>${tr(
+,"Tutto è cominciato con la musica.")}</h2><p>${tr(
   "Ik ben opgeleid als musicus. De behoefte om iets te maken is er altijd geweest. Tegenwoordig pak ik na het werk mijn camera en fotografeer ik voor mijn plezier.",
   "I’m a musician by training. I’ve always felt the need to create. These days, I pick up my camera after work and take photographs for the pleasure of it.",
   "Z wykształcenia jestem muzykiem. Potrzeba tworzenia towarzyszy mi od zawsze. Dziś po pracy sięgam po aparat i fotografuję dla przyjemności."
-)}</p><p>${tr(
+,"Ho una formazione musicale e ho sempre sentito il bisogno di creare. Oggi, dopo il lavoro, prendo la macchina fotografica e scatto per il puro piacere di farlo.")}</p><p>${tr(
   "Ik probeer graag verschillende camera’s en objectieven uit en experimenteer met vorm en licht. Als het licht net iets anders valt, kan de hele sfeer van een foto veranderen. In de muziek kan één accent hetzelfde doen met een frase.",
   "I like trying out different cameras and lenses and experimenting with light and form. A subtle shift in the light can change the mood of a photograph, much as a single accent can change the feel of a musical phrase.",
   "Testuję różne aparaty i obiektywy, eksperymentuję z formą i światłem. Czasem wystarczy, że światło padnie pod innym kątem, by zmienił się nastrój zdjęcia. W muzyce jeden akcent potrafi tak samo zmienić charakter całej frazy."
-)}</p><span class="signature" role="img" aria-label="Rafał Wilk Fotografie"><img loading="lazy" src="${host}images/responsive/A7408846-avif-1800.webp" width="1800" height="1200" alt=""></span></div></section>
-<section id="contact" class="block"><div class="horizon" aria-hidden="true">${still(reel[3],'100vw',true,'')}</div><div><p class="eyebrow">${t.navContact}</p><h2>${tr('Zullen we samen iets maken?','Let’s create something together.','Zróbmy razem coś wyjątkowego.')}</h2><p>${tr('Vertel me over je idee, de locatie en wanneer je wilt afspreken.','Tell me about your idea, the location and a date that works for you.','Napisz, jaki masz pomysł, gdzie i kiedy chcesz się spotkać.')}</p></div>
+,"Mi piace provare fotocamere e obiettivi diversi e sperimentare con le forme e la luce. A volte basta che la luce cada da un’altra angolazione per cambiare l’atmosfera di una fotografia. In musica, un solo accento può cambiare il carattere di un’intera frase.")}</p><span class="signature" role="img" aria-label="Rafał Wilk ${lang==='it'?'Fotografia':'Fotografie'}"><img loading="lazy" src="${host}images/responsive/A7408846-avif-1800.webp" width="1800" height="1200" alt=""></span></div></section>
+<section id="contact" class="block"><div class="horizon" aria-hidden="true">${still(reel[3],'100vw',true,'')}</div><div><p class="eyebrow">${t.navContact}</p><h2>${tr('Zullen we samen iets maken?','Let’s create something together.','Zróbmy razem coś wyjątkowego.',"Creiamo qualcosa insieme?")}</h2><p>${tr('Vertel me over je idee, de locatie en wanneer je wilt afspreken.','Tell me about your idea, the location and a date that works for you.','Napisz, jaki masz pomysł, gdzie i kiedy chcesz się spotkać.',"Raccontami la tua idea e dimmi dove e quando ti piacerebbe incontrarci.")}</p></div>
 <div class="socials">${[['mail','mailto:fotodisogno@gmail.com','E-mail','fotodisogno@gmail.com'],['whatsapp','https://wa.me/31644747733','WhatsApp','+31 6 44 74 77 33'],['instagram',ig,'Instagram','@fotodisogno']].map(([key,url,name,value])=>`<a href="${url}">${icon(key)}<span>${name}</span><strong>${value}</strong></a>`).join('')}</div></section>`;
 const gallery=()=>{
  const cover=(p.id==='travel'?p.photos.find(f=>f.src==='2026/travel/A7409306.avif'):null)??covers[projects.indexOf(p)],shot=p.photos.indexOf(cover);
@@ -120,15 +274,15 @@ const gallery=()=>{
 };
 document.documentElement.lang=lang;
 document.title=(p?local(p.title)+' | ':'')+'FotodiSogno | Rafał Wilk';
-$('#site').innerHTML=`<div id="top"></div><a class="skip" href="#main">${tr('Naar de inhoud','Skip to content','Przejdź do treści')}</a>
+$('#site').innerHTML=`<div id="top"></div><a class="skip" href="#main">${tr('Naar de inhoud','Skip to content','Przejdź do treści',"Vai al contenuto")}</a>
 <header>${brand}<nav id="nav">${nav.map((v,i)=>`<a href="${home}#${v}" data-nav="${v}">${names[i]}</a>`).join('')}</nav>
 <div class="tools"><button id="ambience" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class="mute" d="M2 2L22 22"/></svg></button><a class="ig" href="${ig}" aria-label="Instagram">${icon('instagram')}</a>
-<details id="lang"><summary aria-label="${tr('Taal','Language','Język')}">${icon('globe')}${lang.toUpperCase()}${icon('down')}</summary>
-<div>${languages.map((l,i)=>`<a hreflang="${l}" lang="${l}" class="${lang===l?'active':''}" href="?lang=${l}">${['Nederlands','English','Polski'][i]}</a>`).join('')}</div></details>
+<details id="lang"><summary aria-label="${tr('Taal','Language','Język',"Lingua")}">${icon('globe')}${lang.toUpperCase()}${icon('down')}</summary>
+<div>${languages.map((l,i)=>`<a hreflang="${l}" lang="${l}" class="${lang===l?'active':''}" href="?lang=${l}">${['Nederlands','English','Polski','Italiano'][i]}</a>`).join('')}</div></details>
 <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button></div></header>
 <main id="main">${p?gallery():hero()+work()+about()}</main>
 <footer class="site-footer">${brand}<small>© ${new Date().getFullYear()} Rafał Wilk</small><a class="round" href="#top" aria-label="${names[0]}">${icon('up')}</a></footer>
-<dialog id="viewer" aria-label="${t.viewImage}"><div class="screenbar"><span id="viewTitle"></span><span id="index"></span>${btn('run','play',play)}${btn('zoom','zoom',tr('Zoomen','Zoom','Powiększ'))}${btn('exit','close',t.close)}</div>
+<dialog id="viewer" aria-label="${t.viewImage}"><div class="screenbar"><span id="viewTitle"></span><span id="index"></span>${btn('run','play',play)}${btn('zoom','zoom',tr('Zoomen','Zoom','Powiększ',"Ingrandisci"))}${btn('exit','close',t.close)}</div>
 <div id="canvas"></div>${controls('view')}<div id="note"></div></dialog>`;
 const style=document.createElement('style');
 style.textContent=`
@@ -167,7 +321,7 @@ let ctx,bus,enabled=true;
 function indicate(){
  const playing=enabled;
  audioButton.setAttribute('aria-pressed',String(playing));
- audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk'):tr('Geluid aan','Enable sound','Włącz dźwięk');
+ audioButton.title=playing?tr('Geluid uit','Mute sound','Wycisz dźwięk',"Disattiva l’audio"):tr('Geluid aan','Enable sound','Włącz dźwięk',"Attiva l’audio");
  audioButton.setAttribute('aria-label',audioButton.title);
 }
 let pageSample;

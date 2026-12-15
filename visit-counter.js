@@ -4,6 +4,7 @@
   if (!footer || footer.querySelector('.visit-counter')) return;
 
   const copy = {
+    it: { label: 'Visualizzazioni', loading: 'Caricamento…', failed: 'Temporaneamente non disponibile', detail: 'Visualizzazioni totali dall’attivazione del contatore.' },
     nl: { label: 'Paginaweergaven', loading: 'Laden…', failed: 'Tijdelijk niet beschikbaar', detail: 'Totaal aantal paginaweergaven sinds de start van deze teller.' },
     en: { label: 'Page views', loading: 'Loading…', failed: 'Temporarily unavailable', detail: 'Total page views since this counter was enabled.' },
     pl: { label: 'Odsłony strony', loading: 'Wczytywanie…', failed: 'Chwilowo niedostępny', detail: 'Łączna liczba odsłon od uruchomienia licznika.' }
