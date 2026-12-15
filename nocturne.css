@@ -283,7 +283,7 @@ em{font-weight:400;color:#cce8eb}
 .bio h2,#contact h2{font-size:clamp(2.6rem,4.65vw,6.6rem);margin:26px 0}
 .bio p+p{margin-top:14px}
 .bio p:not(.eyebrow){font-size:clamp(1.02rem,1.3vw,1.35rem);max-width:44ch}
-.signature{position:relative;display:block;width:222px;height:149px;overflow:hidden;mix-blend-mode:screen;transform-origin:left center;transform:scale(.88);margin-top:12px}
+.signature{position:relative;display:block;width:222px;height:149px;overflow:hidden;mix-blend-mode:screen;transform-origin:left top;transform:scale(.44);margin:16px 0 -83px}
 .signature img{width:1800px;height:1200px;max-width:none;position:absolute;bottom:-57px;right:-64px;filter:grayscale(1) contrast(1.7) brightness(.95)}
 #contact{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(90px,11vw,195px);background:#101010}
 #contact p:not(.eyebrow){color:#dce4ea}
@@ -435,7 +435,7 @@ body[data-project="street"] .art{box-shadow:0 10px 24px #0008}
  .portrait{width:100%;margin-bottom:5px}
  #contact{gap:12px}
  .socials a{padding:18px 0;font-size:.95rem}
- .signature{transform:scale(.71);margin-block:0 -14px}
+ .signature{transform:scale(.355);margin-block:12px -96px}
  .bio h2,#contact h2{font-size:2.6rem}
  .site-footer{gap:18px}
  .site-footer small{order:3;margin:0;width:100%}
