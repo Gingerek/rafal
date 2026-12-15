@@ -31,7 +31,7 @@ const icons={
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k][0]==='<'?icons[k]:`<path d="${icons[k]}"/>`}</svg>`;
 const btn=(id,k,title)=>`<button class="round" id="${id}" aria-label="${title}" title="${title}">${icon(k)}</button>`;
-const brand=`<a class="brand" href="${home}#top"><svg aria-hidden="true" class="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+const brand=`<a class="brand" href="${home}#top"><svg aria-hidden="true" class="fds-camera-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
 
 <g stroke="currentColor" stroke-width="2.6"><path d="M2 28Q3 16 15 16H22Q26 16 29 11Q31 8 37 8H43Q48 8 49 14Q50 16 55 16Q62 16 62 25V45M10 15V12H17V15M6 27Q4 33 4 46Q4 52 11 52H26M41 52Q64 48 59 56"/><path d="M31 19C13 20 9 51 31 53C52 55 59 26 40 20"/><path stroke-width="2" d="M30 46C34 42 39 48 33 49C30 49 30 47 30 46M34 49C41 47 30 24 35 15C38 9 42 18 37 24C33 29 24 33 27 40C30 46 41 44 40 37C39 31 30 33 31 39"/></g></svg><span>Fotodi<i>Sogno</i></span></a>`;
 const ig='https://instagram.com/fotodisogno';
@@ -133,8 +133,8 @@ $('#site').innerHTML=`<div id="top"></div><a class="skip" href="#main">${tr('Naa
 const style=document.createElement('style');
 style.textContent=`
 .brand span{color:white}
-.camera{width:1.45em;height:1.45em;color:var(--shot,var(--accent));transition:color 1.15s,transform .6s}
-.brand:hover .camera{transform:scale(1.07)}
+.fds-camera-mark{width:1.45em;height:1.45em;color:var(--shot,var(--accent));transition:color 1.15s,transform .6s}
+.brand:hover .fds-camera-mark{transform:scale(1.07)}
 .intro h1,.intro h1 em{color:var(--shot,var(--accent));transition:color 1.15s}
 .intro h1{text-shadow:0 2px 9px #000b,0 5px 35px #0009}
 .intro .primary{background:var(--shot,var(--accent));transition:background-color 1.15s,transform .25s,filter .25s}
@@ -157,16 +157,32 @@ function indicate(){
  audioButton.setAttribute('aria-label',audioButton.title);
 }
 function phrase(){
- const chord=[[38,57,60,65,69],[34,53,60,62,69],[41,57,60,64,67],[36,55,62,64,69],[31,53,58,62,69],[34,53,57,62,65],[33,52,55,60,64],[36,55,58,62,67]][bar++%8];
- chord.forEach((note,i)=>{
-  const at=ctx.currentTime+[0,.14,.53,1.52,bar%2?2.45:3.18][i];
-  const osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.frequency.value=440*2**((note-69)/12);
-  gain.gain.setValueAtTime(0,at);
-  gain.gain.linearRampToValueAtTime(i?.058:.084,at+(i?.07:.32));
-  gain.gain.exponentialRampToValueAtTime(.0001,at+(i?4.6:6.5));
-  osc.connect(gain).connect(bus);osc.start(at);osc.stop(at+7);
- });
+ // Two bars in 6/8, fingerpicked bass and a lightly doubled melody.
+ const score=[
+ [[45,52,57,60,64],[69,72,76,74,72,71]],
+ [[41,48,53,57,60],[69,0,72,77,76,72]],
+ [[43,50,55,59,62],[71,74,79,77,74,71]],
+ [[40,48,55,60,64],[72,0,0,67,69,72]],
+ [[38,45,53,57,62],[74,77,81,79,77,74]],
+ [[45,52,57,60,64],[76,0,72,71,69,0]],
+ [[40,47,56,59,62],[68,71,74,76,74,71]],
+ [[45,52,57,60,64],[69,0,0,0,64,68]]
+ ];
+ const [chord,line]=score[bar++%score.length],start=ctx.currentTime+.03;
+ function pluck(n,time,lead){
+  const at=start+time,amp=lead ? .054:.044;
+  const harmonics=lead?[[1,1],[1.003,.49],[2,.29],[3,.12],[4,.05]]:[[1,1],[2,.38],[3,.14]];
+  for(const [ratio,strength] of harmonics){
+   const o=ctx.createOscillator(),v=ctx.createGain(),end=at+(lead?1.58:2.1)/Math.sqrt(ratio);
+   o.frequency.value=440*2**((n-69)/12)*ratio;
+   v.gain.setValueAtTime(0,at);
+   v.gain.linearRampToValueAtTime(amp*strength,at+.013);
+   v.gain.exponentialRampToValueAtTime(.00001,end);
+   o.connect(v).connect(bus);o.start(at);o.stop(end+.02);
+  }
+ }
+ [0,2,3,4,3,2,1,2,3,4,3,2].forEach((k,i)=>pluck(chord[k],i*.4,false));
+ line.forEach((n,i)=>{if(n)pluck(n,[0,.8,1.2,2.4,3.2,3.6][i],true)});
 }
 function syncSound(){
  indicate();
