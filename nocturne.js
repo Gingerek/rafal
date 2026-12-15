@@ -702,6 +702,22 @@ function setupGallery(room){
  hall.addEventListener('click',e=>{
   if(blockClick&&e.detail){blockClick=false;e.preventDefault();e.stopPropagation()}
  },true);
+ // Horizontal wheel gestures only. Leave vertical scrolling and zoom to the browser.
+ let lastWheel=-Infinity,lastStep=-Infinity,wheelSum=0,wheelDir=0;
+ hall.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey||e.defaultPrevented||gesture?.drag||viewer.open)return;
+  const x=e.deltaX;
+  if(!x||Math.abs(x)<=Math.abs(e.deltaY))return;
+  if(e.cancelable)e.preventDefault();
+  const now=performance.now(),dir=Math.sign(x);
+  if(now-lastWheel>160||dir!==wheelDir){wheelSum=0;lastStep=-Infinity}
+  lastWheel=now;wheelDir=dir;
+  if(now-lastStep<380)return;
+  wheelSum+=Math.abs(x)*(e.deltaMode===1?32:e.deltaMode===2?hall.clientWidth:1);
+  if(wheelSum<12)return;
+  wheelSum=0;lastStep=now;
+  step(dir);
+ },{passive:false});
  galleryScene={step};
  go(rotation);
  parallax(hall);
