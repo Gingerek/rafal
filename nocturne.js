@@ -309,6 +309,33 @@ style.textContent=`
  opacity:var(--beam);background:conic-gradient(from 147deg at 50% -6%,transparent 2deg,#ffdfa117 12deg,#fff1ce22 32deg,#ffdc9c20 47deg,transparent 64deg);filter:blur(5px);
  mask-image:linear-gradient(#000c,transparent 85%)}
 
+.hall .room .tile:before{
+ content:'';position:absolute;inset:1% 1.5% 0;pointer-events:none;
+ transform:translate3d(var(--shadow-x),var(--shadow-y),-13px);
+ box-shadow:0 6px clamp(18px,2.1vw,38px) 2px #000b;
+ background:#070504;opacity:var(--shade)
+}
+.hall .room .mount{
+ box-shadow:0 0 0 1px #080604,inset 0 0 0 2px #100e0c96,
+ 0 2px 3px #000c,0 6px 9px -3px #000c,0 16px 21px -12px #0009;
+ border-top-color:rgb(161 142 116 / .72)
+}
+.hall .room .mount:before{
+ height:1px;z-index:1;opacity:calc(.12 + .72 * var(--beam));
+ background:radial-gradient(ellipse 42% 100% at var(--glint) 50%,#fff5d8,#d6af7855 61%,transparent)
+}
+.hall .frameSide{filter:brightness(calc(.76 + .28 * var(--beam)))}
+.hall .room .tile:hover .illumination{filter:none}
+.tiles .mount,.archive button,.masonry .art{
+ box-shadow:0 2px 5px #000a,0 17px 30px -13px #000c;
+ transition:box-shadow .45s ease,transform .45s ease
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .tiles .tile:hover .mount,.archive button:hover,.masonry .art:hover{
+ box-shadow:0 3px 6px #0009,0 24px 37px -14px #000d,0 -1px 0 #f7e3bc45}
+ .tiles .tile:hover .mount:after{background:none;box-shadow:inset 0 1px 1px #fff3d852,inset 0 0 0 1px #fff3dc24}
+ .archive button:hover,.masonry .art:hover{transform:translateY(-2px)}
+}
 #ambience{width:32px;height:40px;padding:4px;color:white}
 #ambience svg{width:21px;height:21px}
 #ambience[aria-pressed=true]{color:var(--shot,var(--accent))}
@@ -641,6 +668,11 @@ function setupGallery(room){
    set('--fixture',ramp(proximity/.32));set('--ignition',ignition);set('--beam',level);set('--bounce',bounce);
    set('--fan',.44+.56*level);set('--reach',.15+.85*ramp(proximity*1.16));
    set('--power',level);
+   const side=Math.sin(sign*blend(turns,d)*Math.PI/180);
+   set('--shadow-x',side*6.4,'%');
+   set('--shadow-y',1.8+1.6*level+Math.abs(side)*.8,'%');
+   set('--shade',.38+.34*level+.12*Math.abs(side));
+   set('--glint',50-side*48,'%');
    set('--light',light);
    set('--aim',-sign*Math.min(1,d));
    el.style.zIndex=String(100-Math.round(d*20));
