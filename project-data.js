@@ -224,6 +224,13 @@ window.FOTODISOGNO = {
       },
       location: { nl: "Persoonlijk werk", en: "Personal work", pl: "Prace osobiste" },
       photos: [
+        {"src": "2026/creative/A7400358.webp", "alt": "Golden Christmas lights and a glowing tree in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400361.webp", "alt": "Candle lights and a Christmas tree at night in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400368.webp", "alt": "Blue Christmas ornament and warm festive bokeh in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400389.webp", "alt": "Illuminated gifts and a rocking horse in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400401.webp", "alt": "Glowing arches of Christmas lights in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400406.webp", "alt": "Red and golden illuminated Christmas train in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400410.webp", "alt": "Illuminated Santa Claus framed by festive lights in Rzeszów", "year": "2026", "added": "2026-12-25"},
         { src: "DSC_5304.jpg", alt: "Book in dramatic light", note: { nl: "Licht wordt hier niet alleen gebruikt om te tonen, maar om spanning te bouwen.", en: "Here light is used not only to reveal, but to create tension.", pl: "Światło nie tylko odsłania, ale również buduje napięcie." } },
         { src: "DSC_4824.avif", alt: "Grass silhouette at sunset" },
         { src: "A7406311-2.avif", alt: "Decorative lantern with warm lights" },
