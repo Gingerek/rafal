@@ -258,7 +258,7 @@ const reel=[];
 for(let n=0;n<Math.max(...projects.map(g=>g.photos.length));n++){
  for(const g of projects){
   const f=g.photos[n];
-  if(f&&!reel.some(x=>x.f.src===f.src))reel.push({g,f});
+  if(f&&f!==g.art&&files[f.src].width/files[f.src].height>=1.2&&files[f.src].width/files[f.src].height<=1.8&&!reel.some(x=>x.f.src===f.src))reel.push({g,f});
  }
 }
 const first=reel.findIndex(x=>x.f.src==='A7409293.jpg');
@@ -266,10 +266,9 @@ if(first>0)reel.unshift(...reel.splice(first,1));
 const portfolio=tr('Fotografie','Photography','Fotografia','Fotografia');
 const explore=tr('Bekijk galerijen','View galleries','Zobacz galerie','Esplora le gallerie');
 const art=(g,f)=>still(f,'(max-width:760px) 46vw, 31vw',true,'');
-const indexPage=()=>`<section class="hero">
+const indexPage=()=>`<div id="atmosphere" aria-hidden="true"></div><section class="hero">
 <div class="identity"><h1>Rafał <i>Wilk</i></h1><p>${portfolio}</p><a href="#work">${explore} ↓</a></div>
-<div class="screen"><button id="feature" aria-label="${full}"><span>${icon('open')}</span></button>
-<button class="round" id="toggle" aria-label="${pause}">${icon('pause')}</button></div>
+<div class="screen"><div id="feature"></div></div>
 </section>
 <section class="index" id="work"><h2>${galleries}</h2>
 <div class="covers">${projects.map(g=>`<a class="entry" data-id="${g.id}" href="${series(g)}">
@@ -278,7 +277,7 @@ const indexPage=()=>`<section class="hero">
 const full=tr('Vergroten','Enlarge','Powiększ','Ingrandisci');
 const galleryPage=()=>`<section class="gallery">
 <div class="heading"><a href="${home}#work">${icon('prev')}${galleries}</a><h1>${title(p)}</h1><small>${count(p.photos.length)}</small></div>
-<button id="stage" aria-label="${full}"><span>${icon('open')}</span></button>
+<button id="stage" aria-label="${full}"><span>${full}</span></button>
 <div class="tools">${btn('prev','prev',t.previous)}<output></output>${btn('next','next',t.next)}${btn('play','play',play)}</div>
 </section>
 <dialog aria-label="${title(p)}"><div id="large"></div>${btn('close','close',t.close)}
@@ -289,8 +288,7 @@ document.querySelector('meta[name=description]').content=p?local(p.description):
 $('#site').innerHTML=`<header id="top">${brand}<nav>
 ${p?'':`<a href="#work">Portfolio</a><a href="#about">${t.navAbout}</a>`}<a href="${home}#contact">${t.navContact}</a>
 <select aria-label="${tr('Taal','Language','Język','Lingua')}">${languages.map(l=>`<option ${l===lang?'selected':''}>${l.toUpperCase()}</option>`).join('')}</select>
-</nav></header><main>${p?galleryPage():indexPage()+`<dialog aria-label="${play}"><div id="large"></div>${btn('close','close',t.close)}
-<div class="tools">${btn('back','prev',t.previous)}${btn('auto','pause',pause)}${btn('forward','next',t.next)}</div></dialog>`}</main>
+</nav></header><main>${p?galleryPage():indexPage()}</main>
 <footer class="site-footer"><a href="${home}#top">© ${new Date().getFullYear()} ↑</a><a href="${ig}">Instagram ↗</a></footer>`;
 $('select').onchange=e=>{
  const u=new URL(location.href);
@@ -301,11 +299,13 @@ const stage=$(p?'#stage':'#feature'),dialog=$('dialog'),large=$('#large');
 const items=p?p.photos.map(f=>({g:p,f})):reel;
 const cache=new Map();
 let current=-1,target=Math.max(0,items.findIndex(x=>x.f.src===frame)),ticket=0,clock;
-let playing=!p&&!reduce.matches,visible=true;
+let playing=!p,visible=true;
 const wrap=n=>(n+items.length)%items.length;
 function prepare(f){
  const versions=source(f);
- const width=Math.min(innerWidth,innerHeight*files[f.src].width/files[f.src].height)*devicePixelRatio;
+ const ratio=files[f.src].width/files[f.src].height;
+ const width=p?Math.min(innerWidth,innerHeight*ratio)*devicePixelRatio:
+  Math.max(stage.clientWidth,stage.clientHeight*ratio)*Math.max(1.5,devicePixelRatio);
  const url=host+(versions.find(v=>v.width>=width)||versions.at(-1)).webp;
  if(cache.has(url))return cache.get(url);
  const im=new Image();
@@ -325,7 +325,12 @@ function reveal(el,img,dir){
  el.prepend(next);
  if(!old||reduce.matches){old?.remove();return}
  const options={duration:p?760:2100,easing:'cubic-bezier(.33,0,.2,1)'};
- const shift=p?dir*1.6:0;
+ if(!p){
+  const dissolve=old.animate([{opacity:1},{opacity:0}],{...options,fill:'forwards'});
+  dissolve.onfinish=()=>old.remove();
+  return;
+ }
+ const shift=dir*1.6;
  next.animate([{opacity:0,transform:`translateX(${shift}%) scale(1.012)`},{opacity:1,transform:'none'}],options);
  const opacity=getComputedStyle(old).opacity;
  old.getAnimations().forEach(a=>a.cancel());
@@ -341,14 +346,41 @@ function enlarge(f,im,dir=0){
   if(dialog.open&&node===large.querySelector('img')&&items[current].f===f)node.src=original.src;
  }).catch(()=>{});
 }
-function syncCovers(f){
- for(const g of projects){
-  const el=$(`[data-id="${g.id}"] .print`);
-  const alt=g.art===f;
-  if(alt===el.classList.contains('alternate'))continue;
-  el.classList.toggle('alternate',alt);
-  el.innerHTML=art(g,alt?g.other:g.art);
+// Sample only colours. No photograph is rendered outside the frame.
+function lightScene(img){
+ const canvas=document.createElement('canvas');
+ canvas.width=36;canvas.height=24;
+ let pixels;
+ try{
+  const c=canvas.getContext('2d',{willReadFrequently:true});
+  c.drawImage(img,0,0,36,24);
+  pixels=c.getImageData(0,0,36,24).data;
+ }catch{return}
+ function tone(y0,y1){
+  const rgb=[0,0,0];
+  let total=0;
+  for(let i=y0*144;i<y1*144;i+=4){
+   const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+   const peak=Math.max(r,g,b),spread=peak-Math.min(r,g,b);
+   const weight=(.12+spread/90)**2*(peak/255);
+   for(let j=0;j<3;j++)rgb[j]+=weight*pixels[i+j];
+   total+=weight;
+  }
+  const max=Math.max(...rgb,1);
+  const mean=(rgb[0]+rgb[1]+rgb[2])/3;
+  const brightness=36+Math.min(29,max/Math.max(1,total)*.15);
+  return 'rgb('+rgb.map(x=>Math.max(5,Math.round((mean+1.6*(x-mean))/max*brightness))).join(' ')+')';
  }
+ const layer=document.createElement('div');
+ layer.className='light';
+ layer.style.setProperty('--sky',tone(0,10));
+ layer.style.setProperty('--glow',tone(7,18));
+ layer.style.setProperty('--earth',tone(14,24));
+ const field=$('#atmosphere'),old=field.lastElementChild;
+ field.append(layer);
+ if(old&&!reduce.matches){
+  layer.animate([{opacity:0},{opacity:1}],{duration:2100,easing:'ease-in-out'}).onfinish=()=>old.remove();
+ }else old?.remove();
 }
 async function change(delta=0,attempt=0){
  const id=++ticket;
@@ -361,9 +393,9 @@ async function change(delta=0,attempt=0){
  }
  if(id!==ticket)return;
  current=target;
- if(!p)syncCovers(f);
+ if(!p)lightScene(ready);
  reveal(stage,ready,Math.sign(delta));
- if(dialog.open)enlarge(f,ready,Math.sign(delta));
+ if(dialog?.open)enlarge(f,ready,Math.sign(delta));
  if(p){
   $$('output').forEach(el=>el.textContent=fmt(current+1)+' / '+fmt(items.length));
   if(delta||frame)history.replaceState(null,'',href(g,f));
@@ -392,17 +424,18 @@ function gestures(el,move){
 }
 function schedule(){
  clearInterval(clock);
- for(const button of $$('#toggle,#play,#auto')){
+ for(const button of $$('#play')){
   button.innerHTML=icon(playing?'pause':'play');
   button.title=playing?pause:play;
   button.setAttribute('aria-label',button.title);
  }
- if(playing&&(visible||dialog.open)&&!document.hidden)clock=setInterval(()=>change(1),10000);
+ if(playing&&(visible||dialog?.open)&&!document.hidden)clock=setInterval(()=>change(1),10000);
 }
 function move(d){if(p)playing=false;change(d);schedule()}
-for(const button of $$('#toggle,#play,#auto'))button.onclick=()=>{playing=!playing;schedule()};
+for(const button of $$('#play'))button.onclick=()=>{playing=!playing;schedule()};
 for(const button of $$('#prev,#back'))button.onclick=()=>move(-1);
 for(const button of $$('#next,#forward'))button.onclick=()=>move(1);
+if(p){
 for(const el of [stage,large])gestures(el,move);
 stage.onclick=()=>{
  if(current<0)return;
@@ -422,7 +455,8 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')move(1);
  if(e.key==='ArrowLeft')move(-1);
 });
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(stage);
+}
+new IntersectionObserver(([entry])=>{visible=!p||entry.isIntersecting;schedule()}).observe(stage);
 document.addEventListener('visibilitychange',schedule);
 change();schedule();
 })();
