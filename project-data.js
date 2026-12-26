@@ -54,6 +54,24 @@ window.FOTODISOGNO = {
   },
   projects: [
     {
+      id: "christmas", theme: "ember", year: "2024—2026",
+      cover: "2026/creative/A7400410.webp", preview: "2026/creative/A7400358.webp",
+      title: { nl: "Kerstmis", en: "Christmas", pl: "Boże Narodzenie", it: "Natale" },
+      description: { nl: "Kerstlicht in de straten van Rzeszów en kleine winterse details.", en: "Christmas lights in the streets of Rzeszów and small winter details.", pl: "Świąteczne iluminacje na ulicach Rzeszowa i zimowe detale.", it: "Le luminarie di Natale nelle strade di Rzeszów e piccoli dettagli invernali." },
+      location: {nl:"Rzeszów", en:"Rzeszów", pl:"Rzeszów", it:"Rzeszów"},
+      photos: [
+        {"src": "2026/creative/A7400410.webp", "alt": "Illuminated Santa Claus framed by festive lights in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400358.webp", "alt": "Golden Christmas lights and a glowing tree in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400361.webp", "alt": "Candle lights and a Christmas tree at night in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400368.webp", "alt": "Blue Christmas ornament and warm festive bokeh in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400389.webp", "alt": "Illuminated gifts and a rocking horse in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400401.webp", "alt": "Glowing arches of Christmas lights in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        {"src": "2026/creative/A7400406.webp", "alt": "Red and golden illuminated Christmas train in Rzeszów", "year": "2026", "added": "2026-12-25"},
+        { src: "A7406311-2.avif", alt: "Decorative lantern with warm lights" },
+        { src: "A7406347.avif", alt: "Abstract warm city lights" },
+      ]
+    },
+    {
       id: "people", theme: "warm", year: "2024—2026", cover: "A7409293.jpg", preview: "DSC04191-2.avif",
       title: { nl: "Mensen & Portretten", en: "People & Portraits", pl: "Ludzie i Portrety" },
       description: {
@@ -215,7 +233,7 @@ window.FOTODISOGNO = {
       ]
     },
     {
-      id: "creative", theme: "ember", year: "2024—2026", cover: "DSC_5304.jpg", preview: "A7406311-2.avif",
+      id: "creative", theme: "ember", year: "2024—2026", cover: "DSC_5304.jpg", preview: "DSC_5304.jpg",
       title: { nl: "Creatief Licht", en: "Creative Light", pl: "Kreatywne Światło" },
       description: {
         nl: "Experimenten met licht, vorm, kleur en sfeer.",
@@ -224,17 +242,8 @@ window.FOTODISOGNO = {
       },
       location: { nl: "Persoonlijk werk", en: "Personal work", pl: "Prace osobiste" },
       photos: [
-        {"src": "2026/creative/A7400358.webp", "alt": "Golden Christmas lights and a glowing tree in Rzeszów", "year": "2026", "added": "2026-12-25"},
-        {"src": "2026/creative/A7400361.webp", "alt": "Candle lights and a Christmas tree at night in Rzeszów", "year": "2026", "added": "2026-12-25"},
-        {"src": "2026/creative/A7400368.webp", "alt": "Blue Christmas ornament and warm festive bokeh in Rzeszów", "year": "2026", "added": "2026-12-25"},
-        {"src": "2026/creative/A7400389.webp", "alt": "Illuminated gifts and a rocking horse in Rzeszów", "year": "2026", "added": "2026-12-25"},
-        {"src": "2026/creative/A7400401.webp", "alt": "Glowing arches of Christmas lights in Rzeszów", "year": "2026", "added": "2026-12-25"},
-        {"src": "2026/creative/A7400406.webp", "alt": "Red and golden illuminated Christmas train in Rzeszów", "year": "2026", "added": "2026-12-25"},
-        {"src": "2026/creative/A7400410.webp", "alt": "Illuminated Santa Claus framed by festive lights in Rzeszów", "year": "2026", "added": "2026-12-25"},
         { src: "DSC_5304.jpg", alt: "Book in dramatic light", note: { nl: "Licht wordt hier niet alleen gebruikt om te tonen, maar om spanning te bouwen.", en: "Here light is used not only to reveal, but to create tension.", pl: "Światło nie tylko odsłania, ale również buduje napięcie." } },
         { src: "DSC_4824.avif", alt: "Grass silhouette at sunset" },
-        { src: "A7406311-2.avif", alt: "Decorative lantern with warm lights" },
-        { src: "A7406347.avif", alt: "Abstract warm city lights" },
         { src: "2026/creative/A7408799.avif", alt: "Eyeglasses silhouetted against an orange sunset", year: "2026" },
         { src: "A7407223.jpg", alt: "Moon behind branches and clouds" },
         { src: "A7407366.jpg", alt: "Candles in a dark interior" },
