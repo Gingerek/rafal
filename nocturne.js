@@ -279,9 +279,8 @@ const galleryPage=()=>`<section class="gallery">
 <div class="heading"><a href="${home}#work">${icon('prev')}${galleries}</a><h1>${title(p)}</h1><small>${count(p.photos.length)}</small></div>
 <button id="stage" aria-label="${full}"><span>${full}</span></button>
 <div class="tools">${btn('prev','prev',t.previous)}<output></output>${btn('next','next',t.next)}${btn('play','play',play)}</div>
-</section>
-<dialog aria-label="${title(p)}"><div id="large"></div>${btn('close','close',t.close)}
-<div class="tools">${btn('back','prev',t.previous)}<output></output>${btn('forward','next',t.next)}</div></dialog>`;
+${btn('close','close',t.close)}
+</section>`;
 document.documentElement.lang=lang;
 document.title=(p?title(p)+' | ':'')+'FotodiSogno | Rafał Wilk';
 document.querySelector('meta[name=description]').content=p?local(p.description):t.aboutLead||'Fotografia di Rafał Wilk';
@@ -295,7 +294,8 @@ $('select').onchange=e=>{
  u.searchParams.set('lang',e.target.value.toLowerCase());
  location.assign(u);
 };
-const stage=$(p?'#stage':'#feature'),dialog=$('dialog'),large=$('#large');
+const stage=$(p?'#stage':'#feature'),gallery=$('.gallery');
+let expanded=false;
 const items=p?p.photos.map(f=>({g:p,f})):reel;
 const cache=new Map();
 let current=-1,target=Math.max(0,items.findIndex(x=>x.f.src===frame)),ticket=0,clock;
@@ -337,13 +337,12 @@ function reveal(el,img,dir){
  const fade=old.animate([{opacity,transform:'none'},{opacity:0,transform:`translateX(${-shift}%)`}],{...options,fill:'forwards'});
  fade.onfinish=()=>old.remove();
 }
-function enlarge(f,im,dir=0){
- reveal(large,im,dir);
- const node=large.querySelector('img');
+function loadOriginal(f){
+ const node=stage.querySelector('img');
  const original=new Image();
  original.src=host+'images/'+f.src;
  original.decode().then(()=>{
-  if(dialog.open&&node===large.querySelector('img')&&items[current].f===f)node.src=original.src;
+  if(expanded&&node===stage.querySelector('img')&&items[current].f===f)node.src=original.src;
  }).catch(()=>{});
 }
 // Sample only colours. No photograph is rendered outside the frame.
@@ -395,9 +394,9 @@ async function change(delta=0,attempt=0){
  current=target;
  if(!p)lightScene(ready);
  reveal(stage,ready,Math.sign(delta));
- if(dialog?.open)enlarge(f,ready,Math.sign(delta));
+ if(expanded)loadOriginal(f);
  if(p){
-  $$('output').forEach(el=>el.textContent=fmt(current+1)+' / '+fmt(items.length));
+  $('output').textContent=fmt(current+1)+' / '+fmt(items.length);
   if(delta||frame)history.replaceState(null,'',href(g,f));
  }
  for(const d of [1,-1])prepare(items[wrap(current+d)].f).catch(()=>{});
@@ -429,29 +428,42 @@ function schedule(){
   button.title=playing?pause:play;
   button.setAttribute('aria-label',button.title);
  }
- if(playing&&(visible||dialog?.open)&&!document.hidden)clock=setInterval(()=>change(1),10000);
+ if(playing&&(visible||expanded)&&!document.hidden)clock=setInterval(()=>change(1),10000);
 }
 function move(d){if(p)playing=false;change(d);schedule()}
 for(const button of $$('#play'))button.onclick=()=>{playing=!playing;schedule()};
-for(const button of $$('#prev,#back'))button.onclick=()=>move(-1);
-for(const button of $$('#next,#forward'))button.onclick=()=>move(1);
 if(p){
-for(const el of [stage,large])gestures(el,move);
-stage.onclick=()=>{
- if(current<0)return;
- dialog.showModal();
- if(document.documentElement.requestFullscreen&&document.fullscreenEnabled)document.documentElement.requestFullscreen().then(()=>{if(!dialog.open&&document.fullscreenElement)return document.exitFullscreen()}).catch(()=>{});
- enlarge(items[current].f,stage.querySelector('img'));
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+gestures(stage,move);
+function setExpanded(on){
+ if(expanded===on||current<0)return;
+ expanded=on;
+ gallery.classList.toggle('expanded',on);
+ document.body.classList.toggle('viewing',on);
+ stage.setAttribute('aria-label',on?t.close:full);
+ if(on){
+  if(gallery.requestFullscreen&&document.fullscreenEnabled){
+   gallery.requestFullscreen().then(()=>{
+    if(!expanded&&document.fullscreenElement===gallery)return document.exitFullscreen();
+   }).catch(()=>{});
+  }
+  loadOriginal(items[current].f);
+  $('#close').focus({preventScroll:true});
+ }else{
+  if(document.fullscreenElement===gallery)document.exitFullscreen().catch(()=>{});
+  stage.focus({preventScroll:true});
+ }
  schedule();
-};
-$('#close').onclick=()=>dialog.close();
-dialog.onclose=()=>{
- if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
- large.replaceChildren();schedule();
-};
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&dialog.open)dialog.close()});
+}
+stage.onclick=()=>setExpanded(!expanded);
+$('#close').onclick=()=>setExpanded(false);
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement)setExpanded(false);
+});
 document.addEventListener('keydown',e=>{
- if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||(!visible&&!dialog.open))return;
+ if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||(!visible&&!expanded))return;
+ if(e.key==='Escape')setExpanded(false);
  if(e.key==='ArrowRight')move(1);
  if(e.key==='ArrowLeft')move(-1);
 });
