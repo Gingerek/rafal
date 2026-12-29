@@ -399,19 +399,22 @@ function galleryLight(img){
   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
    const i=(y*36+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
    const peak=Math.max(r,g,b),spread=peak-Math.min(r,g,b);
-   const weight=(.35+peak/255)*(.75+spread/150);
+    const weight=(.25+peak/255)*(.45+Math.pow(spread/90,1.35));
    rgb[0]+=r*weight;rgb[1]+=g*weight;rgb[2]+=b*weight;total+=weight;
   }
   const peak=Math.max(...rgb,1),mean=(rgb[0]+rgb[1]+rgb[2])/3;
-  const brightness=level*(.65+.35*Math.min(1,peak/Math.max(1,total)/140));
-  return 'rgb('+rgb.map(v=>Math.max(13,Math.min(118,Math.round((mean+1.18*(v-mean))/peak*brightness)))).join(' ')+')';
+  const brightness=level*(.68+.32*Math.min(1,peak/Math.max(1,total)/140));
+  const saturation=(Math.max(...rgb)-Math.min(...rgb))/peak;
+  const gain=1.18+Math.min(.62,saturation*1.25);
+  return 'rgb('+rgb.map(v=>Math.max(9,Math.min(178,Math.round((mean+gain*(v-mean))/peak*brightness)))).join(' ')+')';
  }
  const layer=document.createElement('div');
  layer.className='gallery-ambient';
  layer.setAttribute('aria-hidden','true');
- layer.style.setProperty('--left',colour(0,16,2,23,105));
- layer.style.setProperty('--right',colour(20,36,2,23,105));
- layer.style.setProperty('--top',colour(0,36,0,10,75));
+ layer.style.setProperty('--lt',colour(0,10,0,12,153));
+ layer.style.setProperty('--lb',colour(0,10,12,24,144));
+ layer.style.setProperty('--rt',colour(26,36,0,12,153));
+ layer.style.setProperty('--rb',colour(26,36,12,24,144));
  const layers=[...stage.querySelectorAll('.gallery-ambient')],old=layers.pop();
  for(const previous of layers)previous.remove();
  old?.getAnimations().forEach(a=>a.cancel());
