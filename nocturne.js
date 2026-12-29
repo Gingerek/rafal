@@ -381,6 +381,53 @@ function lightScene(img){
   layer.animate([{opacity:0},{opacity:1}],{duration:2100,easing:'ease-in-out'}).onfinish=()=>old.remove();
  }else old?.remove();
 }
+
+const desktopGallery=matchMedia('(min-width:801px)');
+function galleryLight(img){
+ if(!p||!desktopGallery.matches||!img?.naturalWidth)return;
+ const canvas=document.createElement('canvas');
+ canvas.width=36;canvas.height=24;
+ let pixels;
+ try{
+  const c=canvas.getContext('2d',{willReadFrequently:true});
+  c.drawImage(img,0,0,36,24);
+  pixels=c.getImageData(0,0,36,24).data;
+ }catch{return}
+ // Sample broad edge colours, balancing vivid hues and naturally neutral portraits.
+ function colour(x0,x1,y0,y1,level){
+  const rgb=[0,0,0];let total=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+   const i=(y*36+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+   const peak=Math.max(r,g,b),spread=peak-Math.min(r,g,b);
+   const weight=(.35+peak/255)*(.75+spread/150);
+   rgb[0]+=r*weight;rgb[1]+=g*weight;rgb[2]+=b*weight;total+=weight;
+  }
+  const peak=Math.max(...rgb,1),mean=(rgb[0]+rgb[1]+rgb[2])/3;
+  const brightness=level*(.65+.35*Math.min(1,peak/Math.max(1,total)/140));
+  return 'rgb('+rgb.map(v=>Math.max(13,Math.min(118,Math.round((mean+1.18*(v-mean))/peak*brightness)))).join(' ')+')';
+ }
+ const layer=document.createElement('div');
+ layer.className='gallery-ambient';
+ layer.setAttribute('aria-hidden','true');
+ layer.style.setProperty('--left',colour(0,16,2,23,105));
+ layer.style.setProperty('--right',colour(20,36,2,23,105));
+ layer.style.setProperty('--top',colour(0,36,0,10,75));
+ const layers=[...stage.querySelectorAll('.gallery-ambient')],old=layers.pop();
+ for(const previous of layers)previous.remove();
+ old?.getAnimations().forEach(a=>a.cancel());
+ stage.insertBefore(layer,stage.firstChild);
+ if(old&&!reduce.matches){
+  // The outgoing layer fades above its replacement, behind the photograph.
+  const a=old.animate([{opacity:1},{opacity:0}],{duration:760,easing:'ease-in-out',fill:'forwards'});
+  a.onfinish=()=>old.remove();
+ }else old?.remove();
+}
+desktopGallery.addEventListener('change',()=>{
+ if(!p)return;
+ if(desktopGallery.matches)galleryLight(stage.querySelector('img'));
+ else stage.querySelectorAll('.gallery-ambient').forEach(el=>el.remove());
+});
+
 async function change(delta=0,attempt=0){
  const id=++ticket;
  target=wrap(target+delta);
@@ -392,7 +439,7 @@ async function change(delta=0,attempt=0){
  }
  if(id!==ticket)return;
  current=target;
- if(!p)lightScene(ready);
+ if(!p)lightScene(ready);else galleryLight(ready);
  reveal(stage,ready,Math.sign(delta));
  if(expanded)loadOriginal(f);
  if(p){
